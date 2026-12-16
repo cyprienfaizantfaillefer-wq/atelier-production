@@ -64,6 +64,7 @@ a.card:hover{border-color:var(--ink)}
 .chipop{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500}
 .cdp .paper{margin:12px 0}
 #uxv .plan .paper svg{max-height:340px}
+#pxv .plan .paper svg{max-height:360px}#psteps .paper{margin:12px 0}#psteps .paper svg{max-height:340px}
 .chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--pan);font-size:15px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
@@ -73,7 +74,7 @@ a.card:hover{border-color:var(--ink)}
 <header class="band">
 <div class="wrap">
 <h1>Atelier de production</h1>
-<p id="intro">Révise la production comme à l'atelier : choisis un domaine, puis un thème, puis un exercice. Chaque exercice se fait en 4 étapes, avec une correction qui montre ce que tu as fait.</p>
+<p id="intro">Révise la production comme à l'atelier : choisis un domaine, puis un thème, puis un exercice. Chaque exercice se fait par étapes, avec une correction qui montre ce que tu as fait.</p>
 <nav class="crumbs" id="nav" aria-label="Fil d'Ariane"></nav>
 </div>
 </header>
@@ -140,6 +141,15 @@ input.in{width:8.5em;min-height:44px;padding:8px 12px;border:1.5px solid var(--l
 <p class="cap" id="ucap"></p>
 </section>
 <section class="steps" id="usteps" aria-live="polite"></section>
+</div>
+</main>
+<main class="band" id="pxv" hidden>
+<div class="wrap">
+<section class="plan" aria-label="Dessin de la pièce">
+<div class="paper" id="pdwg"></div>
+<p class="cap" id="pcap"></p>
+</section>
+<section class="steps" id="psteps" aria-live="polite"></section>
 </div>
 </main>
 
@@ -606,7 +616,7 @@ const TREE={id:'',name:'Production',kids:[
   {id:'mip',name:'Mise en position',desc:'Isostatisme : normales de repérage, degrés de liberté, MAP. Vue 3D.',kids:['mip_plaque','mip_arbre','mip_disque']},
   {id:'coupe',name:'Paramètres de coupe',desc:'Vc, N, f, Vf : du tableau à la machine, animée en 3D.',kids:['cp_tour','cp_perc','cp_frai']},
   {id:'phase',name:'Contrat de phase',desc:'En-tête, croquis, opérations, conditions de coupe.',kids:['cdp_support']}]},
- {id:'pli',name:'Pliage',desc:'Mise en forme des tôles.',soon:1},
+ {id:'pli',name:'Pliage',desc:'Presse plieuse : définitions, longueur développée, calque et gamme de pliage. Vue 3D.',kids:['pli_def','pli_dev','pli_gamme']},
  {id:'soud',name:'Soudage',desc:'Procédés et paramètres de soudage.',soon:1}]};
 const EXI=Object.fromEntries(EX.map((e,i)=>[e.id,i]));
 const ICO=(()=>{const A=(x,y,dx,dy)=>{const n=Math.hypot(dx,dy),c=dx/n,s=dy/n;return`<path d="M${x} ${y}L${x-6*c-3*s} ${y-6*s+3*c}L${x-6*c+3*s} ${y-6*s-3*c}Z" fill="currentColor" stroke="none"/>`};
@@ -628,10 +638,13 @@ const ICO=(()=>{const A=(x,y,dx,dy)=>{const n=Math.hypot(dx,dy),c=dx/n,s=dy/n;re
   cp_tour:lathe,cp_perc:'<path d="M30 2 H42 V26 L36 36 L30 26 Z"/><path d="M30 10 L42 16 M30 18 L42 24" stroke-width="1"/><path d="M14 40 H58"/>',
   cp_frai:'<rect x="30" y="2" width="12" height="16"/><rect x="24" y="18" width="24" height="12"/><path d="M28 18 V30 M36 18 V30 M44 18 V30" stroke-width="1"/><path d="M8 36 H64"/>',
   cdp_support:'<rect x="6" y="8" width="60" height="28"/><circle cx="20" cy="22" r="5"/><circle cx="38" cy="22" r="5"/><circle cx="38" cy="22" r="2.5"/><circle cx="54" cy="22" r="3.5"/>'};
+ I.pli_def='<path d="M30 2 H42 V14 L36 22 L30 14 Z"/><path d="M8 26 H64"/><path d="M14 40 H28 L36 32 L44 40 H58"/>';
+ I.pli_dev='<path d="M6 38 H66" stroke-dasharray="4 3"/><path d="M10 30 V12 H34 L40 20 H62"/><path d="M6 34 H10 M62 34 H66" stroke-width="1"/>';
+ I.pli_gamme='<path d="M33 2 H39 V12 L36 17 L33 12 Z"/><path d="M14 22 H58"/><path d="M14 22 V34"/><path d="M22 30 L36 22 L50 30" stroke-dasharray="3 2"/><rect x="2" y="16" width="6" height="12" fill="currentColor" fill-opacity=".25"/>';
  for(const k in sym)I[k]=sym[k];const o={};for(const k in I)o[k]=L+I[k]+E;return o})();
-const leafName=k=>EXI[k]!=null?EX[EXI[k]].name:UXI[k]!=null?UX[UXI[k]].name:k;
+const leafName=k=>EXI[k]!=null?EX[EXI[k]].name:UXI[k]!=null?UX[UXI[k]].name:PXI[k]!=null?PX[PXI[k]].name:k;
 
-const SHORT={mip_plaque:'Règle 3-2-1 en fraisage',mip_arbre:'Centrage long et butée',mip_disque:'Centrage court et appui plan',cp_tour:'Chariotage et dressage',cp_perc:'Foret, alésoir, taraud',cp_frai:'Surfaçage et rainurage',cdp_support:'Perçage, alésage, lamage, taraudage',circ:'Bague sur plateau tournant',cyl:'Axe sur plateau tournant, 3 sections',para:'Translation au comparateur',perp:'Face d\'un plateau, axe au vé',incl:'Barre sinus',coax:'Arbre au vé, 2 sections',sym:'Retournement',loc:'Pige, équerre et cales',coni:'Rouleaux et cales',frai:'Bille étalon'};
+const SHORT={pli_def:'Procédé, V, développé, butée, gamme',pli_dev:'Cotes extérieures et pertes au pli',pli_gamme:'Ordre des plis, butée, collisions',mip_plaque:'Règle 3-2-1 en fraisage',mip_arbre:'Centrage long et butée',mip_disque:'Centrage court et appui plan',cp_tour:'Chariotage et dressage',cp_perc:'Foret, alésoir, taraud',cp_frai:'Surfaçage et rainurage',cdp_support:'Perçage, alésage, lamage, taraudage',circ:'Bague sur plateau tournant',cyl:'Axe sur plateau tournant, 3 sections',para:'Translation au comparateur',perp:'Face d\'un plateau, axe au vé',incl:'Barre sinus',coax:'Arbre au vé, 2 sections',sym:'Retournement',loc:'Pige, équerre et cales',coni:'Rouleaux et cales',frai:'Bille étalon'};
 const node=path=>{let n=TREE;for(const id of path){const k=(n.kids||[]).find(c=>(typeof c==='string'?c:c.id)===id);if(!k)return null;n=k}return n};
 const leaves=n=>typeof n==='string'?[n]:(n.kids||[]).flatMap(leaves);
 const LEAVES=(function walk(n,p){return typeof n==='string'?[[...p,n]]:(n.kids||[]).flatMap(k=>walk(k,typeof n==='string'?p:(n.id?[...p,n.id]:p)))})(TREE,[]);
@@ -648,10 +661,11 @@ function renderTree(){const n=node(path);let h=`<h2>${n.name}</h2>${n.desc?`<p c
   if(k.soon){h+=`<div class="card soon" aria-disabled="true">${ICO[k.id]||''}<b>${k.name}</b><span>${k.desc||''}</span><span class="meta"><span class="tag">À venir</span></span></div>`;continue}
   h+=`<a class="card" href="${href([...path,k.id])}">${ICO[k.id]||''}<b>${k.name}</b><span>${k.desc||''}</span><span class="meta">${prog(k)}</span></a>`}
  $('#treeIn').innerHTML=h+'</div>'}
-function route(){path=parseHash();const n=node(path);const isM=typeof n==='string'&&EXI[n]!=null,isU=typeof n==='string'&&!isM;
- $('#tree').hidden=isM||isU;$('#exv').hidden=!isM;$('#uxv').hidden=!isU;if(!isU)uStop();
+function route(){path=parseHash();const n=node(path);const isM=typeof n==='string'&&EXI[n]!=null,isP=typeof n==='string'&&PXI[n]!=null,isU=typeof n==='string'&&!isM&&!isP;
+ $('#tree').hidden=isM||isU||isP;$('#exv').hidden=!isM;$('#uxv').hidden=!isU;$('#pxv').hidden=!isP;uStop();
  if(isM){if(EXI[n]!==ix||!st){ix=EXI[n];fresh()}renderCrumbs();renderPlan();renderSteps()}
  else if(isU){cancelAnimationFrame(anim);uOpen(n)}
+ else if(isP){cancelAnimationFrame(anim);pOpen(n)}
  else{cancelAnimationFrame(anim);renderCrumbs();renderTree()}
  window.scrollTo({top:0})}
 
@@ -1211,6 +1225,348 @@ $('#usteps').addEventListener('click',ev=>{const b=ev.target.closest('button');i
  if(d.ucopy!==undefined){const txt=`${e.name} (${new Date().toLocaleDateString('fr-FR')})\n`+us.err.map(x=>`Erreur : ${x.e}\nRéflexe : ${x.r}`).join('\n\n');
   navigator.clipboard?.writeText(txt).then(()=>{$('#ucpm').textContent='Copié.'},()=>{$('#ucpm').textContent='Copie impossible ici : sélectionne le texte à la main.'});return}});
 $('#usteps').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.un)us.ans[t.dataset.un]=t.value});
+
+/* ===================== PLIAGE : moteur ===================== */
+const PCOMB=[{e:1,R:1,V:6},{e:1.5,R:2,V:12},{e:2,R:2,V:12},{e:2,R:2.5,V:16},{e:3,R:4,V:24}];
+const PVS=[6,8,10,12,16,20,24,32],PANG=[90,120,135,150];
+const pK=(e,R)=>R<3*e?1/3:1/2;
+const pDlx=(e,R,a)=>{const ph=rad(180-a),rn=R+pK(e,R)*e;return rn*ph-2*(R+e)*Math.tan(ph/2)};
+const PDL_TD={'1.5|2':{90:-3,120:-1.4,135:-.9,150:-.5}};
+const pDl=(e,R,a)=>{const t=PDL_TD[e+'|'+R];return t&&t[a]!=null?t[a]:Math.round(pDlx(e,R,a)*10)/10};
+const pAlpha=(pf,j)=>Math.round(180-Math.abs(pf.d[j]));
+const pDlj=(pf,j)=>pDl(pf.e,pf.R,pAlpha(pf,j));
+const pSumL=pf=>pf.L.reduce((a,b)=>a+b,0);
+const pSumDl=pf=>pf.d.reduce((a,_,j)=>a+pDlj(pf,j),0);
+const pLdev=pf=>pSumL(pf)+pSumDl(pf);
+const pLet=j=>'ABCDEFGH'[j];
+
+/* géométrie du profil (ligne moyenne), fs = fraction pliée de chaque pli */
+function pGeo(pf,fs){const{L,d,e,R}=pf,n=d.length,rn=R+pK(e,R)*e,ph=d.map(x=>rad(Math.abs(x))),S=ph.map(q=>(R+e)*Math.tan(q/2)),A=ph.map(q=>rn*q),p=L.map((l,i)=>l-(i>0?S[i-1]:0)-(i<n?S[i]:0));
+ let x=0,y=0,a=pf.a0||0,s=0;const pts=[{x,y,a,s}],seg=[],bend=[];
+ const go=t=>{x+=Math.cos(a)*t;y+=Math.sin(a)*t;s+=t;pts.push({x,y,a,s})};
+ for(let i=0;i<=n;i++){const i0=pts.length-1,m=Math.max(1,Math.ceil(p[i]/1.2));for(let k=0;k<m;k++)go(p[i]/m);seg.push({i0,i1:pts.length-1,s0:pts[i0].s,s1:s});
+  if(i===n)break;const fi=fs?fs[i]:1,tu=fi*rad(d[i]),Ab=A[i]+fi*((R+e/2)*ph[i]-A[i]),b0=pts.length-1,x0=x,y0=y,a0=a,s0=s;
+  if(Math.abs(tu)<1e-5){const m2=Math.max(1,Math.ceil(Ab/1.2));for(let k=0;k<m2;k++)go(Ab/m2);bend.push({b0,b1:pts.length-1,r:Infinity,tu:0,mx:x0+Math.cos(a0)*Ab/2,my:y0+Math.sin(a0)*Ab/2,ma:a0,ms:s0+Ab/2,Ab})}
+  else{const r=Ab/Math.abs(tu),g=Math.sign(tu),cx=x0-Math.sin(a0)*r*g,cy=y0+Math.cos(a0)*r*g,m2=Math.max(3,Math.ceil(Math.abs(tu)/.09));
+   for(let k=1;k<=m2;k++){const aa=a0+tu*k/m2;x=cx+Math.sin(aa)*r*g;y=cy-Math.cos(aa)*r*g;a=aa;s=s0+Ab*k/m2;pts.push({x,y,a,s})}
+   const am=a0+tu/2;bend.push({b0,b1:pts.length-1,r,tu,cx,cy,mx:cx+Math.sin(am)*r*g,my:cy-Math.cos(am)*r*g,ma:am,ms:s0+Ab/2,Ab})}}
+ return{pts,seg,bend,p,S,A,rn,n}}
+function pOutline(pts,e,T){const h=e/2,Lf=[],Rt=[];for(const q of pts){const nx=-Math.sin(q.a),ny=Math.cos(q.a);Lf.push([q.x+nx*h,q.y+ny*h]);Rt.push([q.x-nx*h,q.y-ny*h])}const o=Lf.concat(Rt.reverse());return T?o.map(([x,y])=>T(x,y)):o}
+function pSegOf(g,s){for(let i=0;i<g.seg.length;i++)if(s<=g.seg[i].s1+1e-6)return i;return g.seg.length-1}
+/* points de référence des cotes extérieures : bord, arêtes fictives, bord */
+function pRefs(pf){const g=pGeo(pf,null),{pts,seg,n}=g,h=pf.e/2,R=[[pts[0].x,pts[0].y]];
+ for(let j=0;j<n;j++){const A1=pts[seg[j].i1],B1=pts[seg[j+1].i0],o=pf.d[j]>0?-h:h;
+  const n1=[-Math.sin(A1.a),Math.cos(A1.a)],n2=[-Math.sin(B1.a),Math.cos(B1.a)],p1=[A1.x+n1[0]*o,A1.y+n1[1]*o],u1=[Math.cos(A1.a),Math.sin(A1.a)],p2=[B1.x+n2[0]*o,B1.y+n2[1]*o],u2=[Math.cos(B1.a),Math.sin(B1.a)];
+  const den=u1[0]*u2[1]-u1[1]*u2[0],t=((p2[0]-p1[0])*u2[1]-(p2[1]-p1[1])*u2[0])/den;R.push([p1[0]+u1[0]*t,p1[1]+u1[1]*t])}
+ const Pn=pts[pts.length-1];R.push([Pn.x,Pn.y]);return{R,g}}
+
+/* placement dans la presse : pli j au-dessus du V, côté side (-1 : début du profil, +1 : fin) contre la butée (x < 0) */
+function pPlace(pf,fs,j,side){const g=pGeo(pf,fs),b=g.bend[j],e=pf.e,V=pf.V,q=rad(Math.abs(pf.d[j]))*fs[j];
+ let My;if(q<1e-4)My=e/2;else{const r=b.r,ro=r+e/2,be=q/2;let yc;if(ro*Math.sin(be)>=V/2)yc=Math.sqrt(Math.max(0,ro*ro-V*V/4));else{const t=(V/2-ro*Math.sin(be))/Math.cos(be);yc=ro*Math.cos(be)-t*Math.sin(be)}My=yc-r}
+ const tgt=pf.d[j]>0?0:Math.PI,rot=tgt-b.ma,c=Math.cos(rot),s=Math.sin(rot),dflt=pf.d[j]>0?-1:1,mir=side!==dflt?-1:1;
+ const T=(x,y)=>{const dx=x-b.mx,dy=y-b.my;return[mir*(c*dx-s*dy),s*dx+c*dy+My]};
+ return{g,T,tip:My+e/2}}
+const PUNCH={droit:{nm:'poinçon droit',p:[[0,0],[7.5,13],[7.5,95],[25,95],[25,135],[60,135],[60,400],[-60,400],[-60,135],[-25,135],[-25,95],[-7.5,95],[-7.5,13]]},
+ cygne:{nm:'poinçon col de cygne',p:[[0,0],[6,10],[6,20],[-22,44],[-22,95],[25,95],[25,135],[60,135],[60,400],[-60,400],[-60,135],[-50,135],[-50,40],[-6,10]]}};
+function pTools(pf,tip){const V=pf.V,Wd=V/2+9,Hd=45,P=PUNCH[pf.punch||'droit'].p;
+ return{punch:P.map(([x,y])=>[x,y+tip]),punch3:P.filter(([x,y])=>y<=135).map(([x,y])=>[x,Math.min(y,120)]),
+  die:[[-Wd,-Hd],[Wd,-Hd],[Wd,0],[V/2,0],[0,-V/2],[-V/2,0],[-Wd,0]],beam:[[-35,-Hd],[35,-Hd],[35,-400],[-35,-400]],Wd,Hd}}
+function pInPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+/* contact butée, calculé avec les valeurs de la table */
+function pButee(pf,mask,j,side){const n=pf.d.length;let X=pDlj(pf,j)/2,i=side<0?j:j+1;const path=[],mid=[];
+ for(;;){X+=pf.L[i];path.push(i);const kb=side<0?i-1:i;if(kb<0||kb>=n)return{X,type:'bord',seg:i,path,mid};
+  if(mask>>kb&1)return Math.abs(Math.abs(pf.d[kb])-90)<.5?{X,type:'aile',seg:i,bend:kb,path,mid}:{X:null,type:'incl',seg:i,bend:kb,path,mid};
+  X+=pDlj(pf,kb);mid.push(kb);i+=side}}
+function pFlat(pf,g,mask,j,side){const n=pf.d.length;let fl=g.A[j]/2,i=side<0?j:j+1;for(;;){fl+=g.p[i];const kb=side<0?i-1:i;if(kb<0||kb>=n||(mask>>kb&1))return fl;fl+=g.A[kb];i+=side}}
+const PFR=[0,.25,.5,.75,1];
+function pCheck(pf,mask,j,side){const fs0=pf.d.map((_,i)=>mask>>i&1),bt=pButee(pf,mask,j,side),g0=pGeo(pf,fs0);
+ const short=[-1,1].filter(sd=>pFlat(pf,g0,mask,j,sd)<pf.V/2+1),coll=[],seen=new Set();
+ for(const f of PFR){const fs=fs0.slice();fs[j]=f;const pl=pPlace(pf,fs,j,side),tl=pTools(pf,pl.tip),{pts,bend}=pl.g,b=bend[j],win=b.Ab/2+pf.V/2+2;
+  for(let qi=0;qi<pts.length;qi+=2){const q=pts[qi];if(Math.abs(q.s-b.ms)<win)continue;const nx=-Math.sin(q.a)*pf.e/2,ny=Math.cos(q.a)*pf.e/2;
+   for(const sg of[1,-1]){const[x,y]=pl.T(q.x+nx*sg,q.y+ny*sg);let tool=null;
+    if(pInPoly(x,y,tl.punch))tool='poinçon';else if(pInPoly(x,y+.4,tl.die))tool='matrice';else if(pInPoly(x,y,tl.beam))tool='tablier';
+    if(tool){const si=pSegOf(pl.g,q.s),key=tool+si;if(!seen.has(key)){seen.add(key);coll.push({tool,seg:si,f,x,y})}}}}}
+ return{ok:!coll.length&&bt.type!=='incl'&&!short.length,coll,bt,short}}
+function pSolve(pf){const n=pf.d.length,full=(1<<n)-1,memo=new Map(),ck=new Map();
+ const C=(m,j,s)=>{const k=m+'|'+j+'|'+s;if(!ck.has(k))ck.set(k,pCheck(pf,m,j,s));return ck.get(k)};
+ const W=m=>{if(m===full)return 1;if(memo.has(m))return memo.get(m);let c=0;for(let j=0;j<n;j++)if(!(m>>j&1))for(const s of[-1,1])if(C(m,j,s).ok)c+=W(m|1<<j);memo.set(m,c);return c};
+ const one=()=>{let m=0;const out=[];while(m!==full){let f=null;for(let j=0;j<n&&!f;j++)if(!(m>>j&1))for(const s of[-1,1])if(!f&&C(m,j,s).ok&&W(m|1<<j)>0)f={j,s};if(!f)break;out.push(f);m|=1<<f.j}return out};
+ return{count:W(0),W,C,one,full}}
+
+/* ---------- familles de profils ---------- */
+function pMk(o){const c=o.c||PCOMB[1];return Object.assign({e:c.e,R:c.R,V:c.V,W:70,mat:'Alliage d\'aluminium 2024'},o)}
+function pfC1B(H1=42,W=40,h=21,Ht=48,F=25,th=30,c){const r=Ht-h,inc=r/Math.cos(rad(th)),bot=W-r*Math.tan(rad(th));
+ return pMk({fam:'c1b',name:'Cornière C1B',c,a0:-Math.PI/2,L:[H1,W,h,inc,bot,F],d:[90,-90,-th,-(90-th),90],gv:{H1,W,h,Ht,F,th,r},calc:[3,4]})}
+function pfU(h1,b,h2,c){return pMk({fam:'u',name:'Profilé en U',c,a0:-Math.PI/2,L:[h1,b,h2],d:[90,90],calc:[]})}
+function pfChap(a,h,b,c){return pMk({fam:'chap',name:'Profilé chapeau',c,a0:0,L:[a,h,b,h,a],d:[90,-90,-90,90],calc:[]})}
+const pRi=(a,b)=>Math.round(a+Math.random()*(b-a));
+function pGenDev(first){if(first)return pfC1B();const f=pick(['c1b','u','chap']),c=pick(PCOMB.slice(1,4));
+ if(f==='c1b'){for(let t=0;t<40;t++){const th=pick([30,45,60]),W=pRi(34,46),h=pRi(16,24),Ht=h+pRi(20,30),r=Ht-h;if(W-r*Math.tan(rad(th))<14)continue;return pfC1B(pRi(34,46),W,h,Ht,pRi(18,28),th,c)}return pfC1B()}
+ if(f==='u')return pfU(pRi(15,30),pRi(30,60),pRi(15,30),c);return pfChap(pRi(12,20),pRi(15,28),pRi(22,40),c)}
+function pGenGam(first){if(first){const pf=pfC1B();pf.sol=pSolve(pf);return pf}
+ for(let t=0;t<14;t++){const pf=pGenDev(false);if(pf.fam==='u'&&Math.random()<.6){pf.L[0]=pRi(28,40);pf.L[2]=pRi(28,40);pf.L[1]=pRi(28,40)}
+  for(const pu of['droit','cygne']){pf.punch=pu;const s=pSolve(pf);if(s.count>0){pf.sol=s;return pf}}}
+ const pf=pfC1B();pf.sol=pSolve(pf);return pf}
+
+
+/* ===================== PLIAGE : dessins ===================== */
+function pFit(pts,Wv,Hv,m){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ const aw=Wv-m[0]-m[1],ah=Hv-m[2]-m[3],sc=Math.min(aw/Math.max(x1-x0,1),ah/Math.max(y1-y0,1)),ox=m[0]+(aw-(x1-x0)*sc)/2-x0*sc,oy=m[2]+(ah-(y1-y0)*sc)/2+y1*sc;
+ return{sc,X:x=>+(ox+x*sc).toFixed(1),Y:y=>+(oy-y*sc).toFixed(1)}}
+const pPath=(o,X,Y)=>'M'+o.map(([x,y])=>X(x)+' '+Y(y)).join('L')+'Z';
+const PRED='#d23c2c',PBLU='#2f6fd0',PGRN='#1f9d55';
+function pDim(X,Y,Pa,Pb,u,nr,off,t){const pa=[X(Pa[0]),Y(Pa[1])],pb=[X(Pb[0]),Y(Pb[1])],ns=[nr[0],-nr[1]],qa=pa[0]*ns[0]+pa[1]*ns[1],qb=pb[0]*ns[0]+pb[1]*ns[1],q=Math.max(qa,qb)+off;
+ const da=[pa[0]+(q-qa)*ns[0],pa[1]+(q-qa)*ns[1]],db=[pb[0]+(q-qb)*ns[0],pb[1]+(q-qb)*ns[1]],F=v=>v.toFixed(1);
+ const ex=(p,d)=>P.ln(F(p[0]+ns[0]*3),F(p[1]+ns[1]*3),F(d[0]+ns[0]*4),F(d[1]+ns[1]*4));
+ let ang=Math.atan2(db[1]-da[1],db[0]-da[0])*180/Math.PI;if(ang>90.5)ang-=180;if(ang<-89.5)ang+=180;
+ const tx=(da[0]+db[0])/2+ns[0]*8,ty=(da[1]+db[1])/2+ns[1]*8;
+ return ex(pa,da)+ex(pb,db)+P.ln(F(da[0]),F(da[1]),F(db[0]),F(db[1]))+P.arr(da[0],da[1],da[0]-db[0],da[1]-db[1])+P.arr(db[0],db[1],db[0]-da[0],db[1]-da[1])+`<text transform="translate(${F(tx)} ${F(ty)}) rotate(${F(ang)})" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">${t}</text>`}
+const pFmt=v=>fr(v,Math.abs(v-Math.round(v))<1e-9?0:Math.abs(v*10-Math.round(v*10))<1e-9?1:2);
+function pPlanSvg(pf,o={}){const{R,g}=pRefs(pf),ol=pOutline(g.pts,pf.e),Hv=o.h||300,n=pf.d.length;
+ const{X,Y}=pFit(ol.concat(R),360,Hv,o.m||[48,62,30,36]);
+ const cx=g.pts.reduce((a,q)=>a+q.x,0)/g.pts.length,cy=g.pts.reduce((a,q)=>a+q.y,0)/g.pts.length;
+ let h=`<path d="${pPath(ol,X,Y)}" style="fill:#dfe2e7;stroke:#151515;stroke-width:1.4"/>`;
+ const sdir=i=>{const q=g.pts[g.seg[i].i0];return[Math.cos(q.a),Math.sin(q.a)]};
+ const segDim=(i,off=16)=>{const u=sdir(i);let nr=[-u[1],u[0]];const mx=(R[i][0]+R[i+1][0])/2,my=(R[i][1]+R[i+1][1])/2;if((mx-cx)*nr[0]+(my-cy)*nr[1]<0)nr=[-nr[0],-nr[1]];return pDim(X,Y,R[i],R[i+1],u,nr,off,pFmt(pf.L[i]))};
+ if(o.dims!==false){if(pf.fam==='c1b'&&!o.all){const v=pf.gv;h+=segDim(0)+segDim(1)+segDim(2)+segDim(5)+pDim(X,Y,R[2],R[4],[0,1],[1,0],40,pFmt(v.Ht));
+   const C=[X(R[3][0]),Y(R[3][1])],u=sdir(3),us=[u[0],-u[1]],r1=34;h+=P.ln(C[0],C[1],C[0],C[1]+48,'ax')+P.ln(C[0],C[1],(C[0]+us[0]*48).toFixed(1),(C[1]+us[1]*48).toFixed(1),'ax');
+   const a1=Math.PI/2,a2=Math.atan2(us[1],us[0]),pa=[C[0]+r1*Math.cos(a1),C[1]+r1*Math.sin(a1)],pb=[C[0]+r1*Math.cos(a2),C[1]+r1*Math.sin(a2)],am=(a1+a2)/2;
+   h+=`<path d="M${pa[0].toFixed(1)} ${pa[1].toFixed(1)}A${r1} ${r1} 0 0 ${a2>a1?1:0} ${pb[0].toFixed(1)} ${pb[1].toFixed(1)}"/>`+`<text x="${(C[0]+(r1+12)*Math.cos(am)).toFixed(1)}" y="${(C[1]+(r1+12)*Math.sin(am)+4).toFixed(1)}" text-anchor="middle" style="font-size:12px">${v.th}°</text>`;
+   h+=P.ln(X(R[1][0]),Y(R[1][1]),X(R[5][0]),Y(R[5][1]),'ax')}
+  else for(let i=0;i<=n;i++)h+=segDim(i)}
+ if(o.apex)for(let j=1;j<=n;j++)h+=`<circle cx="${X(R[j][0])}" cy="${Y(R[j][1])}" r="3.2" style="fill:${PRED};stroke:none"/>`;
+ if(o.letters!==false)for(let j=0;j<n;j++){const ax=X(R[j+1][0]),ay=Y(R[j+1][1]),dx=ax-X(cx),dy=ay-Y(cy),L=Math.hypot(dx,dy)||1;h+=`<text x="${(ax+dx/L*14).toFixed(1)}" y="${(ay+dy/L*14+5).toFixed(1)}" text-anchor="middle" style="fill:${PRED};font-weight:700;font-size:14px">${pLet(j)}</text>`}
+ if(o.labels)for(let i=0;i<=n;i++){const a=g.pts[g.seg[i].i0],b=g.pts[g.seg[i].i1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=X(cx)-X(mx),dy=Y(cy)-Y(my),L=Math.hypot(dx,dy)||1,k=Math.min(13,L*.6);h+=`<text x="${(X(mx)+dx/L*k).toFixed(1)}" y="${(Y(my)+dy/L*k+4).toFixed(1)}" text-anchor="middle" style="fill:#55585e;font-size:11px;font-weight:600">L${i+1}</text>`}
+ if(o.note)h+=uTxt(180,Hv-8,o.note,'middle',11);
+ return usvg(h,`${pf.name} : profil plié et cotes extérieures`,Hv)}
+/* calque : outillage et pièce, avant (pointillé) et après le pli (plein) */
+function pCalqueSvg(pf,mask,j,side,res,o={}){const fs0=pf.d.map((_,i)=>mask>>i&1);fs0[j]=0;const fs1=fs0.slice();fs1[j]=1;
+ const A0=pPlace(pf,fs0,j,side),A1=pPlace(pf,fs1,j,side),o0=pOutline(A0.g.pts,pf.e,A0.T),o1=pOutline(A1.g.pts,pf.e,A1.T),tl=pTools(pf,A1.tip),bt=res?res.bt:pButee(pf,mask,j,side),Xb=bt&&bt.X;
+ const pts=o0.concat(o1,[[-tl.Wd-4,-tl.Hd-6],[tl.Wd+4,-tl.Hd-6],[0,A1.tip+34]]);if(Xb)pts.push([-Xb-16,0]);
+ let om=null;if(res&&res.coll.length){const f=res.coll[0].f;if(f>0&&f<1){const fsm=fs0.slice();fsm[j]=f;const Am=pPlace(pf,fsm,j,side);om=pOutline(Am.g.pts,pf.e,Am.T);pts.push(...om)}}
+ const Hv=o.h||260,{X,Y,sc}=pFit(pts,360,Hv,[16,16,14,30]);
+ let h=`<g style="stroke:${PBLU};stroke-width:1.3;fill:rgba(47,111,208,.13)"><path d="${pPath(tl.beam,X,Y)}"/><path d="${pPath(tl.die,X,Y)}"/><path d="${pPath(tl.punch,X,Y)}"/></g>`;
+ h+=`<line x1="${X(0)}" y1="${Y(-tl.Hd)}" x2="${X(0)}" y2="${Y(A1.tip+34)}" style="stroke:${PBLU};stroke-width:.8;stroke-dasharray:10 3 2 3"/>`;
+ if(Xb){const bx=X(-Xb),by=Y(0);h+=`<rect x="${(bx-12).toFixed(1)}" y="${(by-16).toFixed(1)}" width="12" height="22" style="fill:rgba(31,157,85,.35);stroke:${PGRN};stroke-width:1.4"/>`;
+  const yy=Y(0)+18;h+=`<g style="stroke:${PGRN}">${P.ln(bx,by+6,bx,yy+4)}${P.ln(X(0),by+4,X(0),yy+4)}${P.ln(bx,yy,X(0),yy)}</g>${P.arr(bx,yy,-1,0)}${P.arr(X(0),yy,1,0)}<text x="${((bx+X(0))/2).toFixed(1)}" y="${yy+15}" text-anchor="middle" style="fill:${PGRN};font-weight:700;font-size:12px">${o.showX?'X = '+fr(Xb,2):'X'}</text>`}
+ h+=`<path d="${pPath(o0,X,Y)}" style="fill:none;stroke:${PRED};stroke-width:1.1;stroke-dasharray:4 3"/>`;
+ if(om)h+=`<path d="${pPath(om,X,Y)}" style="fill:none;stroke:#ff8a00;stroke-width:1.2;stroke-dasharray:2 2"/>`;
+ h+=`<path d="${pPath(o1,X,Y)}" style="fill:rgba(210,60,44,.28);stroke:${PRED};stroke-width:1.5"/>`;
+ if(res)for(const c of res.coll)h+=`<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="7" style="fill:none;stroke:#ff4f00;stroke-width:2.4"/>`;
+ if(o.lab){const t=(x,y,s,c='#151515',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:12px;font-weight:600">${s}</text>`;
+  h+=t(X(0)+16,Math.max(14,Y(A1.tip+26)),'Poinçon',PBLU,'start')+t(X(tl.Wd)+6,Y(-tl.Hd*.45),'Matrice (V)',PBLU,'start')+(Xb?t(X(-Xb)-6,Y(0)-22,'Butée',PGRN,'end'):'')+t(X(0)+4,Y(-tl.Hd)+14,'ligne de pli','#2f6fd0','start')}
+ return usvg(h,'Calque : poinçon, matrice, butée et pièce avant et après le pli',Hv)}
+
+/* ===================== PLIAGE : 3D ===================== */
+function pExt(T,poly,dep,m){const g=new T.ExtrudeGeometry(new T.Shape(T3.v2(poly)),{depth:dep,bevelEnabled:false,curveSegments:1});g.translate(0,0,-dep/2);return new T.Mesh(g,m)}
+function p3Press(pf,mask,j,side,bad){const T=THREE,s=ubase(),W=pf.W,fs0=pf.d.map((_,i)=>mask>>i&1),tl=pTools(pf,0),bt=pButee(pf,mask,j,side);
+ const mT=umat(0x5b8ee0,{metalness:.55,roughness:.32}),mD=umat(0x3d68b3,{metalness:.5,roughness:.4}),mB=umat(0x4b4f57,{roughness:.8}),mP=umat(bad?0xe5484d:0xd2d6dc,{metalness:.45,roughness:.35,side:T.DoubleSide}),mG=umat(0x1f9d55,{roughness:.5});
+ s.add(pExt(T,tl.die,W+80,mD));s.add(T3.box(70,50,W+140,mB,0,-tl.Hd-25,0));
+ const pu=new T.Group();pu.add(pExt(T,tl.punch3,W+80,mT));pu.add(T3.box(60,26,W+140,mB,0,133,0));s.add(pu);
+ if(bt.X){for(const z of[-W/3,W/3])s.add(T3.box(10,16,10,mG,-bt.X-5,6,z));s.add(T3.box(8,8,W+40,mB,-bt.X-16,4,0))}
+ let part=null;const api={scene:s,upd(){},tm:0,
+  setF(f){const fs=fs0.slice();fs[j]=f;const pl=pPlace(pf,fs,j,side),ol=pOutline(pl.g.pts,pf.e,pl.T),geo=new T.ExtrudeGeometry(new T.Shape(T3.v2(ol)),{depth:W,bevelEnabled:false,curveSegments:1});geo.translate(0,0,-W/2);
+   if(part){part.geometry.dispose();part.geometry=geo}else{part=new T.Mesh(geo,mP);s.add(part)}pu.position.y=pl.tip},
+  tick(dt){this.tm=(this.tm+dt)%4.4;const t=this.tm,f=t<.7?0:t<2.9?(t-.7)/2.2:t<3.8?1:1-(t-3.8)/.6;this.setF(Math.max(0,Math.min(1,f)))}};
+ api.setF(0);return Object.assign(api,{t:[0,12,0],d:300,az:.32,el:.2})}
+function p3Fold(pf){const T=THREE,s=ubase(),W=pf.W,n=pf.d.length,mP=umat(0xd2d6dc,{metalness:.45,roughness:.35,side:T.DoubleSide});let part=null;
+ const labs=pf.d.map((_,j)=>{const L=ulab(pLet(j),'#d23c2c');L.scale.set(13,6.5,1);s.add(L);return L});
+ const fin=pGeo(pf,null),hz=pf.L.map((l,i)=>l*Math.abs(Math.cos(fin.pts[fin.seg[i].i0].a))),ref=hz.indexOf(Math.max(...hz)),mid=(g,i)=>{const a=g.pts[g.seg[i].i0],b=g.pts[g.seg[i].i1];return[(a.x+b.x)/2,(a.y+b.y)/2,a.a]};
+ const fc=[fin.pts.reduce((a,q)=>a+q.x,0)/fin.pts.length,fin.pts.reduce((a,q)=>a+q.y,0)/fin.pts.length],fm=mid(fin,ref);
+ const api={scene:s,upd(){},tm:0,mode:'anim',
+  setF(f){const g=pGeo(pf,pf.d.map(()=>f)),m=mid(g,ref),rot=fm[2]-m[2],c=Math.cos(rot),sn=Math.sin(rot),Tm=(x,y)=>{const dx=x-m[0],dy=y-m[1];return[c*dx-sn*dy+fm[0]-fc[0],sn*dx+c*dy+fm[1]-fc[1]]};
+   const ol=pOutline(g.pts,pf.e,Tm),geo=new T.ExtrudeGeometry(new T.Shape(T3.v2(ol)),{depth:W,bevelEnabled:false,curveSegments:1});geo.translate(0,0,-W/2);
+   if(part){part.geometry.dispose();part.geometry=geo}else{part=new T.Mesh(geo,mP);s.add(part)}
+   g.bend.forEach((b,i)=>{const[x,y]=Tm(b.mx,b.my);labs[i].position.set(x,y,W/2+8)})},
+  tick(dt){if(this.mode!=='anim')return;this.tm=(this.tm+dt)%5;const t=this.tm,f=t<.8?0:t<3.3?(t-.8)/2.5:t<4.3?1:1-(t-4.3)/.7;this.setF(Math.max(0,Math.min(1,f)))}};
+ api.setF(1);return Object.assign(api,{t:[0,0,0],d:Math.max(250,pSumL(pf)*1.8),az:.8,el:.42})}
+function p3mount(key,build){const box=$('#p3');if(!box)return null;if(!g3boot()){box.innerHTML='<p class="v3off">Vue 3D indisponible sur cet appareil : le reste de l\'exercice fonctionne normalement.</p>';return null}
+ try{if(G.key!==key){G.key=key;G.sc=build();G.scene=G.sc.scene;Object.assign(G.v,{az:G.sc.az,el:G.sc.el,d:G.sc.d});G.v.t.set(...G.sc.t)}
+  box.appendChild(G.el);G.ro.disconnect();G.ro.observe(box);g3size();g3draw();return G.sc}catch(err){console.error(err);G.ok=false;box.innerHTML='<p class="v3off">Vue 3D indisponible.</p>';return null}}
+const p3box=(cap,btns)=>`<div class="u3"><div id="p3"></div><div class="v3cap"><span>${cap}</span><span class="row" style="margin:0">${btns||''}<button class="ghost" data-p3r>Vue initiale</button></span></div></div>`;
+
+/* ===================== PLIAGE : exercices ===================== */
+const pfL=pMk({fam:'l',name:'Cornière en L',a0:0,L:[30,50],d:[90],c:PCOMB[2],W:80});
+const pfZ=pMk({fam:'z',name:'Profil en Z',a0:0,L:[25,40,28],d:[90,-90],c:PCOMB[2],W:80});
+const PQ=[
+ [{q:"Le poinçon descend jusqu'au fond du V et y écrase la tôle. C'est le pliage :",o:["En l'air","En frappe","Par cambrage"],a:1,w:"En frappe, le V impose l'angle. En l'air, le poinçon s'arrête avant le fond : l'angle dépend de sa descente."},
+  {q:"En pliage en l'air, qu'est-ce qui fixe l'angle obtenu ?",o:["La profondeur de descente du poinçon","L'angle du V","La position de la butée"],a:0,w:"Un même V donne plusieurs angles selon la descente : c'est l'intérêt du pliage en l'air (moins d'effort, plus de souplesse)."},
+  {q:"Pourquoi règle-t-on un angle un peu plus fermé que l'angle voulu ?",o:["La pièce s'ouvre un peu en relâchant l'outil : c'est le retour élastique","La tôle s'allonge au pli","Pour compenser la perte au pli Δl"],a:0,w:"Seule la part plastique de la déformation reste. La part élastique disparaît au relâchement, l'angle s'ouvre : on plie un peu plus, réglé par essais."},
+  {q:"Lequel a le moins de retour élastique ?",o:["Le pliage en frappe","Le pliage en l'air","Les deux pareil"],a:0,w:"En frappe, la tôle est écrasée au fond du V : le retour élastique est beaucoup plus faible."},
+  {q:"Le retour élastique est plus fort quand on plie :",o:["Perpendiculairement au sens de laminage","Parallèlement au sens de laminage","Le sens ne joue pas"],a:0,w:"Le laminage allonge les grains dans le sens du passage. Ton cours : plier perpendiculairement à ce sens donne plus de retour élastique."}],
+ [{q:"Tôle de 2 mm : quelle ouverture de V en règle usuelle ?",o:["4 mm","12 à 16 mm (6 à 8 e)","40 mm"],a:1,w:"Règle usuelle : V entre 6 et 8 fois l'épaisseur. Trop petit, l'effort explose ; trop grand, le rayon grossit et l'aile minimale s'allonge."},
+  {q:"En pliage en l'air, le rayon intérieur obtenu vaut environ :",o:["V / 6","V / 2","L'épaisseur e"],a:0,w:"Rint ≈ V/6 (ordre de grandeur, selon la matière). Pour Rint = 2 mm, on prend donc un V de 12."},
+  {q:"Pourquoi faut-il une longueur d'aile minimale ?",o:["L'aile doit porter sur les deux bords du V pendant le pli","Pour que la butée soit visible","Pour limiter le retour élastique"],a:0,w:"Si l'aile est plus courte qu'environ V/2, elle tombe dans le V : le pli est impossible avec cette matrice."}],
+ [{q:"Ldév = Σ cotes extérieures + Σ Δl. Le Δl est :",o:["Négatif","Positif","Nul"],a:0,w:"Les cotes extérieures vont jusqu'à l'arête fictive (le coin vif extérieur, points rouges) : elles comptent trop de matière. Δl retire ce surplus."},
+  {q:"Une cote extérieure se mesure :",o:["Jusqu'à l'intersection des faces extérieures (arête fictive)","Sur la fibre neutre","Jusqu'au début de l'arrondi intérieur"],a:0,w:"C'est la cote du plan : de bord à arête fictive, ou d'arête fictive à arête fictive."},
+  {q:"Dans la table de perte au pli, on entre avec :",o:["L'épaisseur, le rayon intérieur et l'angle de pliage","L'épaisseur seule","La longueur de l'aile"],a:0,w:"Δl dépend de e, de Rint et de l'angle : prends la bonne ligne (e, Rint) et la bonne colonne (angle entre les ailes)."},
+  {q:"Un pli qui ne tourne que de 30° (angle entre les ailes 150°) a un Δl :",o:["Plus petit en valeur absolue qu'à 90°","Plus grand qu'à 90°","Égal à celui à 90°"],a:0,w:"Moins le pli tourne, moins il y a d'écart entre cotes extérieures et matière réelle. Dans ton TD : Δl150 = −0,5 contre Δl90 = −3."}],
+ [{q:"La cote X de mise en butée, c'est la distance entre :",o:["La butée et la ligne de pli (axe du poinçon)","La butée et le bord du V","La butée et le bord de la tôle"],a:0,w:"On règle la butée pour que la ligne de pli tombe sous le poinçon."},
+  {q:"X = cote extérieure de l'aile + Δl / 2. Pourquoi la moitié ?",o:["La perte du pli se partage entre les deux ailes","Parce qu'il y a deux plis","À cause du retour élastique"],a:0,w:"Le pli consomme Δl au total, moitié de chaque côté de la ligne de pli."},
+  {q:"Aile de 25 mm (cote extérieure) contre la butée, Δl90 = −3. X = ?",n:23.5,t:.05,u:'mm',d:1,w:"X = 25 + (−3)/2 = 23,5 mm."},
+  {q:"Pour trouver l'ordre des plis, on raisonne :",o:["À l'envers : on cherche les plis qui peuvent finir","Dans l'ordre des lettres du dessin","Du plus grand pli au plus petit"],a:0,w:"Un pli peut finir si, pièce presque finie, rien ne traverse le poinçon ou la matrice et qu'une face franche vient contre la butée."},
+  {q:"Un pli est impossible si :",m:["Une aile déjà pliée traverse le poinçon ou la matrice","Aucune face droite ne vient contre la butée","L'aile est trop courte pour porter sur le V","Il est à 90°"],a:[0,1,2],w:"Les trois premiers critères se vérifient avec le calque. L'angle à 90° n'est pas un problème en soi."},
+  {q:"Deux plis successifs tournent en sens opposés (profil en Z). Entre les deux :",o:["On retourne la pièce","On change de V","Rien de spécial"],a:0,w:"L'intérieur du pli est toujours côté poinçon. Si le pli suivant tourne dans l'autre sens, la face du dessous doit passer dessus."}]];
+const PX=[
+ {id:'pli_def',name:"L'essentiel du pliage",kind:'def'},
+ {id:'pli_dev',name:'Longueur développée',kind:'dev',gen:pGenDev},
+ {id:'pli_gamme',name:'Calque et gamme',kind:'gam',gen:pGenGam}];
+const PXI=Object.fromEntries(PX.map((e,i)=>[e.id,i]));
+let pi=0,ps=null;const pSeen={};
+const px=()=>PX[pi];
+function pFresh(){const e=px(),first=!pSeen[e.id];pSeen[e.id]=1;ps={step:0,ans:{},qd:{},done:[],err:[],ok:0,tot:0,fin:0,p:e.gen?e.gen(first):null,fold:'anim',diag:{}};
+ if(e.kind==='gam'){ps.mask=0;ps.seq=[];ps.cur={}}
+ if(e.kind==='dev'){const p=ps.p,c=PCOMB.find(c=>c.e===p.e&&c.R===p.R);ps.L0=[{q:"Épaisseur de la tôle e :",n:p.e,t:.01,u:'mm',d:1,w:`e = ${fr(p.e,1)} mm, dans le cartouche.`},{q:"Rayon intérieur :",n:p.R,t:.01,u:'mm',d:1,w:`Rint = ${fr(p.R,1)} mm.`},{q:"Nombre de plis :",n:p.d.length,t:.01,d:0,w:`${p.d.length} plis (${p.d.map((_,j)=>pLet(j)).join(', ')}), donc ${p.d.length+1} tronçons.`}];
+  if(p.fam==='c1b')ps.L0.push({q:"Angle entre les ailes au pli C :",n:pAlpha(p,2),t:.5,u:'°',d:0,w:`Le pan incliné fait ${p.gv.th}° avec la verticale : le pli C ne tourne que de ${p.gv.th}°, l'angle entre les ailes vaut 180 − ${p.gv.th} = ${pAlpha(p,2)}°.`},{q:"Angle entre les ailes au pli D :",n:pAlpha(p,3),t:.5,u:'°',d:0,w:`Le pli D tourne de 90 − ${p.gv.th} = ${90-p.gv.th}° pour revenir à l'horizontale : angle entre les ailes ${pAlpha(p,3)}°.`});
+  ps.VQ=[{q:`Quelle ouverture de V choisis-tu pour e = ${fr(p.e,1)} mm et Rint = ${fr(p.R,1)} mm ?`,o:PVS.map(v=>`V ${v}`),a:PVS.indexOf(c.V),w:`V ${c.V} = ${fr(c.V/p.e,1)} e (entre 6 et 8 e), et Rint ≈ V/6 = ${fr(c.V/6,1)} mm, le plus proche des ${fr(p.R,1)} mm demandés.`}]}}
+const pNames=e=>e.kind==='def'?['Le procédé','Le V','Le développé','Butée et gamme']:e.kind==='dev'?['Lire','Le V','Cotes ext.','Développé']:[...ps.p.d.map((_,k)=>`Pli ${k+1}`),'Bilan'];
+const pReach=e=>{const n=pNames(e).length;let i=0;while(i<n-1&&ps.done[i])i++;return i};
+function pOpen(id){uStop();if(PXI[id]!==pi||!ps){pi=PXI[id];pFresh()}pRender()}
+function pTabHtml(pf){const rows=PCOMB;return`<table class="utab vc"><caption>Perte au pli Δl en mm (valeurs d'entraînement)</caption><thead><tr><th>e / Rint</th>${PANG.map(a=>`<th>α = ${a}°</th>`).join('')}</tr></thead><tbody>${rows.map(c=>`<tr${pf&&c.e===pf.e&&c.R===pf.R?' style="font-weight:700"':''}><td>${fr(c.e,1)} / ${fr(c.R,1)}</td>${PANG.map(a=>`<td class="num">${fr(pDl(c.e,c.R,a),1)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="lead">α est l'angle entre les deux ailes une fois pliées (90° pour un pli droit). La ligne 1,5 / 2 reprend les valeurs de ton TD ; au contrôle, prends celles de ta table.</p>`}
+function pCap(e){if(e.kind==='def')return`<b>Presse plieuse, vue de côté.</b> Le poinçon pousse la tôle dans le V de la matrice. La butée arrière place la ligne de pli sous le poinçon, à la distance X.`;
+ const p=ps.p,dl=[...new Set(p.d.map((_,j)=>pAlpha(p,j)))].sort((a,b)=>a-b).map(a=>`Δl${a} = ${fr(pDl(p.e,p.R,a),1)}`).join(' ; ');
+ if(e.kind==='dev')return`<b>${p.name}, ${p.mat}.</b> e = ${fr(p.e,1)} mm, Rint = ${fr(p.R,1)} mm, largeur ${p.W} mm. Cotes extérieures.${p.fam==='c1b'?' Les faces extérieures des deux ailes verticales sont alignées (trait mixte).':''}`;
+ return`<b>${p.name}.</b> e = ${fr(p.e,1)} mm, Rint = ${fr(p.R,1)} mm, V ${p.V}, ${PUNCH[p.punch||'droit'].nm}. Cotes extérieures : ${p.L.map((v,i)=>`L${i+1} = ${fr(v,2)}`).join(' ; ')}. Table : ${dl}.`}
+function pRender(){const e=px();renderCrumbs();$('#pdwg').innerHTML=e.kind==='def'?pCalqueSvg(pfL,0,0,-1,null,{lab:1}):pPlanSvg(ps.p,{labels:e.kind==='gam'||ps.step>=2,apex:e.kind==='dev'&&ps.step>=2});$('#pcap').innerHTML=pCap(e);pSteps()}
+/* questions (même logique que l'usinage) */
+function pQs(list,key){const dn=ps.qd[key];return list.map((q,j)=>{const k=key+'-'+j,a=ps.ans[k];let h=`<div class="qq"><p class="ql">${q.q}</p>`;
+ if(q.o)h+=`<div class="opts">${q.o.map((o,i)=>{let c='opt';if(dn){if(i===q.a)c+=' good';else if(a===i)c+=' bad'}return`<button class="${c}" data-pq="${k}" data-o="${i}" aria-pressed="${a===i}" ${dn?'disabled':''}>${o}</button>`}).join('')}</div>`;
+ else if(q.m){const s=a||[];h+=`<p class="lead">Plusieurs réponses possibles.</p><div class="opts">${q.m.map((o,i)=>{const on=s.includes(i);let c='opt';if(dn){if(q.a.includes(i))c+=on?' good':' miss';else if(on)c+=' bad'}return`<button class="${c}" data-pm="${k}" data-o="${i}" aria-pressed="${on}" ${dn?'disabled':''}>${o}</button>`}).join('')}</div>`}
+ else h+=`<input class="in num" data-pn="${k}" inputmode="decimal" autocomplete="off" placeholder="0,0" value="${esc(a??'')}" ${dn?'disabled':''}>${q.u?`<span class="u">${q.u}</span>`:''}`;
+ if(dn){const ok=uOK(q,a);h+=`<p class="fb ${ok?'y':'n'}"><b>${ok?'Juste.':'Faux.'}</b> ${!q.o&&!q.m&&!ok?`Réponse : ${fr(q.n,q.d??2)}. `:''}${q.w}</p>`}
+ return h+'</div>'}).join('')}
+function pValQs(list,key){for(let j=0;j<list.length;j++){const q=list[j],a=ps.ans[key+'-'+j];if(q.o?a===undefined:q.m?!(a&&a.length):!Number.isFinite(num(a)))return"Réponds à toutes les questions avant de valider."}
+ list.forEach((q,j)=>{const a=ps.ans[key+'-'+j],ok=uOK(q,a);ps.tot++;if(ok)ps.ok++;else ps.err.push({e:`${q.q.replace(/ [?:]$/,'')} : tu as répondu « ${uAnsTxt(q,a)} », la bonne réponse est « ${q.o?q.o[q.a]:q.m?q.a.map(i=>q.m[i]).join(', '):fr(q.n,q.d??2)} ».`,r:q.w})});ps.qd[key]=1;return''}
+const pBtn=(k,dn,last)=>dn?(!last?`<button class="go" data-pnext>Étape suivante</button>`:''):`<button class="go" data-pval="${k}">Valider</button><p class="msg" id="pmsg"></p>`;
+const pIn=(k,lab,u,res)=>`<div class="qq"><p class="ql">${lab}</p><input class="in num" data-pn="${k}" inputmode="decimal" autocomplete="off" value="${esc(ps.ans[k]??'')}" ${res?'disabled':''}>${u?`<span class="u">${u}</span>`:''}${res?`<p class="fb ${res.ok?'y':'n'}"><b>${res.ok?'Juste.':'Faux.'}</b> ${res.m}</p>`:''}</div>`;
+const near2=(a,b,t=.06)=>Math.abs(a-b)<=t;
+/* diagnostics */
+function pCoteDiag(p,i,v){const L=p.L[i];if(near2(v,L))return{ok:1,m:i===3&&p.fam==='c1b'?`L4 = (${p.gv.Ht} − ${p.gv.h}) / cos ${p.gv.th}° = ${fr(L,2)}.`:i===4&&p.fam==='c1b'?`L5 = ${p.gv.W} − ${p.gv.r} × tan ${p.gv.th}° = ${fr(L,2)}.`:'Lu sur le plan.'};
+ if(p.fam==='c1b'&&i===3){const g=p.gv,c=Math.cos(rad(g.th)),s=Math.sin(rad(g.th));
+  if(near2(v,g.r,.1))return{ok:0,m:`Tu as pris la hauteur ${g.r} : le pan incliné est plus long. L4 = ${g.r} / cos ${g.th}° = ${fr(L,2)}.`};
+  if(near2(v,g.Ht/c,.1))return{ok:0,m:`Tu es parti de ${g.Ht} : retire d'abord les ${g.h} de l'aile verticale, la hauteur du pan vaut ${g.Ht} − ${g.h} = ${g.r}. L4 = ${fr(L,2)}.`};
+  if(near2(v,g.r/s,.1))return{ok:0,m:`Les ${g.th}° sont pris par rapport à la verticale : la hauteur ${g.r} est le côté adjacent, donc cos et pas sin. L4 = ${fr(L,2)}.`};
+  if(near2(v,g.r*c,.1))return{ok:0,m:`Tu as multiplié par cos au lieu de diviser : l'hypoténuse est plus longue que la hauteur. L4 = ${fr(L,2)}.`};
+  return{ok:0,m:`L4 = (${g.Ht} − ${g.h}) / cos ${g.th}° = ${fr(L,2)}.`}}
+ if(p.fam==='c1b'&&i===4){const g=p.gv,t=Math.tan(rad(g.th));
+  if(near2(v,g.W,.1))return{ok:0,m:`Tu as repris les ${g.W} : le pan incliné mange une partie de la largeur. L5 = ${g.W} − ${g.r} × tan ${g.th}° = ${fr(L,2)}.`};
+  if(near2(v,g.W-g.r/t,.1))return{ok:0,m:`Décalage horizontal du pan = hauteur × tan ${g.th}° (angle pris depuis la verticale), pas hauteur / tan. L5 = ${fr(L,2)}.`};
+  if(near2(v,g.W-g.r*Math.sin(rad(g.th)),.1))return{ok:0,m:`Le décalage horizontal vaut ${g.r} × tan ${g.th}°, pas × sin. L5 = ${fr(L,2)}.`};
+  return{ok:0,m:`L5 = ${g.W} − ${g.r} × tan ${g.th}° = ${fr(L,2)}.`}}
+ if(near2(v,L-p.e,.1)||near2(v,L-2*p.e,.1))return{ok:0,m:`Tu as retiré l'épaisseur : on garde la cote extérieure telle qu'elle est sur le plan, ${fr(L,2)}.`};
+ return{ok:0,m:`La cote extérieure de L${i+1} vaut ${fr(L,2)}, d'arête fictive à arête fictive.`}}
+function pDlDiag(p,j,v){const a=pAlpha(p,j),dl=pDlj(p,j);if(near2(v,dl,.051))return{ok:1,m:`Ligne e = ${fr(p.e,1)} / Rint = ${fr(p.R,1)}, colonne α = ${a}° : ${fr(dl,1)}.`};
+ if(near2(v,-dl,.051))return{ok:0,m:`La perte au pli est négative : ${fr(dl,1)}.`};
+ for(const b of PANG)if(b!==a&&near2(v,pDl(p.e,p.R,b),.051))return{ok:0,m:`Tu as lu la colonne α = ${b}° : au pli ${pLet(j)}, l'angle entre les ailes vaut ${a}°. Δl = ${fr(dl,1)}.`};
+ for(const c of PCOMB)if((c.e!==p.e||c.R!==p.R)&&near2(v,pDl(c.e,c.R,a),.051))return{ok:0,m:`Tu as lu la ligne ${fr(c.e,1)} / ${fr(c.R,1)} : ici e = ${fr(p.e,1)} et Rint = ${fr(p.R,1)}. Δl = ${fr(dl,1)}.`};
+ return{ok:0,m:`Ligne ${fr(p.e,1)} / ${fr(p.R,1)}, colonne α = ${a}° : ${fr(dl,1)}.`}}
+function pLdDiag(p,v,Ls,Ds){const Lx=pLdev(p),sL=pSumL(p),sD=pSumDl(p);if(near2(v,Lx,.15))return{ok:1,m:`Ldév = ${fr(sL,2)} + (${fr(sD,1)}) = ${fr(Lx,2)} mm.`};
+ if(Number.isFinite(Ls)&&Number.isFinite(Ds)&&near2(v,Ls+Ds,.15))return{ok:1,m:`Juste avec tes valeurs : erreur reportée, pas comptée deux fois. Avec les bonnes : ${fr(Lx,2)} mm.`};
+ if(near2(v,sL,.15))return{ok:0,m:`C'est la somme des cotes extérieures : il manque les pertes au pli. Ldév = ${fr(sL,2)} + (${fr(sD,1)}) = ${fr(Lx,2)} mm.`};
+ if(near2(v,sL-sD,.15))return{ok:0,m:`Tu as ajouté les pertes au lieu de les retirer : Δl est négatif. Ldév = ${fr(Lx,2)} mm.`};
+ return{ok:0,m:`Ldév = Σ cotes ext + Σ Δl = ${fr(sL,2)} + (${fr(sD,1)}) = ${fr(Lx,2)} mm.`}}
+function pWhy(pf,res,j,side){const m=[],byT={};for(const c of res.coll){(byT[c.tool]=byT[c.tool]||{s:new Set(),f:c.f}).s.add(c.seg+1)}
+ for(const t in byT){const L=[...byT[t].s].map(i=>'L'+i),f=byT[t].f;m.push(`${L.length>1?"les ailes "+L.join(' et ')+' traversent':"l'aile "+L[0]+' traverse'} ${t==='poinçon'?'le poinçon':t==='matrice'?'la matrice':'le tablier'}${f===0?' dès la mise en place':f===1?' en fin de pli':' pendant le pli (contour orange)'}`)}
+ if(res.bt.type==='incl')m.push(`côté butée, la tôle repart en biais après le pli ${pLet(res.bt.bend)} (${pAlpha(pf,res.bt.bend)}°) : aucune face droite ne vient contre la butée`);
+ for(const sd of res.short)m.push(`côté L${(sd<0?j:j+1)+1}, il reste trop peu de tôle à plat pour porter sur le V ${pf.V}`);return m}
+function pXDiag(p,bt,j,v,other){const X=bt.X,h=pDlj(p,j)/2;if(near2(v,X))return{ok:1,m:`X = ${bt.path.map(i=>fr(p.L[i],2)).join(' + ')}${bt.mid.map(k=>` + (${fr(pDlj(p,k),1)})`).join('')} + (${fr(pDlj(p,j),1)}) / 2 = ${fr(X,2)} mm.`};
+ if(near2(v,X-h))return{ok:0,m:`Tu as oublié Δl / 2 : X = cote + Δl / 2 = ${fr(X,2)} mm.`};
+ if(near2(v,X+h))return{ok:0,m:`Tu as mis Δl entier : chaque aile ne prend que la moitié de la perte du pli. X = ${fr(X,2)} mm.`};
+ if(near2(v,X-2*h))return{ok:0,m:`Signe : Δl est négatif, X est un peu plus petit que la cote. X = ${fr(X,2)} mm.`};
+ if(bt.mid.length&&near2(v,X-bt.mid.reduce((a,k)=>a+pDlj(p,k),0)))return{ok:0,m:`Entre la butée et le pli, il reste ${bt.mid.length>1?'des plis':'le pli '+pLet(bt.mid[0])} pas encore fait${bt.mid.length>1?'s':''} : sa perte compte en entier. X = ${fr(X,2)} mm.`};
+ if(other&&other.X&&near2(v,other.X))return{ok:0,m:`C'est la cote de l'autre côté du pli : ici, c'est L${bt.seg+1} qui est contre la butée. X = ${fr(X,2)} mm.`};
+ return{ok:0,m:`X = cote extérieure côté butée + Δl / 2 = ${fr(X,2)} mm.`}}
+
+/* ===================== PLIAGE : étapes ===================== */
+function pSteps(){uStop();const e=px(),names=pNames(e),r=pReach(e),k=ps.step,last=names.length-1;
+ let h=`<ol class="stp">${names.map((n,i)=>`<li class="${i===k?'on':''}${ps.done[i]?' ok':''}"><button data-pgo="${i}" ${i>r?'disabled':''}>${e.kind==='gam'?n:(i+1)+'. '+n}</button></li>`).join('')}</ol>`;
+ h+=(e.kind==='def'?pDefStep:e.kind==='dev'?pDevStep:pGamStep)(e,k,last);
+ if(ps.fin&&k===last)h+=pResult(e);
+ $('#psteps').innerHTML=h;pAfter(e,k)}
+function pAfter(e,k){if(!$('#p3'))return;let sc=null;
+ if(e.kind==='def')sc=p3mount('pdef',()=>p3Press(pfL,0,0,-1,false));
+ else if(e.kind==='dev'){sc=p3mount(ps,()=>p3Fold(ps.p));if(sc){sc.mode=ps.fold;if(ps.fold!=='anim')sc.setF(ps.fold==='flat'?0:1);g3draw()}}
+ else{const c=ps.view||ps.cur;if(c&&c.tr)sc=p3mount(`g${ps.p.L.join()}|${c.mk}|${c.j}|${c.side}`,()=>p3Press(ps.p,c.mk,c.j,c.side,!c.tr.ok))}
+ if(sc&&sc.tick&&(e.kind!=='dev'||ps.fold==='anim'))uLoop()}
+function pDefStep(e,k,last){const dn=ps.done[k],Q=PQ[k];let ill='';
+ if(k===0)ill=p3box('Presse plieuse animée : le poinçon descend, les deux ailes remontent autour de la ligne de pli. Fais glisser pour tourner.');
+ if(k===1)ill=`<div class="paper">${pCalqueSvg(pfL,0,0,-1,null,{lab:1,h:230})}</div><p class="lead">Les ailes portent sur les deux bords du V. En l'air, le rayon intérieur obtenu vaut environ V / 6.</p>`;
+ if(k===2)ill=`<div class="paper">${pPlanSvg(pfL,{apex:1,letters:false,h:220})}</div><p class="lead">Points rouges : les arêtes fictives, où se croisent les faces extérieures. Les cotes extérieures vont jusque-là.</p>`;
+ if(k===3)ill=`<div class="paper">${pCalqueSvg(pfZ,1,1,-1,null,{lab:1,showX:1,h:240})}</div><p class="lead">Profil en Z, 2e pli : la pièce a été retournée, l'aile déjà pliée vient contre la butée. X = 25 + (${fr(pDlj(pfZ,1),1)}) / 2 = ${fr(pButee(pfZ,1,1,-1).X,2)} mm.</p>`;
+ return`${ill}${pQs(Q,'Q'+k)}${pBtn(k,dn,k===last)}`}
+function pDevStep(e,k,last){const dn=ps.done[k],p=ps.p,n=p.d.length,fb=`<button class="ghost" data-pf="flat" aria-pressed="${ps.fold==='flat'}">À plat</button><button class="ghost" data-pf="bent" aria-pressed="${ps.fold==='bent'}">Plié</button><button class="ghost" data-pf="anim" aria-pressed="${ps.fold==='anim'}">Animer</button>`;
+ if(k===0)return`<p class="lead">Lis le plan et le cartouche. La vue 3D montre la tôle qui passe du flan à plat à la pièce pliée.</p>${p3box('Fais glisser pour tourner.',fb)}${pQs(ps.L0,'L')}${pBtn(0,dn)}`;
+ if(k===1)return`<p class="lead">Choisis la matrice : l'ouverture du V fixe le rayon intérieur en pliage en l'air.</p>${pQs(ps.VQ,'V')}${pBtn(1,dn)}`;
+ if(k===2){let h=`<p class="lead">Donne la cote extérieure de chaque tronçon, L1 à L${n+1}, d'arête fictive à arête fictive (points rouges sur le plan).${p.fam==='c1b'?' L4 et L5 ne sont pas cotés : trouve-les avec la trigo.':''}</p>`;
+  for(let i=0;i<=n;i++)h+=pIn('C-'+i,`L${i+1}`,'mm',dn?ps.diag['C'+i]:null);return h+pBtn(2,dn)}
+ let h=`<p class="lead">Lis la perte au pli de chaque pli dans la table, puis calcule Ldév = Σ cotes extérieures + Σ Δl.</p>${pTabHtml(p)}`;
+ for(let j=0;j<n;j++)h+=pIn('D-'+j,`Δl au pli ${pLet(j)}`,'mm',dn?ps.diag['D'+j]:null);
+ h+=pIn('D-L','Longueur développée Ldév','mm',dn?ps.diag.L:null);
+ if(dn)h+=p3box(`Flan à plat : ${fr(pLdev(p),1)} mm × ${p.W} mm.`,fb);
+ return h+pBtn(3,dn,true)}
+function pGamStep(e,k,last){const p=ps.p,n=p.d.length,sideL=(j,s)=>`L${(s<0?j:j+1)+1}`;
+ if(k===last){if(!ps.fin)return'<p class="lead">Termine les plis pour voir le bilan.</p>';const one=p.sol.one();
+  return`<h2>Ta gamme</h2><table class="utab"><thead><tr><th>N°</th><th>Pli</th><th>Retourner ?</th><th>Butée</th><th>X</th></tr></thead><tbody>${ps.seq.map((s,i)=>`<tr><td>${i+1}</td><td>${pLet(s.j)} (α = ${pAlpha(p,s.j)}°)</td><td class="${s.retOk===false?'bad':''}">${i?(s.ret?'Oui':'Non'):'-'}</td><td>${sideL(s.j,s.side)}</td><td class="num ${s.Xok?'':'bad'}">${fr(s.Xs,2)}${s.Xok?'':` (${fr(s.X,2)})`}</td></tr>`).join('')}</tbody></table>
+   <p class="lead">Avec cet outillage, ${p.sol.count} gammes passent en comptant le choix du côté butée. Exemple : ${one.map(o=>pLet(o.j)).join(', ')}.</p>`}
+ if(k<ps.seq.length){const s=ps.seq[k];return`<p class="lead">Pli ${pLet(s.j)}, butée côté ${sideL(s.j,s.side)}, X = ${fr(s.X,2)} mm (ta réponse : ${fr(s.Xs,2)}).</p><div class="paper">${pCalqueSvg(p,s.mk,s.j,s.side,null,{showX:1})}</div>`}
+ const c=ps.cur,rem=p.d.map((_,j)=>j).filter(j=>!(ps.mask>>j&1));
+ let h=`<p class="lead">Pose le calque sur le pli à faire : ${k?'les plis déjà faits sont en place sur la pièce. ':''}Choisis le pli, puis l'aile qui vient contre la butée.</p>
+  <div class="qq"><p class="ql">Pli à faire</p><div class="opts">${rem.map(j=>`<button class="opt" data-pb="${j}" aria-pressed="${c.j===j}" ${c.tr&&c.tr.ok?'disabled':''}>${pLet(j)} (α = ${pAlpha(p,j)}°)</button>`).join('')}</div></div>`;
+ if(c.j!=null)h+=`<div class="qq"><p class="ql">Contre la butée</p><div class="opts">${[-1,1].map(s=>`<button class="opt" data-psd="${s}" aria-pressed="${c.side===s}" ${c.tr&&c.tr.ok?'disabled':''}>Aile ${sideL(c.j,s)}</button>`).join('')}</div></div>`;
+ if(!(c.tr&&c.tr.ok))h+=`<button class="go" data-ptry ${c.j==null||c.side==null?'disabled':''}>Poser le calque</button><p class="msg" id="pmsg"></p>`;
+ if(c.tr){const t=c.tr;h+=`<div class="paper" style="margin-top:12px">${pCalqueSvg(p,c.mk,c.j,c.side,t,{})}</div><p class="lead">Pointillé rouge : la pièce au début du pli. Plein : en fin de pli. Cercles orange : collisions.</p>`;
+  if(!t.ok||t.imp){h+=`<p class="fb n"><b>${t.ok?'Impasse.':'Impossible.'}</b> ${t.msg}</p>`+p3box('La pièce passe en rouge : elle ne peut pas être pliée comme ça.')}
+  else{h+=`<p class="fb y"><b>Le calque passe.</b> Pas de collision, ${t.bt.type==='bord'?'le bord de la tôle':`l'aile pliée au pli ${pLet(t.bt.bend)}`} vient contre la butée.</p>`+p3box('Le pli en vrai : le poinçon descend, les ailes remontent. Fais glisser pour tourner.');
+   if(k>0)h+=pQs([ps.RQ],'R'+k);h+=pIn('X-'+k,`Cote de mise en butée X`,'mm',null)+`<button class="go" data-pval="${k}">Valider</button><p class="msg" id="pmsg"></p>`}}
+ return h}
+function pTry(){const p=ps.p,c=ps.cur,k=ps.seq.length,t=p.sol.C(ps.mask,c.j,c.side),imp=t.ok&&p.sol.W(ps.mask|1<<c.j)===0;let msg='';
+ if(!t.ok)msg=`Le pli ${pLet(c.j)} avec l'aile ${(c.side<0?'L'+(c.j+1):'L'+(c.j+2))} en butée ne passe pas : ${pWhy(p,t,c.j,c.side).join(' ; ')}. Choisis un autre pli ou l'autre côté.`;
+ else if(imp){const m2=ps.mask|1<<c.j,nx=p.d.map((_,j)=>j).filter(j=>!(m2>>j&1)),bl=[];for(const j2 of nx){const w=[-1,1].map(s=>p.sol.C(m2,j2,s)).find(r=>!r.ok);if(w&&[-1,1].every(s=>!p.sol.C(m2,j2,s).ok))bl.push(`le pli ${pLet(j2)} (${pWhy(p,w,j2,w===p.sol.C(m2,j2,-1)?-1:1)[0]||'bloqué'})`)}
+  msg=`Ce pli passe, mais après lui plus aucun ordre ne fonctionne${bl.length?' : '+bl.slice(0,2).join(', puis ')+' deviendrait impossible':', les plis restants se bloquent plus loin'}. Garde ce pli pour plus tard.`}
+ c.tr=Object.assign({},t,{imp,msg});c.mk=ps.mask;ps.tot++;
+ if(t.ok&&!imp){ps.ok++;const prev=ps.seq[k-1];if(k>0){const ret=Math.sign(p.d[c.j])!==Math.sign(p.d[prev.j]);ps.RQ={q:`Par rapport au pli ${pLet(prev.j)}, tu retournes la pièce ?`,o:['Oui','Non'],a:ret?0:1,w:ret?`Le pli ${pLet(c.j)} tourne dans l'autre sens que le pli ${pLet(prev.j)} : l'intérieur du pli est toujours côté poinçon, donc la face du dessous passe dessus.`:`Même sens que le pli ${pLet(prev.j)} : l'intérieur du pli reste côté poinçon, pas besoin de retourner.`}}}
+ else ps.err.push({e:`Gamme, pli ${k+1} : ${pLet(c.j)} avec l'aile ${c.side<0?'L'+(c.j+1):'L'+(c.j+2)} en butée.`,r:msg});
+ pSteps()}
+
+/* ===================== PLIAGE : validation ===================== */
+function pVal(k){const e=px(),p=ps.p;let m='';const last=pNames(e).length-1;
+ if(e.kind==='def'){m=pValQs(PQ[k],'Q'+k);if(!m){ps.done[k]=1;if(k===last)return pFinish(e);return pSteps()}}
+ else if(e.kind==='dev'){
+  if(k===0)m=pValQs(ps.L0,'L');else if(k===1)m=pValQs(ps.VQ,'V');
+  else if(k===2){const v=p.L.map((_,i)=>num(ps.ans['C-'+i]));if(v.some(x=>!Number.isFinite(x)))m='Donne toutes les cotes extérieures.';else v.forEach((x,i)=>{const r=pCoteDiag(p,i,x);ps.diag['C'+i]=r;ps.tot++;if(r.ok)ps.ok++;else ps.err.push({e:`L${i+1} : tu as trouvé ${fr(x,2)}, la cote extérieure vaut ${fr(p.L[i],2)}.`,r:r.m})})}
+  else if(k===3){const v=p.d.map((_,j)=>num(ps.ans['D-'+j])),L=num(ps.ans['D-L']);if(v.some(x=>!Number.isFinite(x))||!Number.isFinite(L))m='Donne chaque Δl et la longueur développée.';
+   else{v.forEach((x,j)=>{const r=pDlDiag(p,j,x);ps.diag['D'+j]=r;ps.tot++;if(r.ok)ps.ok++;else ps.err.push({e:`Δl au pli ${pLet(j)} : tu as lu ${fr(x,1)}, la table donne ${fr(pDlj(p,j),1)}.`,r:r.m})});
+    const Cs=p.L.map((_,i)=>num(ps.ans['C-'+i])),r=pLdDiag(p,L,Cs.reduce((a,b)=>a+b,0),v.reduce((a,b)=>a+b,0));ps.diag.L=r;ps.tot++;if(r.ok)ps.ok++;else ps.err.push({e:`Ldév : tu as trouvé ${fr(L,2)} mm, la bonne valeur est ${fr(pLdev(p),2)} mm.`,r:r.m});ps.fold='flat'}}
+  if(!m){ps.done[k]=1;if(k===3)return pFinish(e);return pSteps()}}
+ else{const c=ps.cur,xs=num(ps.ans['X-'+k]);if(!Number.isFinite(xs))m='Donne la cote X.';else if(k>0&&ps.ans['R'+k+'-0']===undefined)m='Dis si tu retournes la pièce.';
+  else{const bt=c.tr.bt,other=pButee(p,ps.mask,c.j,-c.side),r=pXDiag(p,bt,c.j,xs,other);ps.tot++;if(r.ok)ps.ok++;else ps.err.push({e:`X du pli ${pLet(c.j)} : tu as trouvé ${fr(xs,2)} mm, la bonne valeur est ${fr(bt.X,2)} mm.`,r:r.m});
+   let retOk=null,ret=null;if(k>0){m=pValQs([ps.RQ],'R'+k);ret=ps.RQ.a===0;retOk=uOK(ps.RQ,ps.ans['R'+k+'-0'])}
+   ps.seq.push({j:c.j,side:c.side,mk:ps.mask,X:bt.X,Xs:xs,Xok:!!r.ok,Xm:r.m,ret,retOk});ps.mask|=1<<c.j;ps.done[k]=1;ps.cur={};ps.lastX=r;ps.step=k+1;
+   if(ps.mask===p.sol.full)return pFinish(e);pSteps();const el=$('#pmsg0');return}}
+ if(m){const el=$('#pmsg');if(el)el.textContent=m}}
+function pFinish(e){ps.fin=1;const last=pNames(e).length-1;ps.done[last]=1;ps.step=last;const s=ps.tot?ps.ok/ps.tot:0,prev=scores[e.id];scores[e.id]={b:Math.max(prev?prev.b:0,s)};save();pSteps()}
+function pResult(e){return`<div class="res"><p class="score num">${ps.ok} / ${ps.tot}</p><p class="lead">bonnes réponses sur cet exercice</p>
+ <h2>Pour ton carnet d'erreurs</h2>${ps.err.length?`<ul>${ps.err.map(x=>`<li><b>${x.e}</b><br>${x.r}</li>`).join('')}</ul>`:'<p>Aucune erreur : rien à noter.</p>'}
+ <div class="row" style="margin-top:14px"><button class="ghost" data-pcopy>Copier pour le carnet</button><span class="lead" id="pcpm"></span></div>
+ <div class="row" style="margin-top:18px"><button class="go" data-pnew>${e.gen?'Nouvelle pièce':'Recommencer'}</button><button class="ghost" data-pnx>Exercice suivant</button></div></div>`}
+
+/* ===================== PLIAGE : événements ===================== */
+$('#psteps').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,e=px();
+ if(d.pgo!==undefined){ps.step=+d.pgo;pSteps();return}
+ if(d.pnext!==undefined){ps.step=Math.min(pNames(e).length-1,ps.step+1);if(e.kind==='dev')pRender();else pSteps();window.scrollTo({top:$('#psteps').offsetTop-12,behavior:'smooth'});return}
+ if(d.pval!==undefined){pVal(+d.pval);if(e.kind==='dev'&&ps.step>=2)$('#pdwg').innerHTML=pPlanSvg(ps.p,{labels:1,apex:1});return}
+ if(d.pq){ps.ans[d.pq]=+d.o;pSteps();return}
+ if(d.pm){const a=ps.ans[d.pm]||(ps.ans[d.pm]=[]),i=+d.o,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);pSteps();return}
+ if(d.pb!==undefined){ps.cur={j:+d.pb,side:ps.cur.j===+d.pb?ps.cur.side:undefined};pSteps();return}
+ if(d.psd!==undefined){ps.cur.side=+d.psd;ps.cur.tr=null;pSteps();return}
+ if(d.ptry!==undefined){pTry();return}
+ if(d.pf){ps.fold=d.pf;pSteps();return}
+ if(d.p3r!==undefined){if(G.sc){Object.assign(G.v,{az:G.sc.az,el:G.sc.el,d:G.sc.d});G.v.t.set(...G.sc.t);g3draw()}return}
+ if(d.pnew!==undefined){pFresh();pRender();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(d.pnx!==undefined){const i=LEAVES.findIndex(p=>p[p.length-1]===e.id),nx=LEAVES[(i+1)%LEAVES.length];ps=null;location.hash=href(nx);return}
+ if(d.pcopy!==undefined){const txt=`${e.name} (${new Date().toLocaleDateString('fr-FR')})\n`+ps.err.map(x=>`Erreur : ${x.e}\nRéflexe : ${x.r}`).join('\n\n');
+  navigator.clipboard?.writeText(txt).then(()=>{$('#pcpm').textContent='Copié.'},()=>{$('#pcpm').textContent='Copie impossible ici : sélectionne le texte à la main.'});return}});
+$('#psteps').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.pn)ps.ans[t.dataset.pn]=t.value});
 
 window.addEventListener('hashchange',route);
 $('#steps').addEventListener('input',ev=>{const t=ev.target,m=st.m;
