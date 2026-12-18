@@ -64,7 +64,32 @@ a.card:hover{border-color:var(--ink)}
 .chipop{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500}
 .cdp .paper{margin:12px 0}
 #uxv .plan .paper svg{max-height:340px}
-#pxv .plan .paper svg{max-height:360px}#psteps .paper{margin:12px 0}#psteps .paper svg{max-height:340px}
+#pxv .plan .paper svg{max-height:360px}
+main .wrap.mwrap{gap:18px}
+@media(min-width:920px){main .wrap.mwrap{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);align-items:start}}
+.mview{position:relative;border-radius:10px;overflow:hidden;background:#23262a}
+@media(min-width:920px){.mview{position:sticky;top:10px}}
+.mcv{display:block;width:100%;touch-action:none;outline:none}
+.mtip{position:absolute;pointer-events:none;background:rgba(18,19,21,.93);color:#f3f4f5;border:1px solid #ff8c2a;border-radius:6px;padding:6px 9px;font-size:13px;max-width:250px;z-index:3}
+.mtip span{display:block;color:#c3c6cb;font-size:12px;margin-top:2px}
+.mhud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:2}
+.mhud span{background:rgba(18,19,21,.78);color:#e8eaec;font-size:12.5px;padding:4px 8px;border-radius:5px}
+.mhud span.on{background:#1f7a3d;color:#fff}
+.mtoast{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(20,21,23,.94);color:#fff;border-left:4px solid #ff8c2a;padding:9px 12px;border-radius:6px;font-size:14px;z-index:4}
+.mside{background:var(--pan);border:1.5px solid var(--ln);border-radius:10px;padding:16px}
+.mside h2{margin:0 0 6px;font-size:22px}.mside h3{font-size:16px;margin:18px 0 6px}.mside p{margin:6px 0}
+.mst{border:1px solid var(--ln);border-radius:8px;padding:6px 10px;margin:10px 0}
+.mrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0;border-bottom:1px dashed var(--ln)}.mrow:last-child{border-bottom:0}.mrow b{font-weight:600;text-align:right}
+.mrow.on b{color:var(--ok)}.mrow.bad b{color:var(--bad)}
+.mlast{font-size:13.5px;color:var(--bad);min-height:1.1em}
+.msel{border:1.5px solid #2f8cff;border-radius:8px;padding:10px 12px;margin:10px 0}
+.mk{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0}
+.mtipx{font-size:14px;background:rgba(242,194,0,.13);border-left:3px solid #f2c200;padding:6px 9px;border-radius:4px}
+.mread{margin:8px 0}.mgh{font-size:12.5px;color:var(--mute);margin:10px 0 4px;font-weight:600}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{min-height:36px;padding:6px 10px;border:1.5px solid var(--ln);border-radius:999px;background:transparent;font-size:13.5px;color:inherit}
+.mchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#psteps .paper{margin:12px 0}#psteps .paper svg{max-height:340px}
 .chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--pan);font-size:15px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
@@ -141,6 +166,12 @@ input.in{width:8.5em;min-height:44px;padding:8px 12px;border:1.5px solid var(--l
 <p class="cap" id="ucap"></p>
 </section>
 <section class="steps" id="usteps" aria-live="polite"></section>
+</div>
+</main>
+<main class="band" id="mxv" hidden>
+<div class="wrap mwrap">
+<section class="mview" aria-label="Machine en 3D"><div id="m3"></div><div class="mtip" id="mtip" hidden></div><div class="mhud" id="mhud"></div><div class="mtoast" id="mtoast" hidden></div></section>
+<aside class="mside" id="mside" aria-live="polite"></aside>
 </div>
 </main>
 <main class="band" id="pxv" hidden>
@@ -613,6 +644,7 @@ const TREE={id:'',name:'Production',kids:[
   {id:'indir',name:'Mesures indirectes',desc:'Retrouver une cote inaccessible avec des étalons et un peu de géométrie.',kids:['coni','frai']},
   {id:'ajust',name:'Cotes et ajustements',desc:'Lire les tableaux ISO, calculer IT, jeux et serrages.',soon:1}]},
  {id:'usin',name:'Usinage',desc:'Préparer une phase d\'usinage, de la mise en position aux conditions de coupe.',kids:[
+  {id:'sim',name:'Simulateur machines',desc:'Regarde une machine organe par organe, ou fais une pièce de A à Z avec une gamme imposée.',meta:'Regarder ou usiner',kids:[{id:'simv',name:'Regarder la machine',desc:'Tour et fraiseuse conventionnels en 3D : repère chaque organe, tourne les manivelles, actionne les leviers.',meta:'2 machines en 3D',kids:['sim_tour','sim_frai']},{id:'simp',name:'Faire une pièce',desc:'Tu reçois les contrats de phase et tu usines toi-même, à la manivelle : réglages, prises de référence, passes, contrôle des cotes.',meta:'Colonne SAE 1.3',kids:['job_col']}]},
   {id:'mip',name:'Mise en position',desc:'Isostatisme : normales de repérage, degrés de liberté, MAP. Vue 3D.',kids:['mip_plaque','mip_arbre','mip_disque']},
   {id:'coupe',name:'Paramètres de coupe',desc:'Vc, N, f, Vf : du tableau à la machine, animée en 3D.',kids:['cp_tour','cp_perc','cp_frai']},
   {id:'phase',name:'Contrat de phase',desc:'En-tête, croquis, opérations, conditions de coupe.',kids:['cdp_support']}]},
@@ -638,13 +670,18 @@ const ICO=(()=>{const A=(x,y,dx,dy)=>{const n=Math.hypot(dx,dy),c=dx/n,s=dy/n;re
   cp_tour:lathe,cp_perc:'<path d="M30 2 H42 V26 L36 36 L30 26 Z"/><path d="M30 10 L42 16 M30 18 L42 24" stroke-width="1"/><path d="M14 40 H58"/>',
   cp_frai:'<rect x="30" y="2" width="12" height="16"/><rect x="24" y="18" width="24" height="12"/><path d="M28 18 V30 M36 18 V30 M44 18 V30" stroke-width="1"/><path d="M8 36 H64"/>',
   cdp_support:'<rect x="6" y="8" width="60" height="28"/><circle cx="20" cy="22" r="5"/><circle cx="38" cy="22" r="5"/><circle cx="38" cy="22" r="2.5"/><circle cx="54" cy="22" r="3.5"/>'};
+ I.simp='<path d="M6 14 H40 V10 H58 V30 H40 V26 H6 Z"/><path d="M40 10 V30"/><path d="M48 10 H58" stroke-width="3"/>';I.job_col=I.simp;
+ I.sim='<rect x="4" y="22" width="28" height="12"/><rect x="6" y="10" width="10" height="12"/><circle cx="22" cy="16" r="5"/><rect x="42" y="4" width="12" height="30"/><rect x="38" y="22" width="30" height="5"/><path d="M48 34 V40"/>';
+ I.sim_tour='<rect x="4" y="26" width="64" height="8"/><rect x="6" y="10" width="16" height="16"/><path d="M22 14 h6 v8 h-6"/><rect x="34" y="20" width="14" height="6"/><rect x="54" y="14" width="12" height="12"/><circle cx="41" cy="38" r="3"/>';
+ I.sim_frai='<rect x="8" y="2" width="16" height="36"/><rect x="24" y="4" width="22" height="8"/><rect x="38" y="12" width="12" height="10"/><path d="M44 22 v6"/><rect x="26" y="30" width="42" height="5"/><rect x="34" y="35" width="24" height="5"/>';
+ I.simv=I.sim;
  I.pli_def='<path d="M30 2 H42 V14 L36 22 L30 14 Z"/><path d="M8 26 H64"/><path d="M14 40 H28 L36 32 L44 40 H58"/>';
  I.pli_dev='<path d="M6 38 H66" stroke-dasharray="4 3"/><path d="M10 30 V12 H34 L40 20 H62"/><path d="M6 34 H10 M62 34 H66" stroke-width="1"/>';
  I.pli_gamme='<path d="M33 2 H39 V12 L36 17 L33 12 Z"/><path d="M14 22 H58"/><path d="M14 22 V34"/><path d="M22 30 L36 22 L50 30" stroke-dasharray="3 2"/><rect x="2" y="16" width="6" height="12" fill="currentColor" fill-opacity=".25"/>';
  for(const k in sym)I[k]=sym[k];const o={};for(const k in I)o[k]=L+I[k]+E;return o})();
-const leafName=k=>EXI[k]!=null?EX[EXI[k]].name:UXI[k]!=null?UX[UXI[k]].name:PXI[k]!=null?PX[PXI[k]].name:k;
+const leafName=k=>MXI[k]!=null?MCX[MXI[k]].name:EXI[k]!=null?EX[EXI[k]].name:UXI[k]!=null?UX[UXI[k]].name:PXI[k]!=null?PX[PXI[k]].name:k;
 
-const SHORT={pli_def:'Procédé, V, développé, butée, gamme',pli_dev:'Cotes extérieures et pertes au pli',pli_gamme:'Ordre des plis, butée, collisions',mip_plaque:'Règle 3-2-1 en fraisage',mip_arbre:'Centrage long et butée',mip_disque:'Centrage court et appui plan',cp_tour:'Chariotage et dressage',cp_perc:'Foret, alésoir, taraud',cp_frai:'Surfaçage et rainurage',cdp_support:'Perçage, alésage, lamage, taraudage',circ:'Bague sur plateau tournant',cyl:'Axe sur plateau tournant, 3 sections',para:'Translation au comparateur',perp:'Face d\'un plateau, axe au vé',incl:'Barre sinus',coax:'Arbre au vé, 2 sections',sym:'Retournement',loc:'Pige, équerre et cales',coni:'Rouleaux et cales',frai:'Bille étalon'};
+const SHORT={job_col:'Contrats 20.1 et 20.2 au tour, usinage manuel',sim_tour:'Poupée, mandrin, traînard, chariots, contre-poupée',sim_frai:'Colonne, console, table, tête, fourreau',pli_def:'Procédé, V, développé, butée, gamme',pli_dev:'Cotes extérieures et pertes au pli',pli_gamme:'Ordre des plis, butée, collisions',mip_plaque:'Règle 3-2-1 en fraisage',mip_arbre:'Centrage long et butée',mip_disque:'Centrage court et appui plan',cp_tour:'Chariotage et dressage',cp_perc:'Foret, alésoir, taraud',cp_frai:'Surfaçage et rainurage',cdp_support:'Perçage, alésage, lamage, taraudage',circ:'Bague sur plateau tournant',cyl:'Axe sur plateau tournant, 3 sections',para:'Translation au comparateur',perp:'Face d\'un plateau, axe au vé',incl:'Barre sinus',coax:'Arbre au vé, 2 sections',sym:'Retournement',loc:'Pige, équerre et cales',coni:'Rouleaux et cales',frai:'Bille étalon'};
 const node=path=>{let n=TREE;for(const id of path){const k=(n.kids||[]).find(c=>(typeof c==='string'?c:c.id)===id);if(!k)return null;n=k}return n};
 const leaves=n=>typeof n==='string'?[n]:(n.kids||[]).flatMap(leaves);
 const LEAVES=(function walk(n,p){return typeof n==='string'?[[...p,n]]:(n.kids||[]).flatMap(k=>walk(k,typeof n==='string'?p:(n.id?[...p,n.id]:p)))})(TREE,[]);
@@ -657,15 +694,16 @@ function renderCrumbs(){const parts=[{n:'Production',p:[]}];let n=TREE;path.forE
 function prog(n){const l=leaves(n);if(!l.length)return'<span class="tag">Modules à venir</span>';const k=l.filter(id=>stat(id)==='ok').length;return`${k} / ${l.length} réussi${k>1?'s':''}`}
 function renderTree(){const n=node(path);let h=`<h2>${n.name}</h2>${n.desc?`<p class="lead">${n.desc}</p>`:''}<div class="cards">`;
  for(const k of n.kids||[]){
-  if(typeof k==='string'){const s=stat(k);h+=`<a class="card" href="${href([...path,k])}">${ICO[k]||''}<span class="kind">Exercice</span><b>${leafName(k)}</b><span>${SHORT[k]||''}</span><span class="meta"><span class="dot ${s}"></span>${s==='ok'?'Réussi sans faute':s==='mid'?'Commencé':'Pas encore fait'}</span></a>`;continue}
+  if(typeof k==='string'){const s=stat(k);h+=`<a class="card" href="${href([...path,k])}">${ICO[k]||''}<span class="kind">${MXI[k]!=null&&!MCX[MXI[k]].job?'Simulateur':'Exercice'}</span><b>${leafName(k)}</b><span>${SHORT[k]||''}</span><span class="meta">${MXI[k]!=null&&!MCX[MXI[k]].job?'Manipulation libre en 3D':`<span class="dot ${s}"></span>${s==='ok'?'Réussi sans faute':s==='mid'?'Commencé':'Pas encore fait'}`}</span></a>`;continue}
   if(k.soon){h+=`<div class="card soon" aria-disabled="true">${ICO[k.id]||''}<b>${k.name}</b><span>${k.desc||''}</span><span class="meta"><span class="tag">À venir</span></span></div>`;continue}
-  h+=`<a class="card" href="${href([...path,k.id])}">${ICO[k.id]||''}<b>${k.name}</b><span>${k.desc||''}</span><span class="meta">${prog(k)}</span></a>`}
+  h+=`<a class="card" href="${href([...path,k.id])}">${ICO[k.id]||''}<b>${k.name}</b><span>${k.desc||''}</span><span class="meta">${k.meta||prog(k)}</span></a>`}
  $('#treeIn').innerHTML=h+'</div>'}
-function route(){path=parseHash();const n=node(path);const isM=typeof n==='string'&&EXI[n]!=null,isP=typeof n==='string'&&PXI[n]!=null,isU=typeof n==='string'&&!isM&&!isP;
- $('#tree').hidden=isM||isU||isP;$('#exv').hidden=!isM;$('#uxv').hidden=!isU;$('#pxv').hidden=!isP;uStop();
+function route(){path=parseHash();const n=node(path);const isM=typeof n==='string'&&EXI[n]!=null,isP=typeof n==='string'&&PXI[n]!=null,isS=typeof n==='string'&&MXI[n]!=null,isU=typeof n==='string'&&!isM&&!isP&&!isS;
+ $('#tree').hidden=isM||isU||isP||isS;$('#exv').hidden=!isM;$('#uxv').hidden=!isU;$('#pxv').hidden=!isP;$('#mxv').hidden=!isS;uStop();if(!isS)mcStop();
  if(isM){if(EXI[n]!==ix||!st){ix=EXI[n];fresh()}renderCrumbs();renderPlan();renderSteps()}
  else if(isU){cancelAnimationFrame(anim);uOpen(n)}
  else if(isP){cancelAnimationFrame(anim);pOpen(n)}
+ else if(isS){cancelAnimationFrame(anim);mcOpen(n)}
  else{cancelAnimationFrame(anim);renderCrumbs();renderTree()}
  window.scrollTo({top:0})}
 
@@ -1567,6 +1605,533 @@ $('#psteps').addEventListener('click',ev=>{const b=ev.target.closest('button');i
  if(d.pcopy!==undefined){const txt=`${e.name} (${new Date().toLocaleDateString('fr-FR')})\n`+ps.err.map(x=>`Erreur : ${x.e}\nRéflexe : ${x.r}`).join('\n\n');
   navigator.clipboard?.writeText(txt).then(()=>{$('#pcpm').textContent='Copié.'},()=>{$('#pcpm').textContent='Copie impossible ici : sélectionne le texte à la main.'});return}});
 $('#psteps').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.pn)ps.ans[t.dataset.pn]=t.value});
+
+/* ===================== SIMULATEUR MACHINES : moteur ===================== */
+const MC={tried:0,ok:false,m:null,cache:{},hov:null,sel:null,tw:[],raf:0,pend:0,msgT:0};
+function mcBoot(){if(MC.tried)return MC.ok;MC.tried=1;try{if(!window.THREE)return false;const T=THREE;
+ MC.r=new T.WebGLRenderer({antialias:true});MC.r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));MC.r.outputEncoding=T.sRGBEncoding;
+ MC.r.shadowMap.enabled=true;MC.r.shadowMap.type=T.PCFSoftShadowMap;MC.r.toneMapping=T.ACESFilmicToneMapping;MC.r.toneMappingExposure=1.1;
+ MC.cam=new T.PerspectiveCamera(30,1.5,20,30000);MC.el=MC.r.domElement;MC.el.className='mcv';MC.el.setAttribute('aria-label','Vue 3D de la machine');
+ MC.ray=new T.Raycaster();MC.v={az:.3,el:.25,d:3000,t:new T.Vector3()};
+ const P=new Map();let drag=null,down=null,pd=0,pm=null;
+ const xy=e=>{const b=MC.el.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top,b]};
+ MC.el.addEventListener('contextmenu',e=>e.preventDefault());
+ MC.el.addEventListener('pointerdown',e=>{MC.el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===1){const c=mcPick(e);down={x:e.clientX,y:e.clientY,t:performance.now(),c,btn:e.button,sh:e.shiftKey||e.ctrlKey};
+   if(c&&c.kind==='wheel'&&e.button===0){drag=mcDragStart(c,e);mcSelect(c,true)}}
+  else{drag=null;down=null}});
+ MC.el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)){if(e.pointerType==='mouse')mcHover(e);return}
+  const[px,py]=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag){mcDragMove(drag,e);return}
+  if(P.size===1){if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5)return;mcHide();
+   if(down&&(down.btn===2||down.sh))mcPan(e.clientX-px,e.clientY-py);else{MC.v.az-=(e.clientX-px)*.006;MC.v.el=Math.min(1.45,Math.max(-.05,MC.v.el+(e.clientY-py)*.005))}mcReq()}
+  else if(P.size===2){const a=[...P.values()],dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),mx=(a[0][0]+a[1][0])/2,my=(a[0][1]+a[1][1])/2;
+   if(pd)MC.v.d=Math.min(MC.m.dmax||9000,Math.max(MC.m.dmin||300,MC.v.d*pd/dd));if(pm)mcPan(mx-pm[0],my-pm[1]);pd=dd;pm=[mx,my];mcReq()}});
+ const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2){pd=0;pm=null}
+  if(was&&down&&!drag&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6&&performance.now()-down.t<600){const c=down.c;if(c){mcSelect(c);if(c.kind!=='wheel'&&c.kind!=='part'&&c.click)c.click()}else mcSelect(null)}
+  if(drag)mcUi();drag=null;down=null};
+ MC.el.addEventListener('pointerup',up);MC.el.addEventListener('pointercancel',up);
+ MC.el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!P.size)mcHoverSet(null),mcHide()});
+ MC.el.addEventListener('wheel',e=>{e.preventDefault();MC.v.d=Math.min(MC.m.dmax||9000,Math.max(MC.m.dmin||300,MC.v.d*(e.deltaY>0?1.1:.9)));mcReq()},{passive:false});
+ MC.ro=new ResizeObserver(()=>mcSize());MC.ok=true}catch(err){console.error(err);MC.ok=false}return MC.ok}
+function mcPan(dx,dy){const v=MC.v,k=v.d*.0011,ca=Math.cos(v.az),sa=Math.sin(v.az);v.t.x-=(dx*ca)*k;v.t.z-=(-dx*sa)*k;v.t.y+=dy*k}
+function mcSize(){if(!MC.ok)return;const b=MC.el.parentElement;if(!b)return;const w=b.clientWidth;if(!w)return;const h=Math.round(Math.max(330,Math.min(660,w*.7,window.innerHeight*.74)));MC.r.setSize(w,h);MC.cam.aspect=w/h;MC.cam.updateProjectionMatrix();mcReq()}
+function mcDraw(){if(!MC.ok||!MC.m)return;const v=MC.v,c=Math.cos(v.el);MC.cam.position.set(v.t.x+v.d*c*Math.sin(v.az),v.t.y+v.d*Math.sin(v.el),v.t.z+v.d*c*Math.cos(v.az));MC.cam.lookAt(v.t);MC.r.render(MC.m.scene,MC.cam)}
+function mcReq(){if(MC.pend||!MC.ok||!MC.m||MC.raf)return;MC.pend=1;requestAnimationFrame(()=>{MC.pend=0;if(MC.el.isConnected)mcDraw()})}
+function mcLoop(){if(MC.raf||!MC.ok||!MC.m)return;let last=performance.now(),acc=0;
+ const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;let act=false;
+  for(const w of MC.tw){const cur=w.o.rotation[w.ax],d=w.to-cur,s=w.sp*dt;if(Math.abs(d)<=s){w.o.rotation[w.ax]=w.to;w.done=1}else{w.o.rotation[w.ax]=cur+Math.sign(d)*s;act=true}}
+  MC.tw=MC.tw.filter(w=>!w.done);if(MC.m.tick&&MC.m.tick(dt))act=true;mcDraw();acc+=dt;if(acc>.15){acc=0;mcLive()}
+  if(act&&MC.el.isConnected)MC.raf=requestAnimationFrame(f);else{MC.raf=0;mcLive()}};MC.raf=requestAnimationFrame(f)}
+function mcStop(){if(MC.raf)cancelAnimationFrame(MC.raf);MC.raf=0}
+function mcTw(o,ax,to,sp=4){MC.tw=MC.tw.filter(w=>!(w.o===o&&w.ax===ax));MC.tw.push({o,ax,to,sp});mcLoop()}
+/* sélection et survol */
+function mcPick(e){if(!MC.m)return null;const b=MC.el.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+ MC.ray.setFromCamera(v,MC.cam);const h=MC.ray.intersectObjects(MC.m.pick,false);for(const i of h){const c=i.object.userData.comp;if(c)return c}return null}
+function mcHl(c){if(!c)return;const col=MC.sel===c?0x2f8cff:MC.hov===c?0xff8c2a:0;for(const m of c.mats){if(!m.emissive)continue;m.emissive.setHex(col);m.emissiveIntensity=col?(MC.sel===c?.42:.55):1}if(!col&&MC.m&&MC.m.upd)MC.m.upd()}
+function mcHoverSet(c){if(MC.hov===c)return;const o=MC.hov;MC.hov=c;mcHl(o);mcHl(c);MC.el.style.cursor=c?(c.kind==='wheel'?'grab':c.kind==='part'?'help':'pointer'):'';mcReq()}
+function mcHover(e){const c=mcPick(e);mcHoverSet(c);const tip=$('#mtip');if(!tip)return;if(!c){mcHide();return}
+ const[x,y]=[e.clientX-MC.el.getBoundingClientRect().left,e.clientY-MC.el.getBoundingClientRect().top];tip.innerHTML=`<b>${c.name}</b>${c.kind==='wheel'?'<span>Fais glisser pour tourner</span>':c.kind==='part'?'':'<span>Clique pour actionner</span>'}`;tip.hidden=false;
+ tip.style.left=Math.min(x+16,MC.el.clientWidth-tip.offsetWidth-6)+'px';tip.style.top=Math.max(6,y-tip.offsetHeight-10)+'px'}
+function mcHide(){const t=$('#mtip');if(t)t.hidden=true}
+function mcSelect(c,quiet){const o=MC.sel;MC.sel=c;mcHl(o);mcHl(c);mcReq();if(!quiet||o!==c)mcUi()}
+/* manivelles : rotation au glisser, autour de l'axe projeté à l'écran */
+function mcDragStart(c,e){const T=THREE,o=c.rot,ctr=new T.Vector3(),ax=new T.Vector3(0,0,1);o.getWorldPosition(ctr);ax.transformDirection(o.matrixWorld);
+ const sg=ax.dot(MC.cam.position.clone().sub(ctr))>0?1:-1,p=ctr.clone().project(MC.cam),b=MC.el.getBoundingClientRect(),cx=b.left+(p.x+1)/2*b.width,cy=b.top+(1-p.y)/2*b.height;
+ MC.el.style.cursor='grabbing';return{c,cx,cy,sg,a:Math.atan2(-(e.clientY-cy),e.clientX-cx)}}
+function mcDragMove(d,e){const dx=e.clientX-d.cx,dy=e.clientY-d.cy;if(Math.hypot(dx,dy)<10)return;const a=Math.atan2(-dy,dx);let da=a-d.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;d.a=a;mcTurn(d.c,da*d.sg)}
+function mcTurn(c,da){const m=c.turn(da);if(m)mcMsg(m);mcReq();mcLive();if(MC.m.busy&&MC.m.busy())mcLoop()}
+/* messages */
+function mcMsg(t){MC.last=t;MC.lastT=Date.now();const el=$('#mtoast');if(el){el.textContent=t;el.hidden=false;clearTimeout(MC.msgT);MC.msgT=setTimeout(()=>{el.hidden=true},4200)}const s=$('#mlast');if(s)s.textContent=t}
+/* panneau */
+function mcUi(){const m=MC.m,side=$('#mside');if(!m||!side)return;if(m.job)return jUi();const c=MC.sel;
+ let h=`<h2>${m.title}</h2><p class="lead">Survole un organe pour le repérer, clique pour le sélectionner. Les manivelles se tournent en les faisant glisser, les leviers s'actionnent d'un clic. Glisser dans le vide fait tourner la vue, la molette (ou deux doigts) zoome.</p>`;
+ h+=`<div class="mst" id="mst">${m.state()}</div><p class="mlast" id="mlast" aria-live="polite">${MC.last&&Date.now()-MC.lastT<8000?MC.last:''}</p>`;
+ h+=`<div class="msel">${c?mcCard(c):'<p class="lead" style="margin:0">Aucun organe sélectionné. Clique sur la machine ou dans la liste ci-dessous.</p>'}</div>`;
+ h+=`<h3>Repérer les organes</h3>${m.groups.map(g=>`<p class="mgh">${g.t}</p><div class="mchips">${g.ids.map(id=>{const k=m.byId[id];return`<button class="mchip" data-mc="${id}" aria-pressed="${c===k}">${k.name}</button>`}).join('')}</div>`).join('')}`;
+ h+=`<h3>Vues</h3><div class="mchips">${Object.entries(m.views).map(([k,v])=>`<button class="mchip" data-mview="${k}">${v.n}</button>`).join('')}</div><div class="row" style="margin-top:14px"><button class="ghost" data-mreset>Remettre la machine à zéro</button></div>`;
+ side.innerHTML=h;mcLive()}
+const MCK={wheel:'Manivelle',lever:'Commande',button:'Commande',part:'Organe',slide:'Réglage'};
+function mcCard(c){let h=`<p class="mk">${MCK[c.kind]||''}</p><h3 style="margin-top:2px">${c.name}</h3><p>${c.role}</p>${c.tip?`<p class="mtipx"><b>À retenir.</b> ${c.tip}</p>`:''}`;
+ if(c.kind==='wheel'){const g=1/(c.div||100);h+=`<div class="mread" id="mread">${c.read()}</div><div class="mchips">${[[-10,'−10 tr'],[-1,'−1 tr'],[-g,'−1 grad.'],[-g/4,'−¼ grad.'],[g/4,'+¼ grad.'],[g,'+1 grad.'],[1,'+1 tr'],[10,'+10 tr']].map(([t,l])=>`<button class="mchip" data-mturn="${c.id}|${t}">${l}</button>`).join('')}<button class="mchip" data-mzero="${c.id}">Bague du tambour à zéro</button></div><p class="lead">« + » : sens trigonométrique vu de la poignée, « − » : sens horaire. Le ¼ de graduation se fait au jugé, comme à l'atelier.</p>`}
+ if(c.kind==='lever')h+=`<div class="mchips">${c.pos.map((p,i)=>`<button class="mchip" data-mpos="${c.id}|${i}" aria-pressed="${c.i===i}">${p}</button>`).join('')}</div>`;
+ if(c.kind==='button'&&c.act)h+=`<div class="mchips"><button class="mchip" data-mact="${c.id}">${c.actL()}</button></div>`;
+ if(c.kind==='slide')h+=`<div class="mread" id="mread">${c.read()}</div><div class="mchips">${c.steps.map(s=>`<button class="mchip" data-mstep="${c.id}|${s}">${s>0?'+':'−'}${fr(Math.abs(s),1)} ${c.unit}</button>`).join('')}</div>`;
+ return h}
+function mcLive(){const m=MC.m;if(!m)return;const s=$('#mst');if(s)s.innerHTML=m.state();const r=$('#mread');if(r&&MC.sel&&MC.sel.read)r.innerHTML=MC.sel.read();const hud=$('#mhud');if(hud)hud.innerHTML=m.hud();const jc=$('#jchk');if(jc&&m.job)jc.innerHTML=jChk()}
+function mcView(k){const v=MC.m.views[k];if(!v)return;Object.assign(MC.v,{az:v.az,el:v.el,d:v.d});MC.v.t.set(...v.t);mcReq()}
+/* ouverture */
+function mcOpen(id){const e=MCX[MXI[id]];renderCrumbs();const box=$('#m3');
+ if(!mcBoot()){box.innerHTML='<p class="v3off" style="padding:24px">Vue 3D indisponible sur cet appareil (WebGL désactivé).</p>';$('#mside').innerHTML=`<h2>${e.name}</h2><p class="lead">Le simulateur a besoin de WebGL. Essaie avec un autre navigateur ou active l'accélération graphique.</p>`;return}
+ if(e.job)return jOpen(id);
+ if(!MC.cache[id])MC.cache[id]=mcFinish(e.b());const m=MC.cache[id];if(MC.m!==m){MC.m=m;MC.hov=null;MC.sel=null;MC.tw=[];mcView('ens')}
+ box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop()}
+function mcFinish(m){m.pick=[];m.byId={};for(const c of m.comps){m.byId[c.id]=c;const mats=new Map();c.grp.traverse(o=>{if(o.isMesh){if(!mats.has(o.material))mats.set(o.material,o.material.clone());o.material=mats.get(o.material);o.userData.comp=c;m.pick.push(o)}});c.mats=[...mats.values()]}return m}
+/* ===================== SIMULATEUR MACHINES : briques 3D ===================== */
+function mcMats(){const T=THREE,S=(c,o={})=>{const m=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.15},o));m.color.convertSRGBToLinear();return m};
+ return{cast:S(0x5e8a74,{roughness:.62}),castD:S(0x4a6f5c,{roughness:.68}),cream:S(0xcfcab8,{roughness:.6}),bed:S(0x3d4a44,{roughness:.6}),steel:S(0xb7bcc3,{metalness:.8,roughness:.26}),steelD:S(0x868c95,{metalness:.72,roughness:.34}),
+  chrome:S(0xe2e6ea,{metalness:.95,roughness:.12}),black:S(0x1b1d20,{roughness:.45,metalness:.2}),knob:S(0x0f1012,{roughness:.28,metalness:.05}),red:S(0xd8262c,{roughness:.38}),yellow:S(0xf2c200,{roughness:.5}),dark:S(0x26292d,{roughness:.75}),
+  orange:S(0xe8730c,{roughness:.5}),floor:S(0x6f7378,{roughness:.95,metalness:0}),lamp:S(0x9ad17a,{roughness:.3,emissive:0x000000}),
+  glass:Object.assign(S(0xffb24d,{roughness:.08,metalness:0}),{transparent:true,opacity:.28,depthWrite:false})}}
+const mcSh=o=>{o.castShadow=o.receiveShadow=true;return o};
+function mcBox(w,h,d,m,x=0,y=0,z=0){const o=mcSh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m));o.position.set(x,y,z);return o}
+function mcBx(x0,x1,y0,y1,z0,z1,m){return mcBox(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2)}
+function mcCyl(r1,r2,h,m,ax='y',seg=32,x=0,y=0,z=0,open=false){const g=new THREE.CylinderGeometry(r1,r2,h,seg,1,open);if(ax==='x')g.rotateZ(-Math.PI/2);else if(ax==='z')g.rotateX(Math.PI/2);const o=mcSh(new THREE.Mesh(g,m));o.position.set(x,y,z);return o}
+function mcSph(r,m,x=0,y=0,z=0){const o=mcSh(new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m));o.position.set(x,y,z);return o}
+function mcRBox(w,h,d,r,m,x=0,y=0,z=0){const s=new THREE.Shape(),a=-w/2,b=-h/2;s.moveTo(a+r,b);s.lineTo(a+w-r,b);s.quadraticCurveTo(a+w,b,a+w,b+r);s.lineTo(a+w,b+h-r);s.quadraticCurveTo(a+w,b+h,a+w-r,b+h);s.lineTo(a+r,b+h);s.quadraticCurveTo(a,b+h,a,b+h-r);s.lineTo(a,b+r);s.quadraticCurveTo(a,b,a+r,b);
+ const bv=Math.min(8,r/3),g=new THREE.ExtrudeGeometry(s,{depth:d-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:2,curveSegments:8});g.translate(0,0,-(d-2*bv)/2);g.computeVertexNormals();const o=mcSh(new THREE.Mesh(g,m));o.position.set(x,y,z);return o}
+function mcPrism(L,w,h,m,x,y,z){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);s.lineTo(-w/2,0);const g=new THREE.ExtrudeGeometry(s,{depth:L,bevelEnabled:false});g.translate(0,0,-L/2);g.rotateY(Math.PI/2);const o=mcSh(new THREE.Mesh(g,m));o.position.set(x,y,z);return o}
+const mcG=(...a)=>{const g=new THREE.Group();a.forEach(o=>o&&g.add(o));return g};
+const mcAt=(o,x,y,z)=>{o.position.set(x,y,z);return o};
+function mcTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function mcDialTex(div,num){const k=div+'|'+num;MC.dtx=MC.dtx||{};if(MC.dtx[k])return MC.dtx[k];
+ return MC.dtx[k]=mcTex(1024,96,(x,w,h)=>{x.fillStyle='#cfd3d8';x.fillRect(0,0,w,h);x.strokeStyle='#121416';x.fillStyle='#121416';x.font='700 24px sans-serif';x.textAlign='center';
+  for(let i=0;i<div;i++){const u=w-(i+.5)*w/div,big=i%10===0,mid=i%5===0;x.lineWidth=big?3:1.6;x.beginPath();x.moveTo(u,0);x.lineTo(u,big?44:mid?32:22);x.stroke();if(big&&(num||i%20===0))x.fillText(String(i),u,76)}})}
+function mcPlate(title,rows,w=512,h=300,o={}){const t=mcTex(w,h,(x,W,H)=>{x.fillStyle=o.bg||'#d9dde1';x.fillRect(0,0,W,H);x.strokeStyle='#1b1d20';x.lineWidth=6;x.strokeRect(6,6,W-12,H-12);x.fillStyle='#1b1d20';x.textAlign='center';x.font='700 30px sans-serif';x.fillText(title,W/2,46);
+  x.font='600 26px sans-serif';const n=rows.length,top=70,lh=(H-top-14)/n;rows.forEach((r,i)=>{const cells=Array.isArray(r)?r:[r],cw=(W-30)/cells.length;cells.forEach((s,j)=>{x.font=(i===0&&o.head?'700 ':'600 ')+'26px sans-serif';x.fillText(String(s),15+cw*(j+.5),top+lh*(i+.68))});if(i===0&&o.head){x.lineWidth=2;x.beginPath();x.moveTo(16,top+lh);x.lineTo(W-16,top+lh);x.stroke()}})});
+ const m=new THREE.MeshStandardMaterial({map:t,metalness:.35,roughness:.45});return new THREE.Mesh(new THREE.PlaneGeometry(o.pw||160,(o.pw||160)*h/w),m)}
+const mcPickDisc=r=>{const T=THREE;MC.pkm=MC.pkm||new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide});const d=new T.Mesh(new T.CircleGeometry(r,32),MC.pkm);d.renderOrder=-1;return d};
+/* volant à rayons, axe local +z vers la poignée */
+function mcWheel(M,o){const T=THREE,g=new T.Group(),r=o.r,rim=o.rim||Math.max(6,r*.085),n=o.sp??3,hl=o.hl||34;
+ g.add(mcSh(new T.Mesh(new T.TorusGeometry(r,rim,12,56),M.chrome)));g.add(mcCyl(o.hub||r*.24,(o.hub||r*.24)*1.08,hl,M.chrome,'z',28,0,0,-hl*.2));
+ for(let k=0;k<n;k++){const a=k*2*Math.PI/n+Math.PI/2,s=mcCyl(rim*.7,rim*.95,r,M.chrome,'y',10);s.position.set(Math.cos(a)*r/2,Math.sin(a)*r/2,0);s.rotation.z=a-Math.PI/2;g.add(s)}
+ if(n===0){const d=mcCyl(r*.97,r*.97,rim*1.2,M.chrome,'z',48);g.add(d)}
+ g.add(mcPickDisc(r+rim));
+ if(o.handle!==false){const a=o.ha??(-Math.PI/2+.5),hx=Math.cos(a)*r*.88,hy=Math.sin(a)*r*.88;g.add(mcCyl(5,5,26,M.chrome,'z',10,hx,hy,14));g.add(mcCyl(12,10,o.kl||64,M.knob,'z',18,hx,hy,24+(o.kl||64)/2))}
+ if(o.dial){const d=o.dial,c=new T.Mesh(new T.CylinderGeometry(d.r,d.r,d.w,72,1,true).rotateX(Math.PI/2),new T.MeshStandardMaterial({map:mcDialTex(d.div,d.num),metalness:.55,roughness:.3,side:T.DoubleSide}));c.position.z=-hl*.7-d.w/2;g.add(c);
+  g.add(mcCyl(d.r-1,d.r-1,d.w,M.steelD,'z',48,0,0,-hl*.7-d.w/2))}
+ return g}
+/* manivelle à bras (console de fraiseuse) */
+function mcCrank(M,L){const g=new THREE.Group();g.add(mcPickDisc(L+16));g.add(mcCyl(26,26,40,M.chrome,'z',24,0,0,0));g.add(mcBx(-12,12,0,L,-6,10,M.chrome));g.add(mcCyl(6,6,26,M.chrome,'z',10,0,L-8,18));g.add(mcCyl(13,11,70,M.knob,'z',18,0,L-8,64));return g}
+/* levier à boule, pivot à l'origine, pointe vers +y */
+function mcLever(M,len=110,kr=17,rr=7,hub=true){const g=new THREE.Group();if(hub)g.add(mcCyl(rr*2,rr*2,24,M.black,'z',20));g.add(mcCyl(rr,rr*.75,len,M.chrome,'y',14,0,len/2,0));g.add(mcSph(kr,M.knob,0,len+kr*.55,0));return g}
+/* bouton tournant à flèche, face +z */
+function mcKnob(M,r=30){const g=new THREE.Group();g.add(mcCyl(r,r*1.05,26,M.knob,'z',28,0,0,13));g.add(mcBx(-4,4,0,r*.9,26,30,M.yellow));return g}
+/* lumière, sol */
+function mcEnv(S,M,o){const T=THREE;S.background=new T.Color(0x23262a);S.fog=new T.Fog(0x23262a,o.f0||6000,o.f1||14000);
+ S.add(new T.HemisphereLight(0xe9eef5,0x3a3530,.75));const d=new T.DirectionalLight(0xffffff,1.15);d.position.set(o.lx||1500,o.ly||4200,o.lz||2600);d.castShadow=true;
+ const s=d.shadow;s.mapSize.set(2048,2048);const sc=o.sc||2200;Object.assign(s.camera,{left:-sc,right:sc,top:sc,bottom:-sc,near:100,far:9000});s.bias=-.0004;s.normalBias=1.5;d.target.position.set(o.tx||0,o.ty||600,0);S.add(d);S.add(d.target);
+ const f=new T.DirectionalLight(0xbcd4ff,.35);f.position.set(-2500,1800,-1500);S.add(f);
+ const fl=new T.Mesh(new T.PlaneGeometry(12000,12000),M.floor);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+ const gr=new T.GridHelper(12000,60,0x7b8086,0x7b8086);gr.material.transparent=true;gr.material.opacity=.18;gr.position.y=1;S.add(gr);
+ const yl=new T.MeshBasicMaterial({color:0xf2c200});const[x0,x1,z0,z1]=o.zone;for(const[a,b,c,dd]of[[x0,x1,z1,z1],[x0,x1,z0,z0],[x0,x0,z0,z1],[x1,x1,z0,z1]]){const w=Math.max(Math.abs(b-a),60),dpt=Math.max(Math.abs(dd-c),60);const q=new T.Mesh(new T.PlaneGeometry(w,dpt),yl);q.rotation.x=-Math.PI/2;q.position.set((a+b)/2,2,(c+dd)/2);S.add(q)}}
+const mcF=(v,d=1)=>fr(v,d);
+const mcRow=(k,v,c='')=>`<div class="mrow ${c}"><span>${k}</span><b>${v}</b></div>`;
+$('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!MC.m)return;const d=b.dataset,m=MC.m;
+ if(d.mc){mcSelect(m.byId[d.mc]);return}
+ if(d.mturn){const[id,t]=d.mturn.split('|');mcTurn(m.byId[id],+t*2*Math.PI);return}
+ if(d.mpos){const[id,i]=d.mpos.split('|');m.byId[id].set(+i);return}
+ if(d.mstep){const[id,s]=d.mstep.split('|');m.byId[id].step(+s);mcLive();return}
+ if(d.mzero){const c=m.byId[d.mzero];c.z0=c.ang;mcLive();return}
+ if(d.mview){mcView(d.mview);return}
+ if(d.mreset){m.reset();return}});
+const MCX=[{id:'sim_tour',name:'Tour conventionnel',b:()=>mcLathe()},{id:'sim_frai',name:'Fraiseuse conventionnelle',b:()=>mcMill()},{id:'job_col',name:'Colonne support comparateur (SAE 1.3)',job:1}];
+const MXI=Object.fromEntries(MCX.map((e,i)=>[e.id,i]));
+
+/* ===================== SIMULATEUR : tour conventionnel ===================== */
+function mcKit(m){/* fabriques de commandes partagées par les machines */
+ m.comps=[];
+ m.part=(id,name,grp,role,tip)=>{const c={id,name,kind:'part',grp,role,tip};m.comps.push(c);return c};
+ m.lev=(id,name,grp,o)=>{const c=Object.assign({id,name,kind:'lever',grp,i:o.i0||0},o);
+  c.set=(i,quiet)=>{const r=o.on?o.on(i,c):null;if(typeof r==='string'){mcMsg(r);mcUi();return}c.i=i;if(o.ang)mcTw(o.piv||grp,o.ax||'z',o.ang[i],o.sp||5);m.after();if(!quiet)mcUi()};
+  c.click=()=>c.set(o.next?o.next(c):(c.i+1)%c.pos.length);if(o.ang)(o.piv||grp).rotation[o.ax||'z']=o.ang[c.i];m.comps.push(c);return c};
+ m.whl=(id,name,rot,o)=>{const c=Object.assign({id,name,kind:'wheel',grp:rot,rot,ang:0,lim:0},o);
+  c.turn=da=>{const lk=o.lock&&o.lock();if(lk)return lk;const v0=o.get(),k=o.sg*o.pitch/(2*Math.PI);let v1=v0+da*k;const lo=o.min(),hi=o.max();let msg=null;
+   if(v1<lo){v1=lo;msg=o.limMsg||'Fin de course : le chariot est en butée.'}if(v1>hi){v1=hi;msg=o.limMsg||'Fin de course : le chariot est en butée.'}
+   const dd=(v1-v0)/k;c.ang+=dd;rot.rotation.z=c.ang;if(o.link)o.link(c.ang);o.set(v1);m.after();if(msg&&Date.now()-c.lim>2500){c.lim=Date.now();return msg}return null};
+  c.spin=dd=>{c.ang+=dd;rot.rotation.z=c.ang;if(o.link)o.link(c.ang)};
+  c.read=()=>{const div=o.div,g=((Math.round(-c.ang/(2*Math.PI)*div)%div)+div)%div,z=c.z0!=null?-(c.ang-c.z0)/(2*Math.PI)*div:null;return mcRow(o.vn||'Position',`${mcF(o.get(),2)} mm`)+mcRow('Tambour',`${g} / ${div}`)+(z!=null?mcRow('Depuis le zéro de la bague',`${z>=0?'+':''}${fr(z,2)} grad. (${fr(Math.abs(z)*o.pitch/div,3)} mm)`):'')+mcRow('1 tour',`${mcF(o.pitch,2)} mm`)+mcRow('1 graduation',`${mcF(o.pitch/div,3)} mm${o.gnote||''}`)};
+  m.comps.push(c);return c};
+ m.after=()=>{m.upd&&m.upd();mcLive();mcReq();if(m.busy&&m.busy())mcLoop()};
+ return m}
+function mcLathe(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Tour conventionnel',scene:S,dmin:500,dmax:7000});
+ const st=m.st={pwr:false,au:false,guard:true,sa:1,sb:1,dir:0,need0:false,fsel:1,mode:0,auto:false,nut:false,Z:240,X:60,C:0,al:0,tur:0,turLock:true,T:620,tLock:true,Q:20,qLock:false,spin:0};
+ const SPD=[[45,63,90,125],[180,250,355,500],[710,1000,1400,2000]],FEED=[.05,.1,.2,.3],SA=['A','B','C','D'],SB=['I','II','III'],Y0=1190;
+ const N=()=>SPD[st.sb][st.sa],run=()=>st.pwr&&!st.au&&st.guard&&st.dir!==0&&!st.need0;
+ mcEnv(S,M,{zone:[-900,980,-520,760],sc:1600,tx:0,ty:900});
+ /* bâti */
+ const socles=mcG(mcBx(-700,-200,0,800,-230,230,M.castD),mcBx(520,800,0,800,-210,210,M.castD),mcBx(-660,-240,90,700,231,236,M.cast),mcBx(-470,-430,380,460,236,250,M.chrome),mcBx(560,760,90,700,211,216,M.cast));S.add(socles);
+ m.part('socles','Socles (pieds)',socles,"Supportent le banc à bonne hauteur de travail. Le socle gauche abrite le moteur et l'armoire électrique.");
+ const bac=mcG(mcBx(-720,820,790,802,-300,330,M.steelD),mcBx(-720,820,802,850,322,334,M.steelD),mcBx(-720,820,802,1480,-312,-300,M.cream));S.add(bac);
+ m.part('bac','Bac à copeaux et pare-copeaux',bac,"Le bac recueille copeaux et lubrifiant. Le panneau arrière protège l'atelier des projections.","Les copeaux se retirent au crochet ou à la balayette, jamais à la main : ils coupent.");
+ const banc=mcG(mcBx(-700,800,830,1000,-180,180,M.bed),mcPrism(1060,54,24,M.steel,265,1000,128),mcPrism(1060,54,24,M.steel,265,1000,-128),mcBx(-265,795,1000,1012,40,80,M.steel),mcBx(-265,795,1000,1012,-80,-40,M.steel),mcBx(-700,800,830,850,-185,185,M.bed));S.add(banc);
+ m.part('banc','Banc',banc,"Bâti en fonte, lourd et rigide. Ses glissières rectifiées (deux vés et deux plats) guident le traînard et la contre-poupée bien parallèlement à l'axe de la broche.","Les glissières se nettoient et se graissent ; on n'y pose jamais d'outils.");
+ /* poupée fixe */
+ const poupee=mcG(mcRBox(440,380,370,46,M.cast,-480,1190,-10),mcBx(-700,-250,1000,1012,-190,170,M.castD),mcCyl(80,80,14,M.castD,'x',36,-254,Y0,0));S.add(poupee);
+ m.part('poupee','Poupée fixe',poupee,"Carter de la boîte de vitesses. Elle porte la broche, entraînée par le moteur à la fréquence de rotation N choisie avec les leviers de gamme.");
+ const plq=mcPlate('Vitesses N (tr/min)',[['','A','B','C','D'],['I',...SPD[0]],['II',...SPD[1]],['III',...SPD[2]]],512,330,{head:true,pw:170});mcAt(plq,-610,1305,177);S.add(plq);
+ m.part('plaqueV','Plaque des vitesses',plq,"Donne N (tr/min) pour chaque combinaison des deux leviers. Tu prends la vitesse disponible la plus proche de N = 1000 Vc / (π D), plutôt en dessous.");
+ const mkL=(x,y,len=105)=>{const p=new T.Group();p.position.set(x,y,180);p.add(mcLever(M,len,17,7));p.add(mcCyl(26,26,8,M.steelD,'z',24,0,0,-6));S.add(p);return p};
+ const pA=mkL(-480,1245),pB=mkL(-360,1245);
+ const spdOn=()=>run()?"Arrête la broche avant de changer de vitesse : on ne change jamais de gamme en rotation, les engrenages casseraient.":null;
+ m.lev('gamA','Levier de gamme A, B, C, D',pA,{pos:SA,i0:st.sa,ang:[.75,.25,-.25,-.75],role:"Avec le levier I, II, il choisit la vitesse de broche lue sur la plaque.",tip:"On change de vitesse broche à l'arrêt uniquement.",on:i=>spdOn()||void(st.sa=i)});
+ m.lev('gamB','Levier de gamme I, II, III',pB,{pos:SB,i0:st.sb,ang:[.55,0,-.55],role:"Choisit la plage de vitesses : I pour les petites vitesses (gros diamètres), III pour les grandes (petits diamètres, outils carbure).",tip:"À l'arrêt uniquement, comme le levier A, B, C.",on:i=>spdOn()||void(st.sb=i)});
+ const au=mcG(mcBx(-690,-610,1090,1170,177,183,M.yellow),mcCyl(16,16,20,M.black,'z',20,-650,1130,192),mcCyl(32,30,20,M.red,'z',32,-650,1130,212));S.add(au);const auB=au.children[2];
+ m.lev('au',"Arrêt d'urgence",au,{pos:['Relâché','Enfoncé'],i0:0,role:"Coupe immédiatement tous les mouvements. Pour repartir : déverrouiller le bouton, remettre le levier de broche sur arrêt, puis redémarrer.",tip:"À connaître les yeux fermés : c'est le premier réflexe en cas de problème.",
+  on:i=>{st.au=i===1;if(st.au){if(st.dir)st.need0=true;st.auto=false;m.byId.levAuto&&(m.byId.levAuto.i=0,mcTw(m.byId.levAuto.piv,'z',0,6));mcMsg("Arrêt d'urgence : tout s'arrête. Déverrouille, remets le levier de broche sur arrêt, puis redémarre.")}auB.position.z=st.au?202:212}});
+ const lamp=mcCyl(13,13,16,M.lamp,'z',20,-560,1130,186);const vo=mcG(mcCyl(19,19,6,M.black,'z',20,-560,1130,180),lamp);S.add(vo);
+ m.part('voyant','Voyant de mise sous tension',vo,"Allumé quand l'interrupteur général est sur 1 : la machine est sous tension.");
+ const ig=new T.Group();ig.position.set(-600,640,238);ig.add(mcBx(-55,55,-55,55,-6,0,M.yellow));const igk=new T.Group();igk.add(mcBx(-12,12,-46,46,0,26,M.red));igk.add(mcCyl(22,22,14,M.red,'z',24,0,0,8));ig.add(igk);S.add(ig);
+ m.lev('interG','Interrupteur général',ig,{pos:['0 (hors tension)','1 (sous tension)'],i0:0,piv:igk,ax:'z',ang:[0,-Math.PI/2],role:"Met la machine sous tension. Sur 0, plus rien ne peut démarrer.",tip:"En fin de séance on le remet sur 0. Pour l'entretien, on le cadenasse en position 0 (consignation).",
+  on:i=>{st.pwr=i===1;if(st.pwr&&st.dir){st.need0=true;return void mcMsg('Sécurité anti-redémarrage : le levier de broche était resté en marche. Remets-le sur arrêt, puis redémarre.')}}});
+ /* broche et mandrin */
+ const spin=new T.Group();spin.position.set(-247,Y0,0);S.add(spin);
+ const nez=mcG(mcCyl(62,62,26,M.steelD,'x',40,0,0,0),mcCyl(96,96,16,M.steelD,'x',40,20,0,0));spin.add(nez);
+ m.part('broche','Broche',nez,"Arbre creux qui tourne à N tr/min et entraîne le mandrin. Son alésage laisse passer les barres longues.");
+ const mand=new T.Group();spin.add(mand);mand.add(mcCyl(112,112,90,M.steel,'x',56,73,0,0));mand.add(mcCyl(100,100,4,M.steelD,'x',48,120,0,0));
+ for(let k=0;k<3;k++){const a=k*2*Math.PI/3,j=new T.Group();j.rotation.x=a;j.add(mcBx(118,146,22,98,-15,15,M.steelD));j.add(mcBx(146,170,22,62,-15,15,M.steelD));j.add(mcBx(118,124,0,98,-6,6,M.dark));mand.add(j);
+  const kh=mcCyl(9,9,10,M.dark,'y',12,95,0,0);kh.position.set(95,Math.cos(a+Math.PI/3)*112,Math.sin(a+Math.PI/3)*112);kh.rotation.x=a+Math.PI/3;mand.add(kh)}
+ m.part('mandrin','Mandrin 3 mors',mand,"Serre la pièce. Ses 3 mors avancent ensemble : serrage concentrique (mandrin auto-centreur), manœuvré avec la clé de mandrin dans l'un des trois carrés.","Jamais la clé sur le mandrin : on la retire dès que la pièce est serrée.");
+ const gp=new T.Group();gp.position.set(-190,Y0+150,-150);S.add(gp);S.add(mcBx(-262,-236,Y0+130,Y0+170,-176,-124,M.castD));
+ const gsh=new T.Mesh(new T.CylinderGeometry(205,205,250,40,1,true,Math.PI*.95,Math.PI*1.1).rotateZ(-Math.PI/2),M.glass);gsh.position.set(0,-150,150);gsh.renderOrder=2;const gfr=mcCyl(9,9,262,M.orange,'x',12,0,0,0);const gar=mcBx(-131,-117,-30,40,-8,140,M.orange),gar2=mcBx(117,131,-30,40,-8,140,M.orange);gp.add(gsh,gfr,gar,gar2);
+ m.lev('protec','Protecteur de mandrin',gp,{pos:['Fermé','Ouvert'],i0:0,ax:'x',ang:[0,-1.75],sp:3,role:"Écran qui couvre le mandrin. Un contact de sécurité empêche la broche de démarrer quand il est ouvert.",tip:"On l'ouvre broche arrêtée pour serrer la pièce, on le referme avant de démarrer.",
+  on:i=>{if(i===1&&run())return"Arrête la broche avant d'ouvrir le protecteur.";st.guard=i===0}});
+ /* boîte des avances et barres */
+ const nor=mcG(mcRBox(320,170,110,20,M.cast,-535,915,235));S.add(nor);
+ m.part('norton','Boîte des avances',nor,"Prend le mouvement de la broche et l'envoie à la barre de chariotage (avance f en mm/tr) ou à la vis-mère (pas de filetage), avec le rapport choisi.");
+ const fpl=mcPlate('Avance f (mm/tr)',[FEED.map(f=>fr(f,2))],512,160,{pw:150});mcAt(fpl,-610,965,291);S.add(fpl);
+ const ks=new T.Group();ks.position.set(-610,900,291);const kk=mcKnob(M,30);ks.add(kk);S.add(ks);
+ m.lev('avSel',"Sélecteur d'avance",ks,{pos:FEED.map(f=>`f = ${fr(f,2)} mm/tr`),i0:st.fsel,piv:kk,ax:'z',ang:[.9,.3,-.3,-.9],role:"Choisit l'avance f de l'avance automatique, en millimètres par tour de broche.",tip:"Ébauche : grande avance. Finition : petite avance, meilleur état de surface.",on:i=>{st.fsel=i}});
+ const pm=new T.Group();pm.position.set(-450,915,291);pm.add(mcLever(M,80,15,6));S.add(pm);
+ m.lev('avMode','Levier chariotage / filetage',pm,{pos:['Chariotage (barre)','Filetage (vis-mère)'],i0:0,ang:[.5,-.5],role:"Envoie le mouvement à la barre de chariotage (avances) ou à la vis-mère (filetage).",
+  on:i=>{if(i===0&&st.nut)return"Débraye d'abord l'écrou de la vis-mère.";if(i===1&&st.auto)return"Débraye d'abord l'avance automatique.";st.mode=i}});
+ const thr=mcTex(64,64,(x)=>{x.fillStyle='#9aa0a8';x.fillRect(0,0,64,64);x.fillStyle='#5c626a';for(let i=0;i<4;i++)x.fillRect(0,i*16,64,6)});thr.wrapS=thr.wrapT=T.RepeatWrapping;thr.repeat.set(1,140);
+ const vm=mcCyl(15,15,1170,new T.MeshStandardMaterial({map:thr,metalness:.7,roughness:.35}),'x',20,205,965,252);const bc=mcCyl(12,12,1170,M.steel,'x',18,205,905,252),bk=mcCyl(10,10,1170,M.steelD,'x',16,205,852,252);
+ const pal=mcBx(790,820,830,1000,215,290,M.cast);S.add(vm,bc,bk,pal);
+ m.part('vism','Vis-mère',vm,"Vis de précision qui entraîne le traînard en filetage, par l'écrou embrayable du tablier.","On ne l'utilise que pour fileter, pour préserver sa précision.");
+ m.part('barreC','Barre de chariotage',bc,"Barre qui transmet l'avance automatique au tablier, pour le chariotage et le dressage.");
+ m.part('barreK','Barre de commande broche',bk,"Relie le levier du tablier à l'embrayage de la broche : on démarre et on arrête depuis le poste de travail.");
+ m.part('palier','Palier de barres',pal,"Soutient la vis-mère et les barres en bout de banc.");
+ /* traînard */
+ const car=new T.Group();S.add(car);
+ const tra=mcG(mcBx(-160,160,1000,1046,-235,212,M.cast),mcRBox(380,210,88,14,M.cast,0,895,258),mcBx(-40,40,1012,1086,212,242,M.cast));car.add(tra);
+ m.part('trainard','Traînard (et tablier)',tra,"Ensemble qui glisse le long du banc (axe Z). Le tablier, à l'avant, porte les commandes ; dessus, le chariot transversal, le petit chariot et la tourelle.");
+ const mwL=new T.Group();mwL.position.set(-85,880,362);const wL=mcWheel(M,{r:92,sp:3,dial:{r:42,w:30,div:200},hl:40});mwL.add(wL);car.add(mwL);car.add(mcCyl(22,22,34,M.steelD,'z',20,-85,880,318),mcBx(-89,-81,924,934,310,328,M.red));
+ m.whl('manL','Manivelle de déplacement longitudinal',wL,{pitch:20,div:200,sg:-1,get:()=>st.Z,set:v=>{st.Z=v},min:()=>40,max:()=>st.T-360,vn:'Traînard (Z)',
+  lock:()=>st.auto&&run()?"L'avance automatique est embrayée : débraye avant de manœuvrer à la main.":null,limMsg:'Butée : le traînard touche le mandrin ou la contre-poupée.',
+  role:"Déplace le traînard le long du banc, par pignon et crémaillère. Ici 1 tour = 20 mm, 200 graduations de 0,1 mm.",tip:"Approche toujours lentement à la main avant de lancer une avance automatique."});
+ const pAu=new T.Group();pAu.position.set(70,925,304);pAu.add(mcLever(M,75,14,6));car.add(pAu);
+ m.lev('levAuto',"Levier d'avance automatique",pAu,{pos:['Débrayé','Embrayé'],i0:0,ang:[.35,-.55],piv:pAu,role:"Embraye l'avance automatique : le traînard avance seul de f mm à chaque tour de broche, vers le mandrin en marche avant.",tip:"Débraye toujours avant d'arriver à l'épaulement ou au mandrin.",
+  on:i=>{if(i===1&&st.nut)return"Sécurité : l'avance automatique et l'écrou de vis-mère ne s'embrayent jamais en même temps.";if(i===1&&st.mode===1)return"Le levier de la boîte est sur filetage : passe-le sur chariotage.";st.auto=i===1}});
+ const pNu=new T.Group();pNu.position.set(140,860,304);pNu.add(mcLever(M,70,14,6));car.add(pNu);
+ m.lev('levNut',"Levier de l'écrou embrayable",pNu,{pos:['Ouvert','Fermé sur la vis-mère'],i0:0,ang:[.4,-.6],role:"Ferme l'écrou en deux parties sur la vis-mère pour fileter : le traînard avance alors d'un pas à chaque tour de broche.",tip:"Impossible en même temps que l'avance automatique : c'est un verrouillage de sécurité.",
+  on:i=>{if(i===1&&st.auto)return"Sécurité : l'avance automatique et l'écrou de vis-mère ne s'embrayent jamais en même temps.";if(i===1&&st.mode===0)return"Le levier de la boîte est sur chariotage : passe-le sur filetage.";st.nut=i===1}});
+ const pBr=new T.Group();pBr.position.set(215,852,252);const lb=mcLever(M,150,17,7,false);lb.rotation.x=Math.PI/2;pBr.add(lb);pBr.add(mcCyl(20,20,40,M.black,'x',20,0,0,0));car.add(pBr);
+ m.lev('levBroche','Levier de commande broche',pBr,{pos:['Marche avant','Arrêt','Marche arrière'],i0:1,ax:'x',ang:[-.55,0,.55],role:"Trois positions : en haut marche avant, au milieu arrêt, en bas marche arrière. Il agit par la barre de commande.",tip:"Avant de démarrer : pièce serrée, clé retirée, protecteur fermé, outil dégagé.",
+  next:c=>c.i===1?0:1,on:i=>{const d=[1,0,-1][i];if(d!==0){if(!st.pwr)return"La machine est hors tension : mets l'interrupteur général sur 1.";if(st.au)return"L'arrêt d'urgence est enfoncé : déverrouille-le d'abord.";if(!st.guard)return"Ferme le protecteur de mandrin : la broche ne démarre pas protecteur ouvert.";if(m.startCheck){const r=m.startCheck();if(r)return r}if(st.need0)return"Sécurité anti-redémarrage : repasse d'abord le levier par la position arrêt."}
+   if(d===0)st.need0=false;if(d!==0&&st.dir!==0&&d!==st.dir)return"Repasse par l'arrêt avant d'inverser le sens.";st.dir=d}});
+ /* chariot transversal, plateau, petit chariot, tourelle */
+ const cross=new T.Group();car.add(cross);
+ const crs=mcG(mcBx(-165,118,1046,1088,-80,200,M.cast));cross.add(crs);
+ m.part('chT','Chariot transversal',crs,"Se déplace perpendiculairement à l'axe de la broche (axe X) : dressage des faces, prise de passe en chariotage.");
+ const mwT=new T.Group();mwT.position.set(0,1063,340);const wT=mcWheel(M,{r:66,sp:2,dial:{r:34,w:26,div:200},hl:30,kl:54});mwT.add(wT);car.add(mwT);car.add(mcCyl(16,16,52,M.steelD,'z',18,0,1063,268),mcBx(-4,4,1099,1107,300,314,M.red));
+ m.whl('manT','Manivelle du chariot transversal',wT,{pitch:4,div:200,sg:1,get:()=>st.X,set:v=>{st.X=v},min:()=>0,max:()=>120,vn:'Chariot (X, au rayon)',gnote:' au rayon (0,04 au Ø)',
+  role:"Vis au pas de 4 mm, tambour de 200 graduations : 1 graduation = 0,02 mm sur le rayon, soit 0,04 mm sur le diamètre.",tip:"Sens horaire : l'outil avance vers l'axe (pénétration). Pour enlever 1 mm sur le diamètre, on avance de 0,5 mm. Sur certains tours le tambour est gradué au diamètre : regarde la plaque."});
+ const turn=new T.Group();turn.position.set(-70,1088,158);cross.add(turn);
+ const plat=mcG(mcCyl(88,92,22,M.steelD,'y',48,0,11,0),mcBx(-160,160,22,52,-56,56,M.cast));turn.add(plat);
+ for(const s of[-1,1])plat.add(mcCyl(10,10,16,M.black,'y',6,s*60,30,62));
+ const top=new T.Group();turn.add(top);const pcv=mcG(mcBx(-118,118,52,86,-52,52,M.cast));top.add(pcv);
+ m.part('pc','Petit chariot (chariot supérieur)',pcv,"Glisse dans la direction réglée par le plateau orientable. Course courte : cônes, chanfreins, prises de passe fines en dressage.");
+ const mwC=new T.Group();mwC.position.set(216,40,0);mwC.rotation.y=Math.PI/2;const wC=mcWheel(M,{r:44,sp:2,dial:{r:26,w:22,div:200},hl:26,kl:44,rim:6});mwC.add(wC);turn.add(mwC);turn.add(mcBx(160,176,22,52,-26,26,M.cast),mcCyl(12,12,20,M.steelD,'x',16,178,40,0),mcBx(180,192,68,74,-3,3,M.red));
+ m.whl('manC','Manivelle du petit chariot',wC,{pitch:4,div:200,sg:-1,get:()=>st.C,set:v=>{st.C=v},min:()=>-60,max:()=>60,vn:'Petit chariot',
+  role:"Vis au pas de 4 mm, 200 graduations : 0,02 mm par graduation, dans la direction du petit chariot.",tip:"Sens horaire : le petit chariot avance vers le mandrin (quand il est parallèle au banc)."});
+ const tur=new T.Group();tur.position.set(0,86,0);top.add(tur);
+ const tv=mcG(mcBx(-58,58,0,86,-58,58,M.steelD),mcBx(-56,56,86,92,-56,56,M.steel));for(let k=0;k<4;k++){const f=new T.Group();f.rotation.y=k*Math.PI/2;for(const dx of[-25,25])f.add(mcCyl(9,9,14,M.black,'z',6,dx,62,62));tv.add(f)}
+ tur.add(tv);
+ m.lev('tourelle','Tourelle porte-outil 4 positions',tv,{pos:['Position 1','Position 2','Position 3','Position 4'],i0:0,piv:tur,ax:'y',ang:[0,Math.PI/2,Math.PI,Math.PI*1.5],sp:3,role:"Reçoit jusqu'à 4 outils, serrés par vis. On la tourne d'un quart de tour pour passer d'un outil à l'autre.",tip:"Pointe de l'outil à hauteur d'axe, outil sorti le moins possible.",
+  on:i=>{if(st.turLock)return"La tourelle est bloquée : desserre son levier de blocage avant de la tourner.";if(run())return"Arrête la broche avant de changer d'outil.";st.tur=i}});
+ const lt=new T.Group();lt.position.set(0,98,0);const ltl=mcLever(M,100,14,7,false);ltl.rotation.z=-Math.PI/2;lt.add(mcCyl(22,22,16,M.black,'y',20,0,0,0),ltl);tur.add(lt);
+ m.lev('levTur','Levier de blocage de la tourelle',lt,{pos:['Bloquée','Débloquée'],i0:0,ax:'y',ang:[0,1.1],role:"Débloque la tourelle pour la tourner, puis la bloque avant d'usiner.",on:i=>{st.turLock=i===0}});
+ m.slide=(id,name,grp,o)=>{const c=Object.assign({id,name,kind:'slide',grp},o);c.click=()=>{};m.comps.push(c);return c};
+ m.slide('plateau','Plateau orientable',plat,{unit:'°',steps:[-5,-1,1,5],role:"Tourne pour incliner le petit chariot d'un angle α : c'est ainsi qu'on usine un cône court (tournage conique au petit chariot).",tip:"On desserre les deux écrous du plateau, on règle α sur la graduation, on resserre. α = demi-angle du cône.",
+  read:()=>mcRow('Angle α',`${mcF(st.al,1)}°`),step:d=>{st.al=Math.max(-60,Math.min(60,st.al+d));turn.rotation.y=rad(st.al);m.after()}});
+ /* contre-poupée */
+ const tail=new T.Group();S.add(tail);
+ const cpv=mcG(mcBx(-125,125,1000,1048,-205,205,M.cast),mcRBox(210,150,240,22,M.cast,0,1120,0),mcCyl(96,96,210,M.cast,'x',40,0,Y0,0),mcCyl(52,52,24,M.castD,'x',32,-116,Y0,0));tail.add(cpv);
+ const quill=new T.Group();tail.add(quill);const qv=mcG(mcCyl(34,34,230,M.steel,'x',32,-40,Y0,0),mcCyl(20,0,46,M.chrome,'x',24,-178,Y0,0),mcCyl(23,20,12,M.steelD,'x',24,-150,Y0,0));quill.add(qv);
+ m.part('fourreau','Fourreau et pointe',qv,"Le fourreau sort de la contre-poupée. Son alésage conique (cône morse) reçoit la pointe, un foret ou un mandrin de perçage.");
+ const mwQ=new T.Group();mwQ.position.set(150,Y0,0);mwQ.rotation.y=Math.PI/2;const wQ=mcWheel(M,{r:78,sp:3,hl:36});mwQ.add(wQ);tail.add(mwQ);
+ m.whl('manQ','Manivelle du fourreau',wQ,{pitch:4,div:100,sg:-1,get:()=>st.Q,set:v=>{st.Q=v},min:()=>0,max:()=>120,vn:'Sortie du fourreau',lock:()=>st.qLock?"Le fourreau est bloqué : desserre son levier de blocage.":null,
+  role:"Fait sortir ou rentrer le fourreau. Sert au perçage au tour et au réglage de la pointe.",tip:"Sens horaire : le fourreau sort vers le mandrin."});
+ const pq=new T.Group();pq.position.set(-55,1272,0);const lq=mcLever(M,80,14,6,false);lq.rotation.x=Math.PI/2;pq.add(mcCyl(16,16,30,M.black,'y',16,0,-6,0),lq);tail.add(pq);
+ m.lev('blocQ','Levier de blocage du fourreau',pq,{pos:['Libre','Bloqué'],i0:0,ax:'y',ang:[0,-1],role:"Immobilise le fourreau dans la contre-poupée.",on:i=>{st.qLock=i===1}});
+ const pc2=new T.Group();pc2.position.set(105,1030,208);pc2.add(mcLever(M,95,15,6));tail.add(pc2);
+ m.lev('blocCP','Levier de blocage de la contre-poupée',pc2,{pos:['Bloquée','Débloquée'],i0:0,ang:[-.9,.5],role:"Serre la contre-poupée sur le banc. Débloquée, elle glisse à la main.",on:i=>{st.tLock=i===0}});
+ m.slide('cp','Contre-poupée',cpv,{unit:'mm',steps:[-50,-10,10,50],role:"Glisse sur le banc (axe Z) et se bloque où l'on veut. Elle soutient les pièces longues avec une pointe, ou reçoit un foret dans son fourreau.",tip:"Toujours bloquée avant d'usiner ; pointe tournante pour les vitesses élevées.",
+  read:()=>mcRow('Position',`${mcF(st.T,0)} mm`),step:d=>{if(st.tLock)return mcMsg('Débloque la contre-poupée (levier de blocage) avant de la déplacer.');const v=Math.max(st.Z+380,Math.min(670,st.T+d));if(v!==st.T+d)mcMsg('Butée : la contre-poupée touche le traînard ou le bout du banc.');st.T=v;m.after()}});
+ /* état et animation */
+ m.upd=()=>{m.upd0();m.post&&m.post()};m.upd0=()=>{car.position.x=st.Z;cross.position.z=st.X-60;top.position.x=st.C;tail.position.x=st.T;quill.position.x=-st.Q;lamp.material.emissive.setHex(st.pwr?0x6fe05a:0);lamp.material.emissiveIntensity=st.pwr?1.4:0};
+ m.busy=()=>run();
+ m.tick=dt=>{if(!run())return false;const w=Math.min(N()/60,4)*2*Math.PI*st.dir;spin.rotation.x+=w*dt;st.spin+=N()/60*dt;
+  if(st.mode===0)bc.rotation.x+=w*dt*.3;else vm.rotation.x+=w*dt*.3;bk.rotation.x=0;
+  if(st.auto){const v=FEED[st.fsel]*N()/60*dt*(st.dir>0?-1:1),z1=Math.max(40,Math.min(st.T-360,st.Z+v));if(z1!==st.Z+v){st.auto=false;const l=m.byId.levAuto;l.i=0;mcTw(pAu,'z',.35,6);mcMsg("Fin de course : le traînard arrive en butée, l'avance est débrayée. En vrai, c'est à toi de débrayer avant !");mcUi()}
+   const dz=z1-st.Z;st.Z=z1;m.byId.manL.spin(dz/(-20)*2*Math.PI);car.position.x=st.Z}
+  return true};
+ m.state=()=>{const r=run();return mcRow('Alimentation',st.pwr?'sous tension':'hors tension',st.pwr?'on':'')+(st.au?mcRow("Arrêt d'urgence",'enfoncé','bad'):'')+mcRow('Broche',r?`${st.dir>0?'marche avant':'marche arrière'}, ${N()} tr/min`:'arrêt',r?'on':'')+mcRow('Gamme choisie',`${SA[st.sa]} ${SB[st.sb]} : N = ${N()} tr/min`)
+  +mcRow('Avance auto',`${st.auto?'embrayée':'débrayée'}, f = ${fr(FEED[st.fsel],2)} mm/tr${st.auto&&r?` (Vf = ${fr(FEED[st.fsel]*N(),1)} mm/min)`:''}`,st.auto?'on':'')+mcRow('Protecteur',st.guard?'fermé':'ouvert',st.guard?'':'bad')
+  +mcRow('Traînard Z',`${mcF(st.Z,1)} mm`)+mcRow('Chariot X',`${mcF(st.X,2)} mm`)+mcRow('Petit chariot',`${mcF(st.C,2)} mm, α = ${mcF(st.al,1)}°`)+mcRow('Contre-poupée',`${mcF(st.T,0)} mm, fourreau ${mcF(st.Q,1)} mm`)};
+ m.hud=()=>{const r=run();return`<span class="${r?'on':''}">Broche : ${r?(st.dir>0?'AV ':'AR ')+N()+' tr/min':'arrêt'}</span><span>${st.pwr?'Sous tension':'Hors tension'}${st.au?' · AU':''}</span>`};
+ m.groups=[{t:'Bâti',ids:['banc','socles','bac','palier']},{t:'Poupée fixe et commandes',ids:['poupee','broche','mandrin','protec','plaqueV','gamA','gamB','au','voyant','interG']},{t:'Avances',ids:['norton','avSel','avMode','vism','barreC','barreK']},
+  {t:'Traînard',ids:['trainard','manL','levAuto','levNut','levBroche','chT','manT','plateau','pc','manC','tourelle','levTur']},{t:'Contre-poupée',ids:['cp','fourreau','manQ','blocQ','blocCP']}];
+ m.views={ens:{n:"Vue d'ensemble",az:.28,el:.24,d:3600,t:[60,950,40]},op:{n:'Poste opérateur',az:.08,el:.2,d:2000,t:[120,1000,200]},tra:{n:'Traînard',az:.42,el:.32,d:1150,t:[st.Z,1000,150]},
+  pou:{n:'Poupée fixe',az:.35,el:.18,d:1300,t:[-420,1150,100]},cpv:{n:'Contre-poupée',az:.75,el:.25,d:1100,t:[620,1120,0]}};
+ m.reset=()=>{delete MC.cache.sim_tour;MC.m=null;mcOpen('sim_tour')};
+ m.o={spin,tur,car,cross,turn,top,tail,mand};m.N=N;m.F=()=>FEED[st.fsel];m.SPD=SPD.flat();m.FEED=FEED;m.run=run;
+ m.upd();return m}
+
+/* ===================== SIMULATEUR : fraiseuse conventionnelle ===================== */
+function mcMill(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Fraiseuse conventionnelle',scene:S,dmin:500,dmax:7000});
+ const st=m.st={pwr:false,au:false,dir:0,need0:false,sa:1,sb:2,fsel:3,fdir:0,X:0,Y:0,Zk:0,Q:0,lx:false,ly:false,lz:false,lq:true};
+ const SPD=[[63,90,125],[180,250,355],[500,710,1000]],FEED=[16,25,40,63,100,160],SA=['1','2','3'],SB=['I','II','III'];
+ const N=()=>SPD[st.sb][st.sa],run=()=>st.pwr&&!st.au&&st.dir!==0&&!st.need0,feedOn=()=>st.pwr&&!st.au&&st.fdir!==0;
+ mcEnv(S,M,{zone:[-900,900,-900,760],sc:1700,tx:0,ty:900,lx:-1200,lz:2400});
+ const side=(x,y,z,o,par=S)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=-Math.PI/2;g.add(o);par.add(g);return g};
+ /* socle, colonne, bélier, tête */
+ const soc=mcG(mcBx(-340,340,0,110,-780,330,M.castD),mcBx(-300,300,110,125,-60,320,M.steelD));S.add(soc);
+ m.part('socle','Socle',soc,"Base en fonte qui porte la colonne. Il contient souvent le réservoir de lubrifiant et la pompe d'arrosage.");
+ const col=mcG(mcRBox(520,1530,460,40,M.cast,0,875,-530),mcBx(-210,-168,240,1460,-300,-286,M.steel),mcBx(168,210,240,1460,-300,-286,M.steel),mcBx(-274,-266,320,920,-700,-370,M.castD),mcBx(-280,-274,600,660,-420,-395,M.chrome));S.add(col);
+ m.part('colonne','Colonne (bâti)',col,"Pièce maîtresse en fonte : elle contient le moteur et la boîte de vitesses, et guide la console sur sa face avant par des glissières en queue d'aronde.");
+ const bel=mcG(mcRBox(300,130,720,30,M.cast,0,1705,-380));S.add(bel);
+ m.part('belier','Bélier',bel,"Bras supérieur qui porte la tête de fraisage au-dessus de la table. On peut l'avancer ou le reculer pour placer la broche.");
+ const tete=mcG(mcRBox(280,440,300,36,M.cast,0,1410,-10),mcBx(-110,110,1600,1660,-120,60,M.castD));S.add(tete);
+ m.part('tete','Tête verticale',tete,"Contient la broche verticale, sa transmission et le fourreau. Sur une fraiseuse universelle, elle peut s'incliner pour usiner en biais.");
+ const mot=mcG(mcCyl(105,105,300,M.cream,'y',40,0,1925,-330),mcCyl(96,96,30,M.dark,'y',40,0,2088,-330),mcBx(70,150,1860,1960,-380,-280,M.cream));S.add(mot);
+ m.part('moteur','Moteur de broche',mot,"Entraîne la broche à travers la boîte de vitesses (et les courroies de la tête).");
+ const plq=mcPlate('Vitesses N (tr/min)',[['','1','2','3'],['I',...SPD[0]],['II',...SPD[1]],['III',...SPD[2]]],512,340,{head:true,pw:180});plq.rotation.y=-Math.PI/2;plq.position.set(-270,1360,-500);S.add(plq);
+ m.part('plaqueV','Plaque des vitesses',plq,"Donne N (tr/min) pour chaque combinaison des deux leviers. On prend la vitesse disponible la plus proche de N = 1000 Vc / (π D) calculée pour la fraise.");
+ const spdOn=()=>run()?"Arrête la broche avant de changer de vitesse : on ne change jamais de gamme en rotation.":null;
+ const pA=new T.Group(),pB=new T.Group();pA.add(mcLever(M,110,17,7));pB.add(mcLever(M,110,17,7));side(-270,1170,-430,pA);side(-270,1170,-580,pB);
+ m.lev('gamA','Levier de vitesses 1, 2, 3',pA,{pos:SA,i0:st.sa,ang:[.6,0,-.6],role:"Avec le levier I, II, III, il choisit la vitesse de broche lue sur la plaque.",tip:"À l'arrêt uniquement.",on:i=>spdOn()||void(st.sa=i)});
+ m.lev('gamB','Levier de gamme I, II, III',pB,{pos:SB,i0:st.sb,ang:[.6,0,-.6],role:"Choisit la plage de vitesses : I lente (grosses fraises, ébauche), III rapide (petites fraises).",tip:"À l'arrêt uniquement.",on:i=>spdOn()||void(st.sb=i)});
+ /* boîtier de commande */
+ const box=mcG(mcRBox(110,320,80,14,M.castD,-290,1300,-262));S.add(box);
+ m.part('boitier','Boîtier de commande',box,"Regroupe les commandes électriques de la broche : commutateur de sens, voyant et arrêt d'urgence, à portée de main.");
+ const sw=new T.Group();sw.position.set(-290,1400,-222);const swk=mcKnob(M,26);sw.add(mcCyl(38,38,4,M.yellow,'z',28,0,0,0),swk);S.add(sw);
+ m.lev('inv','Commutateur de broche',sw,{pos:['Arrêt','Droite (horaire)','Gauche (anti-horaire)'],i0:0,piv:swk,ax:'z',ang:[0,-.8,.8],role:"Démarre la broche et choisit son sens. Une fraise à coupe à droite tourne en sens horaire, vue depuis la broche (de dessus).",tip:"Avant de démarrer : fraise serrée, clé retirée, pièce bridée, mains loin de la fraise.",
+  next:c=>c.i===0?1:0,on:i=>{const d=[0,1,-1][i];if(d!==0){if(!st.pwr)return"La machine est hors tension : mets l'interrupteur général sur 1.";if(st.au)return"L'arrêt d'urgence est enfoncé : déverrouille-le d'abord.";if(st.need0)return"Sécurité anti-redémarrage : repasse d'abord le commutateur sur arrêt.";if(st.dir!==0&&d!==st.dir)return"Repasse par l'arrêt avant d'inverser le sens."}else st.need0=false;st.dir=d}});
+ const au=mcG(mcCyl(30,30,4,M.yellow,'z',28,-290,1270,-220),mcCyl(16,16,16,M.black,'z',20,-290,1270,-212),mcCyl(30,28,18,M.red,'z',32,-290,1270,-198));S.add(au);const auB=au.children[2];
+ m.lev('au',"Arrêt d'urgence",au,{pos:['Relâché','Enfoncé'],i0:0,role:"Coupe immédiatement la broche et les avances. Pour repartir : déverrouiller, remettre le commutateur sur arrêt, redémarrer.",tip:"Premier réflexe en cas de problème.",
+  on:i=>{st.au=i===1;if(st.au){if(st.dir)st.need0=true;if(st.fdir){st.fdir=0;const l=m.byId.levAv;l.i=1;mcTw(l.grp,'z',0,6)}mcMsg("Arrêt d'urgence : tout s'arrête. Déverrouille, remets le commutateur sur arrêt, puis redémarre.")}auB.position.z=st.au?-208:-198}});
+ const lamp=mcCyl(12,12,14,M.lamp,'z',20,-290,1180,-214);const vo=mcG(mcCyl(18,18,6,M.black,'z',20,-290,1180,-220),lamp);S.add(vo);
+ m.part('voyant','Voyant de mise sous tension',vo,"Allumé quand l'interrupteur général est sur 1.");
+ const igk=new T.Group();igk.add(mcBx(-12,12,-46,46,0,26,M.red),mcCyl(22,22,14,M.red,'z',24,0,0,8));const ig=mcG(mcBx(-55,55,-55,55,-6,0,M.yellow),igk);side(-270,640,-520,ig);
+ m.lev('interG','Interrupteur général',ig,{pos:['0 (hors tension)','1 (sous tension)'],i0:0,piv:igk,ax:'z',ang:[0,-Math.PI/2],role:"Met la machine sous tension. Sur 0, rien ne peut démarrer.",tip:"Remis sur 0 en fin de séance, cadenassé pour l'entretien (consignation).",
+  on:i=>{st.pwr=i===1;if(st.pwr&&st.dir)st.need0=true}});
+ /* fourreau et broche */
+ const quill=new T.Group();S.add(quill);const qv=mcG(mcCyl(46,46,200,M.steel,'y',36,0,1150,0));quill.add(qv);
+ m.part('fourreau','Fourreau',qv,"Coulisse verticalement dans la tête et porte la broche : sert au perçage et aux petites descentes en Z.");
+ const spin=new T.Group();quill.add(spin);const nez=mcG(mcCyl(58,58,34,M.steelD,'y',40,0,1033,0),mcCyl(30,26,5,M.dark,'y',24,0,1014,0),mcBx(-50,-32,1004,1017,-9,9,M.steel),mcBx(32,50,1004,1017,-9,9,M.steel));spin.add(nez);
+ m.part('broche','Broche et nez de broche',nez,"Tourne à N tr/min. Son cône (ISO 40 par exemple) reçoit le porte-fraise, tenu par un tirant ; les deux tenons transmettent le couple.");
+ const cap=new T.Group();const cm=new T.Group();cm.position.set(142,1330,40);cm.rotation.y=Math.PI/2;cm.add(cap);S.add(cm);cap.add(mcCyl(30,30,44,M.chrome,'z',24,0,0,0));cap.add(mcPickDisc(172));
+ for(let k=0;k<3;k++){const a=k*2*Math.PI/3+Math.PI/2,r=mcCyl(7,6,150,M.chrome,'y',12);r.position.set(Math.cos(a)*75,Math.sin(a)*75,0);r.rotation.z=a-Math.PI/2;cap.add(r);cap.add(mcSph(17,M.knob,Math.cos(a)*158,Math.sin(a)*158,0))}
+ m.whl('capstan','Levier de descente du fourreau',cap,{pitch:80,div:100,sg:1,get:()=>st.Q,set:v=>{st.Q=v},min:()=>0,max:()=>Math.min(120,68-st.Zk),vn:'Descente du fourreau',lock:()=>st.lq?"Le fourreau est bloqué : desserre son levier de blocage.":null,limMsg:'Butée : fin de course du fourreau ou nez de broche trop près de la table.',
+  role:"Fait descendre le fourreau et la broche, pour percer ou aléser. 1 tour de levier = 80 mm ici.",tip:"Sur la machine réelle, un ressort fait remonter le fourreau quand on lâche le levier s'il n'est pas bloqué."});
+ const pq=new T.Group();pq.position.set(-80,1250,142);pq.add(mcLever(M,70,13,6));S.add(pq);
+ m.lev('blocQ','Blocage du fourreau',pq,{pos:['Libre','Bloqué'],i0:1,ang:[.5,-.5],role:"Immobilise le fourreau. On le bloque pendant le fraisage pour plus de rigidité.",on:i=>{st.lq=i===1}});
+ /* console */
+ const knee=new T.Group();S.add(knee);
+ const kv=mcG(mcBx(-250,250,420,780,-300,240,M.cast),mcBx(-200,200,330,420,-300,120,M.cast),mcBx(-205,-170,780,790,-290,230,M.steel),mcBx(170,205,780,790,-290,230,M.steel),mcBx(-250,250,420,432,236,250,M.castD));knee.add(kv);
+ m.part('console','Console',kv,"Monte et descend le long de la colonne : sur une fraiseuse à console, c'est l'axe Z. On règle ainsi la profondeur de passe.");
+ const tube=mcCyl(50,50,200,M.castD,'y',28,0,210,90),scr=mcCyl(26,26,1,M.steelD,'y',20,0,0,90);S.add(tube);S.add(scr);
+ m.part('visZ','Vis de console',mcG(),"Vis verticale, entre le socle et la console : elle la monte ou la descend quand on tourne la manivelle.");m.comps[m.comps.length-1].grp=scr;
+ const mZ=new T.Group();mZ.position.set(175,560,262);const crk=mcCrank(M,115);mZ.add(crk);knee.add(mZ);knee.add(mcCyl(20,20,24,M.steelD,'z',18,175,560,248));
+ m.whl('manZ','Manivelle de console (axe Z)',crk,{pitch:2.5,div:100,sg:-1,get:()=>st.Zk,set:v=>{st.Zk=v},min:()=>-300,max:()=>68-st.Q,vn:'Console (Z)',lock:()=>st.lz?"La console est bloquée : desserre son levier de blocage.":null,limMsg:'Butée : la table arrive trop près du nez de broche, ou en bas de course.',
+  role:"Monte ou descend la console. Ici 1 tour = 2,5 mm, 100 graduations de 0,025 mm.",tip:"Sens horaire : la console monte. On approche la pièce de la fraise lentement, broche arrêtée pour le réglage du zéro."});
+ const mY=new T.Group();mY.position.set(0,690,302);const wY=mcWheel(M,{r:80,sp:3,dial:{r:38,w:26,div:100,num:1},hl:30});mY.add(wY);knee.add(mY);knee.add(mcCyl(18,18,36,M.steelD,'z',18,0,690,256),mcBx(-4,4,730,738,262,280,M.red));
+ m.whl('manY','Manivelle transversale (axe Y)',wY,{pitch:5,div:100,sg:1,get:()=>st.Y,set:v=>{st.Y=v},min:()=>-90,max:()=>120,vn:'Chariot transversal (Y)',lock:()=>st.ly?"Le chariot transversal est bloqué : desserre son blocage.":null,
+  role:"Déplace la selle vers la colonne ou vers toi : axe Y. 1 tour = 5 mm, 100 graduations de 0,05 mm.",tip:"Sens horaire : la table s'éloigne de toi (vers la colonne)."});
+ const ksel=new T.Group();ksel.position.set(-175,560,242);const kk=mcKnob(M,30);ksel.add(kk);knee.add(ksel);const fpl=mcPlate('Avance Vf (mm/min)',[FEED.slice(0,3),FEED.slice(3)],512,220,{pw:150});mcAt(fpl,-175,660,242);knee.add(fpl);
+ m.lev('selAv','Sélecteur des avances',ksel,{pos:FEED.map(f=>`Vf = ${f} mm/min`),i0:st.fsel,piv:kk,ax:'z',ang:[1.3,.8,.3,-.3,-.8,-1.3],role:"Choisit la vitesse d'avance Vf de la table, en mm/min. Sur cette fraiseuse elle ne dépend pas de N : c'est toi qui choisis Vf = fz × z × N la plus proche.",tip:"Change d'avance avance automatique débrayée.",on:i=>{if(st.fdir)return"Débraye l'avance automatique avant de changer d'avance.";st.fsel=i}});
+ const pz=new T.Group();pz.add(mcLever(M,80,14,6));side(-252,720,120,pz,knee);
+ m.lev('blocZ','Blocage de console',pz,{pos:['Libre','Bloquée'],i0:0,ang:[.5,-.5],role:"Immobilise la console sur la colonne. Un axe qui ne sert pas pendant la passe est bloqué : plus de rigidité, moins de vibrations.",on:i=>{st.lz=i===1}});
+ /* selle (chariot transversal) */
+ const sad=new T.Group();knee.add(sad);
+ const sv=mcG(mcBx(-230,230,790,870,-200,150,M.cast),mcBx(-560,560,866,872,-110,-90,M.steel),mcBx(-560,560,866,872,90,110,M.steel));sad.add(sv);
+ m.part('selle','Chariot transversal (selle)',sv,"Glisse sur la console vers la colonne ou vers toi (axe Y) et porte la table.");
+ const pav=new T.Group();pav.position.set(0,830,152);pav.add(mcLever(M,95,16,7));sad.add(pav);
+ m.lev('levAv',"Levier d'avance automatique de table",pav,{pos:['Gauche','Neutre','Droite'],i0:1,ang:[.6,0,-.6],role:"Embraye l'avance automatique : la table se déplace seule à Vf, vers la gauche ou vers la droite.",tip:"Règle les butées de fin de course avant d'embrayer, et ne quitte pas la machine des yeux.",
+  next:c=>c.i===1?2:1,on:i=>{const d=[-1,0,1][i];if(d!==0){if(!st.pwr)return"La machine est hors tension.";if(st.au)return"L'arrêt d'urgence est enfoncé.";if(st.lx)return"La table est bloquée : desserre son blocage avant l'avance automatique."}st.fdir=d}});
+ const px=new T.Group();px.position.set(-170,832,152);px.add(mcLever(M,60,12,5));sad.add(px);
+ m.lev('blocX','Blocage de table',px,{pos:['Libre','Bloquée'],i0:0,ang:[.5,-.5],role:"Immobilise la table en X, par exemple pendant une passe en Y.",on:i=>{if(i===1&&st.fdir)return"Débraye d'abord l'avance automatique.";st.lx=i===1}});
+ const py=new T.Group();py.position.set(170,832,152);py.add(mcLever(M,60,12,5));sad.add(py);
+ m.lev('blocY','Blocage du chariot transversal',py,{pos:['Libre','Bloqué'],i0:0,ang:[-.5,.5],role:"Immobilise la selle en Y, par exemple pendant une passe en X.",on:i=>{st.ly=i===1}});
+ /* table */
+ const tab=new T.Group();sad.add(tab);
+ const tv=mcG(mcBx(-600,600,872,925,-150,150,M.steelD),mcBx(-600,600,925,930,-150,150,M.steel),mcBx(-600,600,930,946,144,152,M.steelD),mcBx(-600,600,930,946,-152,-144,M.steelD));for(const z of[-80,0,80])tv.add(mcBx(-600,600,918,931,z-9,z+9,M.dark));tab.add(tv);
+ m.part('table','Table',tv,"Reçoit l'étau ou la pièce, bridée dans les rainures en T. Elle se déplace en longitudinal : axe X.","On nettoie la table et les rainures avant de poser l'étau : un copeau dessous fausse tout.");
+ const bt=mcG(mcBx(-400,-360,885,918,152,172,M.red),mcBx(360,400,885,918,152,172,M.red),mcBx(-600,600,895,905,150,156,M.steel));tab.add(bt);
+ m.part('butees','Butées de fin de course',bt,"Taquets réglables sur le chant de la table : en fin de passe, ils viennent débrayer l'avance automatique.");
+ const mR=new T.Group();mR.position.set(652,898,0);mR.rotation.y=Math.PI/2;const wR=mcWheel(M,{r:80,sp:3,dial:{r:36,w:24,div:100,num:1},hl:30});mR.add(wR);tab.add(mR);
+ const mL=new T.Group();mL.position.set(-652,898,0);mL.rotation.y=-Math.PI/2;const wLf=mcWheel(M,{r:80,sp:3,dial:{r:36,w:24,div:100,num:1},hl:30});mL.add(wLf);tab.add(mL);
+ tab.add(mcCyl(16,16,40,M.steelD,'x',18,615,898,0),mcCyl(16,16,40,M.steelD,'x',18,-615,898,0));
+ const xo={pitch:5,div:100,get:()=>st.X,set:v=>{st.X=v},min:()=>-260,max:()=>260,vn:'Table (X)',lock:()=>st.lx?"La table est bloquée : desserre son blocage.":st.fdir?"L'avance automatique est embrayée : remets le levier au neutre.":null,
+  role:"Déplace la table en X. 1 tour = 5 mm, 100 graduations de 0,05 mm. Les deux manivelles entraînent la même vis.",tip:"Sens horaire : la table s'éloigne de la manivelle que tu tournes. Rattrape toujours le jeu dans le même sens avant de lire le tambour."};
+ const cR=m.whl('manXd','Manivelle de table droite (axe X)',wR,Object.assign({sg:1,link:a=>{cL.ang=-a;wLf.rotation.z=-a}},xo)),cL=m.whl('manXg','Manivelle de table gauche (axe X)',wLf,Object.assign({sg:-1,link:a=>{cR.ang=-a;wR.rotation.z=-a}},xo));
+ /* état et animation */
+ m.upd=()=>{knee.position.y=st.Zk;sad.position.z=st.Y;tab.position.x=st.X;quill.position.y=-st.Q;const kb=420+st.Zk;scr.scale.y=Math.max(1,kb-300);scr.position.y=300+(kb-300)/2;
+  lamp.material.emissive.setHex(st.pwr?0x6fe05a:0);lamp.material.emissiveIntensity=st.pwr?1.4:0};
+ m.busy=()=>run()||feedOn();
+ m.tick=dt=>{let a=false;if(run()){spin.rotation.y-=Math.min(N()/60,4)*2*Math.PI*st.dir*dt;a=true}
+  if(feedOn()){const v=FEED[st.fsel]/60*dt*st.fdir,x1=Math.max(-260,Math.min(260,st.X+v));if(x1!==st.X+v){st.fdir=0;const l=m.byId.levAv;l.i=1;mcTw(pav,'z',0,6);mcMsg("Fin de course : la butée débraye l'avance automatique.");mcUi()}
+   const dx=x1-st.X;st.X=x1;cR.spin(dx/5*2*Math.PI);tab.position.x=st.X;a=true}return a};
+ m.state=()=>{const r=run();return mcRow('Alimentation',st.pwr?'sous tension':'hors tension',st.pwr?'on':'')+(st.au?mcRow("Arrêt d'urgence",'enfoncé','bad'):'')+mcRow('Broche',r?`${st.dir>0?'à droite (horaire)':'à gauche'}, ${N()} tr/min`:'arrêt',r?'on':'')+mcRow('Gamme choisie',`${SA[st.sa]} ${SB[st.sb]} : N = ${N()} tr/min`)
+  +mcRow('Avance table',`${st.fdir?(st.fdir<0?'vers la gauche':'vers la droite'):'neutre'}, Vf = ${FEED[st.fsel]} mm/min`,feedOn()?'on':'')
+  +mcRow('Table X',`${mcF(st.X,2)} mm${st.lx?' (bloquée)':''}`)+mcRow('Selle Y',`${mcF(st.Y,2)} mm${st.ly?' (bloquée)':''}`)+mcRow('Console Z',`${mcF(st.Zk,2)} mm${st.lz?' (bloquée)':''}`)+mcRow('Fourreau',`${mcF(st.Q,1)} mm${st.lq?' (bloqué)':''}`)};
+ m.hud=()=>{const r=run();return`<span class="${r?'on':''}">Broche : ${r?N()+' tr/min':'arrêt'}</span><span class="${feedOn()?'on':''}">Avance : ${feedOn()?FEED[st.fsel]+' mm/min':'neutre'}</span><span>${st.pwr?'Sous tension':'Hors tension'}${st.au?' · AU':''}</span>`};
+ m.groups=[{t:'Bâti',ids:['socle','colonne','belier','visZ']},{t:'Tête et broche',ids:['tete','moteur','broche','fourreau','capstan','blocQ']},{t:'Commandes de broche',ids:['plaqueV','gamA','gamB','boitier','inv','voyant','au','interG']},
+  {t:'Console, selle, table',ids:['console','manZ','blocZ','selle','manY','blocY','table','manXg','manXd','blocX','butees','levAv','selAv']}];
+ m.views={ens:{n:"Vue d'ensemble",az:-.55,el:.22,d:4200,t:[0,1050,-150]},op:{n:'Poste opérateur',az:-.05,el:.22,d:2300,t:[0,900,200]},tab:{n:'Table',az:-.3,el:.55,d:1700,t:[0,930,0]},
+  tete:{n:'Tête et broche',az:.55,el:.12,d:1400,t:[0,1350,0]},cmd:{n:'Commandes de broche',az:-1.2,el:.15,d:1500,t:[-270,1200,-420]}};
+ m.reset=()=>{delete MC.cache.sim_frai;MC.m=null;mcOpen('sim_frai')};
+ m.o={tab,spin,quill,knee,sad};m.N=N;m.Vf=()=>FEED[st.fsel];m.SPD=SPD.flat();m.FEED=FEED;m.run=run;
+ m.upd();return m}
+
+/* ===================== FAIRE UNE PIÈCE : colonne support comparateur (SAE 1.3) ===================== */
+const JNM=(spd,n)=>spd.filter(v=>v<=n+1e-9).sort((a,b)=>b-a)[0]||Math.min(...spd);
+const JT={T1:{n:'T1',nm:'Outil à charioter-dresser 95° PCLNR, plaquette CNMG 120408 carbure revêtu',vc:[80,250],f:[.1,.35],ap:2.5,L:6},
+ T2:{n:'T2',nm:'Outil 93° SDJCR, plaquette DCMT 11T304 carbure revêtu',vc:[80,250],f:[.05,.15],ap:1,L:4}};
+const JG={x0:-108,dx:.02,n:4600},JBUT=-107,JPL=[45,63,90,125,180,250,355,500,710,1000,1400,2000];
+const jX=i=>JG.x0+(i+.5)*JG.dx,jI=x=>Math.round((x-JG.x0)/JG.dx-.5);
+function jBrut(L){const g=new Float32Array(JG.n);for(let i=0;i<JG.n;i++){const x=jX(i);g[i]=x>=JBUT&&x<JBUT+L?8:0}return g}
+function jEnd(g){for(let i=JG.n-1;i>=0;i--)if(g[i]>.5)return jX(i)+JG.dx/2;return JBUT}
+function jFlip(g){const L=jEnd(g)-JBUT,o=new Float32Array(JG.n);for(let i=0;i<JG.n;i++){const x=jX(i);if(x<JBUT||x>=JBUT+L)continue;o[i]=g[jI(JBUT+L-(x-JBUT))]||g[jI(JBUT+L-(x-JBUT))-1]||0}return o}
+const JCP=[
+ {ph:'20.1',desig:'Tournage - dressage face supérieure',brut:'Rond étiré Ø16 - L 78 (Ph10)',
+  ops:[{t:'a/ Dressage face supérieure (Cf1 = 77)',T:'T1',ap:'1',D:[0,16]},{t:'b/ Chanfrein 0,5 × 45°',T:'T1',ap:'0,5',D:[15,16]}],
+  obs:["MIP : centrage long dans les mors doux (4DL) + butée axiale (1DL). La pièce dépasse peu des mors : pas besoin de pointe. MAP : serrage radial des 3 mors.",
+   "Contrat adapté au tour conventionnel du simulateur (le contrat d'origine prévoit un tour CN) : Vc, f et N sont à déterminer par l'opérateur.","Cf1 part de la face en appui contre la butée. Contrôle : pied à coulisse."],
+  init:()=>jBrut(78),
+  tmin:(x,nr)=>{const e=JBUT+77,d=e-x;if(d<.1)return null;if(nr<6.5)return{r:8,m:'Dressage trop profond : la face passe sous Cf1 = 76,9, la pièce est trop courte.'};if(d<.7)return{r:8-(.7-d),m:'Chanfrein trop gros : 0,5 × 45° demandé.'};return{r:7.995,m:'Le Ø16 ne doit pas être usiné dans cette phase.'}},
+  ctrl:g=>{const e=jEnd(g),L=e-JBUT,re=g[jI(e-.01)],cr=8-re;let cx=0;for(let x=e-.01;x>e-3;x-=JG.dx){if(g[jI(x)]>=7.985)break;cx=e-x}
+   return[['Cf1 (longueur depuis la face d\'appui)',fr(L,2),'77 ± 0,1',Math.abs(L-77)<=.1+1e-9],['Chanfrein (radial)',fr(cr,2),'0,5 ± 0,2',cr>=.3&&cr<=.7],['Chanfrein (axial)',fr(cx,2),'0,5 ± 0,2',cx>=.3&&cx<=.7]]}},
+ {ph:'20.2',sh:JBUT+61,desig:'Tournage - centrage Ø12 g6 (après retournement)',brut:'Colonne Ph20.1, L 77',
+  ops:[{t:"a/ Dressage face d'extrémité (Cf2 = 76)",T:'T1',ap:'1',D:[0,16]},{t:'b/ Chariotage ébauche Ø12,6 + épaulement (laisser 0,2)',T:'T1',ap:'1,7',D:[12.6,16]},{t:'c/ Finition Ø12 g6 (viser Ø11,989) + épaulement (Cf3 = 61)',T:'T2',ap:'0,3',D:[12,12.6]},{t:'d/ Chanfrein 0,5 × 45° en bout',T:'T2',ap:'0,5',D:[11,12]}],
+  obs:["MIP : centrage long dans les mors doux (4DL) + butée sur la face dressée en 20.1 (1DL). MAP : serrage radial des 3 mors.","Ø12 g6 = 11,983 à 11,994 : vise le milieu, 11,989. Au tour conventionnel, mesure au micromètre avant la passe de finition et ajuste au jugé (¼ de graduation).",
+   "Cf2 et Cf3 partent de la butée. La longueur 15 du Ø12 = Cf2 − Cf3.","Contrat adapté au tour conventionnel du simulateur : Vc, f et N sont à déterminer par l'opérateur. Contrôle : micromètre 0-25 (Ø12 g6), pied à coulisse."],
+  init:()=>jFlip(js.g1||jBrut(77)),
+  tmin:(x,nr)=>{const e=JBUT+76,s=JBUT+61,d=e-x;if(d<.1)return null;if(nr<4.5&&d<1.5)return{r:6,m:'Dressage trop profond : la face passe sous Cf2 = 75,9, la pièce est trop courte.'};if(x<s-.1)return{r:7.995,m:"Épaulement dépassé : Cf3 = 61 ratée, l'outil est allé trop loin vers le mandrin."};if(d<.7)return{r:5.9915-(.7-d),m:'Chanfrein trop gros : 0,5 × 45° demandé.'};return{r:5.9915,m:'Ø12 g6 ratée : tu es passé sous 11,983. La pièce est rebutée, la matière ne se remet pas.'}},
+  ctrl:g=>{const e=jEnd(g);let s=null;for(let x=-100;x<e;x+=JG.dx)if(g[jI(x)]<7.9&&g[jI(x)]>.5){s=x-JG.dx/2;break}if(s==null)s=e;let mn=1e9,mx=0;for(let x=s+.5;x<e-.8;x+=JG.dx){const r=g[jI(x)];mn=Math.min(mn,r);mx=Math.max(mx,r)}if(mn>1e8)mn=mx=0;
+   const re=g[jI(e-.01)],cr=mx-re;let cx=0;for(let x=e-.01;x>e-3;x-=JG.dx){if(g[jI(x)]>=mx-.01)break;cx=e-x}let m16=8;for(let x=-76;x<s-.3;x+=JG.dx)m16=Math.min(m16,g[jI(x)]);
+   return[['Cf2 (longueur depuis la butée)',fr(e-JBUT,2),'76 ± 0,1',Math.abs(e-JBUT-76)<=.1+1e-9],['Cf3 (épaulement depuis la butée)',fr(s-JBUT,2),'61 ± 0,1',Math.abs(s-JBUT-61)<=.1+1e-9],['Ø12 g6 mini / maxi',`${fr(2*mn,3)} / ${fr(2*mx,3)}`,'11,983 à 11,994',2*mn>=11.983-1e-6&&2*mx<=11.994+1e-6],['Chanfrein (radial)',fr(cr,2),'0,5 ± 0,2',cr>=.3&&cr<=.7],['Chanfrein (axial)',fr(cx,2),'0,5 ± 0,2',cx>=.3&&cx<=.7],['Ø16 non entamé',fr(2*m16,3),'16',m16>=7.99]]}}];
+let js=null;
+function jFresh(){js={ph:0,ok:{},att:{},err:[],e:{},cv:{},in:{},cvr:{},mes:null,ctl:null,g:null,g1:null,setup:{}}}
+function jErr(k,m){if(js.e[js.ph+'|'+k])return;js.e[js.ph+'|'+k]=1;js.err.push({ph:JCP[js.ph].ph,e:m});mcMsg('Erreur : '+m);clearTimeout(js.uiT);js.uiT=setTimeout(()=>jUi(),120)}
+/* --- outil en position et enlèvement de matière --- */
+function jTip(){const m=MC.m,o=m.o,ry=o.tur.rotation.y,k=Math.round(ry/(Math.PI/2));if(Math.abs(ry-k*Math.PI/2)>.01)return null;const T=['T1','T2',null,null][((k%4)+4)%4];if(!T)return null;
+ o.car.updateMatrixWorld(true);const v=new THREE.Vector3();m.mk[T].getWorldPosition(v);return{T,x:v.x,r:v.z}}
+function jPhys(){if(!js||!js.g||!MC.m||!MC.m.job)return;const m=MC.m,s=m.st,tp=jTip();if(!tp)return;const T=JT[tp.T],g=js.g,P=JCP[js.ph];
+ if(tp.x<-77.3&&Math.abs(tp.r)<100)jErr('mors',"Collision : l'outil touche les mors du mandrin. Surveille la position du traînard près du mandrin.");
+ const pv=js.pv;js.pv=tp;const i0=Math.max(0,Math.ceil((tp.x-JG.x0)/JG.dx-.5)),i1=Math.min(JG.n-1,Math.floor((tp.x+T.L-JG.x0)/JG.dx-.5));let dep=0,rr=0,wa=0;for(let i=i0;i<=i1;i++){const d=g[i]-tp.r;if(d>1e-5)wa+=JG.dx;if(d>dep){dep=d;rr=g[i]}}
+ if(dep<=1e-5){js.touch=0;js.eng=0;return}
+ const first=!js.eng;js.eng=1;
+ const rad=pv&&pv.T===tp.T&&Math.abs(tp.r-pv.r)>Math.abs(tp.x-pv.x),ap=rad?wa:dep;
+ if(!js.clamp)jErr('clamp',"Tu usines une pièce qui n'est pas serrée : elle est arrachée du mandrin. On serre toujours à la clé avant d'usiner.");
+ if(!m.run())jErr('arret',"Collision : l'outil est entré dans la pièce broche arrêtée. En vrai, la plaquette casse. On approche broche en rotation et on s'arrête juste au contact.");
+ else{if(s.dir!==1)jErr('sens',"La broche tourne en marche arrière : la pièce frotte sur le dos de la plaquette, qui casse.");
+  const D=2*rr,vc=Math.PI*D*m.N()/1000;if(first&&D>4&&(vc<T.vc[0]*.7||vc>T.vc[1]*1.2))jErr('vc'+tp.T,`Vc réelle = π × ${fr(D,1)} × ${m.N()} / 1000 = ${fr(vc,0)} m/min : hors de la plage de ${T.n} (${T.vc[0]} à ${T.vc[1]} m/min).`);
+  if(!js.cv[js.ph])jErr('cv',"Tu usines sans avoir validé tes conditions de coupe dans le contrat : on prépare toujours Vc, f et N avant de lancer.");
+  else{const ops=P.ops.map((o,i)=>[o,js.in[js.ph+'-'+i]]).filter(([o])=>o.T===tp.T),Ns=ops.map(([,v])=>num(v.N)),okN=Ns.some(n=>m.N()===n||m.N()===JNM(JPL,n));if(!okN)jErr('nc'+tp.T,`La broche tourne à ${m.N()} tr/min, ton contrat prévoit ${[...new Set(Ns)].join(' ou ')} tr/min pour ${T.n}.`);
+   if(s.auto){const fs=ops.map(([,v])=>num(v.f));if(!fs.some(f=>Math.abs(f-m.F())<1e-9))jErr('fc'+tp.T,`Avance automatique à f = ${fr(m.F(),2)} mm/tr, ton contrat prévoit ${[...new Set(fs)].map(f=>fr(f,2)).join(' ou ')} mm/tr pour ${T.n}.`)}}}
+ if(!s.turLock)jErr('tur',"La tourelle n'est pas bloquée pendant la coupe : l'outil peut pivoter sous l'effort.");
+ const sh=P.sh!=null&&!rad&&Math.abs(tp.x-P.sh)<.35;if(ap>T.ap+.05&&!sh)jErr('ap'+tp.T,`Passe trop forte : ${fr(ap,2)} mm ${rad?'en largeur (dressage)':'au rayon'} avec ${T.n}, qui accepte au plus ${fr(T.ap,1)} mm. On enlève la matière en plusieurs passes.`);
+ const nr=Math.max(0,tp.r);for(let i=i0;i<=i1;i++){if(g[i]>nr){g[i]=nr;const t=P.tmin(jX(i),nr);if(t&&nr<t.r-1e-4)jErr('over'+t.m.slice(0,8),t.m)}}
+ if(dep<.03&&!js.touch){js.touch=1;mcMsg("Contact : la pointe de l'outil effleure la pièce. C'est le moment de mettre la bague du tambour à zéro.")}
+ js.dirty=1;const t=performance.now();if(!js.lt||t-js.lt>70){js.lt=t;jGeo()}else{clearTimeout(js.gt);js.gt=setTimeout(jGeo,90)}}
+function jGeo(){const m=MC.m;if(!m||!m.part3||!js.g)return;const g=js.g,T=THREE;let a=-1;for(let i=0;i<JG.n;i++)if(g[i]>.001){a=i;break}if(a<0){m.part3.visible=false;return}m.part3.visible=true;
+ const pts=[new T.Vector2(0,jX(a)-JG.dx/2)];let r=g[a],xs=jX(a)-JG.dx/2;pts.push(new T.Vector2(r,xs));
+ for(let i=a+1;i<=JG.n;i++){const ri=i<JG.n?g[i]:0;if(Math.abs(ri-r)>.002||i===JG.n){const xb=jX(i)-JG.dx/2;pts.push(new T.Vector2(r,xb));if(ri<=.001){pts.push(new T.Vector2(0,xb));break}pts.push(new T.Vector2(ri,xb));r=ri}}
+ const geo=new T.LatheGeometry(pts.map(p=>new T.Vector2(p.x,p.y+247)),40).rotateZ(-Math.PI/2);m.part3.geometry.dispose();m.part3.geometry=geo;mcReq()}
+/* --- machine de l'atelier --- */
+function jBuild(){const T=THREE,m=mcFinish(mcLathe());m.job=1;const M=mcMats(),o=m.o;m.mk={};
+ const mkTool=(T2)=>{const g=new T.Group(),dx=T2?.8:0,dz=T2?1.2:0;g.add(mcBx(-58+dx,-38+dx,6,26,-94+dz,20,M.steelD));g.add(mcBx(-60+dx,-44+dx,9,23,-98+dz,-90+dz,T2?M.orange:M.yellow));const mk=new T.Object3D();mk.position.set(-60+dx,16,-98+dz);g.add(mk);if(T2){const w=new T.Group();w.rotation.y=-Math.PI/2;w.add(g);o.tur.add(w)}else o.tur.add(g);return mk};
+ m.mk.T1=mkTool(false);m.mk.T2=mkTool(true);
+ const pm=Object.assign(M.steel.clone(),{color:new T.Color(0xc9ced4).convertSRGBToLinear(),side:T.DoubleSide}),part=new T.Mesh(new T.BufferGeometry(),pm);part.castShadow=true;o.spin.add(part);m.part3=part;
+ const key=mcG(mcCyl(7,7,70,M.knob,'y',12,73,150,0),mcCyl(8,8,150,M.knob,'z',12,73,185,0));o.mand.add(key);key.visible=false;m.key=key;
+ m.post=jPhys;m.startCheck=()=>{if(!js)return null;if(!js.clamp){jErr('nclamp',"Tu as voulu démarrer sans serrer la pièce.");return"La pièce n'est pas serrée : serre-la à la clé (clique sur le mandrin)."}if(js.key){jErr('key',"Tu as voulu démarrer avec la clé sur le mandrin : elle serait projetée. On retire la clé dès que la pièce est serrée.");return"La clé est restée sur le mandrin !"}return null};
+ const hud0=m.hud;m.hud=()=>{const tp=jTip();return hud0()+`<span>Outil en position : ${tp?tp.T:'aucun'}</span>`};
+ m.views=Object.assign({job:{n:'Vue usinage',az:-.45,el:.5,d:620,t:[-50,1190,10]},dessus:{n:'Vue de dessus',az:0,el:1.4,d:700,t:[-50,1190,20]}},m.views);
+ mcFinish(m);const md=m.byId.mandrin;Object.assign(md,{kind:'button',act:()=>{if(m.run())return mcMsg("Arrête la broche avant de toucher au mandrin.");if(!js.clamp){if(m.st.guard)return mcMsg("Ouvre le protecteur pour accéder au mandrin.");js.clamp=1;js.key=1;mcMsg('Pièce serrée à la clé. Retire la clé avant toute chose.')}else if(js.key){js.key=0;mcMsg('Clé retirée.')}else{js.clamp=0;mcMsg('Pièce desserrée.')}key.visible=!!js.key;mcReq();jUi()},actL:()=>!js||!js.clamp?'Serrer la pièce à la clé':js.key?'Retirer la clé':'Desserrer la pièce',role:"Serre la pièce. Ses 3 mors avancent ensemble (serrage concentrique), manœuvrés à la clé. Ici, des mors doux."}),
+ md.click=md.act;return m}
+function jSetup(){const P=JCP[js.ph],m=MC.m,s=m.st;if(js.setup[js.ph])return;js.setup[js.ph]=1;js.g=P.init();js.clamp=0;js.key=0;m.key.visible=false;js.mes=null;js.ctl=null;
+ if(s.dir)m.byId.levBroche.set(1,true);if(s.auto){s.auto=false;m.byId.levAuto.i=0}Object.assign(s,{T:670,tLock:true,C:0,al:0,X:22,Z:150,tur:0,turLock:true});m.o.tur.rotation.y=0;if(m.byId.tourelle)m.byId.tourelle.i=0;if(m.byId.levTur)m.byId.levTur.i=0;js.pv=null;m.upd0();jGeo()}
+/* --- contrat de phase --- */
+function jSch(P){const X=x=>40+(x-JBUT)*3.3,Y=y=>120-y*3.3,i=js.ph,L=i===0?78:77;let h='';
+ h+=`<rect x="${X(JBUT-8)}" y="${Y(14)}" width="${3.3*38}" height="${3.3*6}" class="h"/><rect x="${X(JBUT-8)}" y="${Y(-8)}" width="${3.3*38}" height="${3.3*6}" class="h"/>`;
+ if(i===0)h+=`<path d="M${X(JBUT)} ${Y(8)}H${X(JBUT+77-.5)}L${X(JBUT+77)} ${Y(7.5)}V${Y(-7.5)}L${X(JBUT+77-.5)} ${Y(-8)}H${X(JBUT)}Z"/><path class="t" style="stroke:#c0392b" d="M${X(JBUT+77-.5)} ${Y(8)}L${X(JBUT+77)} ${Y(7.5)}V${Y(-7.5)}L${X(JBUT+77-.5)} ${Y(-8)}"/>`;
+ else h+=`<path d="M${X(JBUT)} ${Y(8)}H${X(JBUT+61)}V${Y(6)}H${X(JBUT+76-.5)}L${X(JBUT+76)} ${Y(5.5)}V${Y(-5.5)}L${X(JBUT+76-.5)} ${Y(-6)}H${X(JBUT+61)}V${Y(-8)}H${X(JBUT)}Z"/><path class="t" style="stroke:#c0392b" d="M${X(JBUT+61)} ${Y(8)}V${Y(6)}H${X(JBUT+76-.5)}L${X(JBUT+76)} ${Y(5.5)}V${Y(-5.5)}L${X(JBUT+76-.5)} ${Y(-6)}H${X(JBUT+61)}V${Y(-8)}"/>`;
+ h+=P0.ln(X(JBUT-10),Y(0),X(JBUT+L+8),Y(0),'ax');
+ const tri=(x,y,dx,dy,lab)=>{const n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,px=-uy,py=ux;return`<path style="fill:#1b5fbf;stroke:none" d="M${x} ${y}L${x-ux*10+px*5} ${y-uy*10+py*5}L${x-ux*10-px*5} ${y-uy*10-py*5}Z"/>`+(lab?`<text x="${x-ux*18}" y="${y-uy*18+4}" text-anchor="middle" style="fill:#1b5fbf;font-weight:700;font-size:12px">${lab}</text>`:'')};
+ h+=tri(X(JBUT+8),Y(8)-1,0,1)+tri(X(JBUT+20),Y(8)-1,0,1,'')+tri(X(JBUT+8),Y(-8)+1,0,-1)+tri(X(JBUT+20),Y(-8)+1,0,-1)+`<text x="${X(JBUT+14)}" y="${Y(8)-22}" text-anchor="middle" style="fill:#1b5fbf;font-weight:700;font-size:12px">4 (centrage long)</text>`+tri(X(JBUT)-1,Y(0),1,0)+`<text x="${X(JBUT)-14}" y="${Y(0)-10}" text-anchor="end" style="fill:#1b5fbf;font-weight:700;font-size:12px">1</text>`;
+ h+=`<path style="stroke:#c0392b;stroke-width:2.4" d="M${X(JBUT+26)} ${Y(22)}V${Y(15)}M${X(JBUT+26)} ${Y(-22)}V${Y(-15)}"/>`+P0.arr(X(JBUT+26),Y(14.5),0,1)+P0.arr(X(JBUT+26),Y(-14.5),0,-1)+`<text x="${X(JBUT+30)}" y="${Y(22)+4}" style="fill:#c0392b;font-size:12px;font-weight:700">MAP</text>`;
+ const yd=Y(-22);if(i===0)h+=P0.ln(X(JBUT),Y(-9),X(JBUT),yd-4)+P0.ln(X(JBUT+77),Y(-9),X(JBUT+77),yd-4)+P0.dh(X(JBUT),X(JBUT+77),yd,'Cf1 = 77 ± 0,1');
+ else h+=P0.ln(X(JBUT),Y(-9),X(JBUT),yd+26)+P0.ln(X(JBUT+76),Y(-7),X(JBUT+76),yd+26)+P0.ln(X(JBUT+61),Y(-9),X(JBUT+61),yd-4)+P0.dh(X(JBUT),X(JBUT+61),yd,'Cf3 = 61 ± 0,1')+P0.dh(X(JBUT),X(JBUT+76),yd+22,'Cf2 = 76 ± 0,1')+`<text x="${X(JBUT+69)}" y="${Y(9)}" text-anchor="middle" style="font-size:12px">Ø12 g6</text>`;
+ h+=`<text x="${X(JBUT+46)}" y="${Y(10.5)}" text-anchor="middle" style="font-size:12px">Ø16</text>`;
+ return usvg(h,`Schéma de la phase ${P.ph}`,205)}
+const P0=P;
+function jCVal(){const P=JCP[js.ph];let all=true;js.cvr={};P.ops.forEach((o,i)=>{const k=js.ph+'-'+i,v=js.in[k]||{},T=JT[o.T],Vc=num(v.Vc),f=num(v.f),N=num(v.N),m=[];
+  if(![Vc,f,N].every(Number.isFinite)){m.push('Remplis Vc, f et N.')}else{if(Vc<T.vc[0]||Vc>T.vc[1])m.push(`Vc = ${fr(Vc,0)} m/min est hors de la plage de la plaquette (${T.vc[0]} à ${T.vc[1]} m/min, plaquette carbure revêtu sur C35).`);
+   if(f<T.f[0]||f>T.f[1])m.push(`f = ${fr(f,2)} mm/tr ne convient pas à ${T.n} (${fr(T.f[0],2)} à ${fr(T.f[1],2)} mm/tr${o.T==='T2'?', finition':''}).`);
+   if(![.05,.1,.2,.3].some(x=>Math.abs(x-f)<1e-9))m.push(`f = ${fr(f,2)} mm/tr n'existe pas sur la boîte des avances (0,05 ; 0,1 ; 0,2 ; 0,3).`);
+   const Dmx=o.D[1],Dmn=Math.max(o.D[0],1),Nlo=1000*Vc/(Math.PI*Dmx),Nhi=1000*Vc/(Math.PI*Dmn),pb=JNM(JPL,Nlo);
+   if(!JPL.includes(N)&&!(N>=Nlo*.97&&N<=Nhi*1.03))m.push(`N = ${fr(N,0)} tr/min : ce n'est ni le calcul 1000 × Vc / (π × D) = ${fr(Nlo,0)} tr/min (D = Ø${fr(Dmx,1)}), ni une vitesse de la plaque.`);
+   else if(JPL.includes(N)&&!(N>=pb*.99&&N<=Nhi*1.03))m.push(`N = ${N} tr/min ne correspond pas à ta Vc : 1000 × ${fr(Vc,0)} / (π × ${fr(Dmx,1)}) = ${fr(Nlo,0)} tr/min, donc ${pb} tr/min sur la plaque (vitesse juste en dessous).`)}
+  js.cvr[k]=m;if(m.length){all=false;jErr('cv'+i+'|'+m[0].slice(0,14),`Contrat ${P.ph}, ${o.t.slice(0,2)} ${m[0]}`)}});js.cv[js.ph]=all;if(all)mcMsg('Conditions de coupe validées : règle maintenant la machine.');jUi()}
+function jMes(){const m=MC.m;if(m.run()){jErr('mes',"Tu as voulu mesurer la pièce en rotation : on mesure toujours broche arrêtée.");return}const g=js.g,e=jEnd(g),out=[['Longueur depuis la face d\'appui',fr(e-JBUT,2)+' mm']];
+ if(js.ph===1){let s=null;for(let x=-100;x<e;x+=JG.dx)if(g[jI(x)]<7.9&&g[jI(x)]>.5){s=x-JG.dx/2;break}if(s!=null){out.push(['Épaulement depuis la butée',fr(s-JBUT,2)+' mm']);out.push(['Ø au micromètre (milieu du Ø réduit)',fr(2*g[jI((s+e)/2)],3)+' mm'])}}
+ out.push(['Ø au pied à coulisse (Ø16)',fr(2*g[jI(-70)],2)+' mm']);js.mes=out;jUi()}
+function jCtl(){const m=MC.m;if(m.run())return mcMsg("Arrête la broche avant de contrôler la pièce.");const r=JCP[js.ph].ctrl(js.g);js.ctl=r;js.att[js.ph]=(js.att[js.ph]||0)+1;
+ if(r.every(x=>x[3])){js.ok[js.ph]=1;if(js.ph===0)js.g1=js.g.slice();mcMsg(`Contrat ${JCP[js.ph].ph} réussi : toutes les cotes sont bonnes.`);if(js.ph===1){const pv=scores.job_col;scores.job_col={b:Math.max(pv?pv.b:0,js.err.length?Math.max(0,1-js.err.length/10):1)};save()}}
+ else for(const x of r)if(!x[3])jErr('ctl'+x[0],`Contrôle ${JCP[js.ph].ph} : ${x[0]} = ${x[1]}, tolérance ${x[2]}.`);jUi()}
+function jRestart(){js.setup[js.ph]=0;Object.keys(js.e).filter(k=>k.startsWith(js.ph+'|')).forEach(k=>delete js.e[k]);js.err=js.err.filter(x=>x.ph!==JCP[js.ph].ph);jSetup();jUi()}
+/* --- panneau --- */
+function jUi(){const side=$('#mside');if(!side||!js)return;const P=JCP[js.ph],m=MC.m;
+ let h=`<p class="mk">Faire une pièce</p><h2>Colonne support comparateur</h2><p class="lead" style="margin:0">SAE 1.3, appareil de contrôle AC01. Tu reçois les contrats de phase : mise en position, outils et passes sont donnés. Tu choisis Vc, f et N, tu règles la machine et tu usines à la manivelle. Le simulateur ne propose rien : il surveille et signale chaque erreur.</p>`;
+ h+=`<table class="utab"><thead><tr><th>Phase</th><th>Désignation</th><th>Machine</th><th>État</th></tr></thead><tbody><tr><td>10</td><td>Débit, Cf1 = 78 ± 0,5</td><td>Scie à ruban</td><td>fait</td></tr>${JCP.map((c,i)=>`<tr${i===js.ph?' style="font-weight:700"':''}><td>${c.ph}</td><td>${c.desig}</td><td>Tour</td><td>${js.ok[i]?'réussi':i===js.ph?'en cours':'à faire'}</td></tr>`).join('')}<tr><td>30</td><td>Fraisage, alésage Ø8 H7 et découpes R10</td><td>Fraiseuse</td><td>à venir</td></tr><tr><td>40</td><td>Fraisage, vis de serrage et rainure</td><td>Fraiseuse</td><td>à venir</td></tr></tbody></table>`;
+ h+=`<div class="mchips" style="margin:8px 0">${JCP.map((c,i)=>`<button class="mchip" data-jph="${i}" aria-pressed="${i===js.ph}" ${i>0&&!js.ok[i-1]?'disabled':''}>Contrat ${c.ph}</button>`).join('')}</div>`;
+ h+=`<div class="cdp"><table class="utab"><tbody><tr><td><b>Ensemble</b> Appareil de contrôle AC01</td><td><b>Élément</b> Colonne support comparateur</td></tr><tr><td><b>Matière</b> Acier C35 (étiré)</td><td><b>Série</b> Unitaire (prototype)</td></tr><tr><td><b>Phase</b> ${P.ph} : ${P.desig}</td><td><b>Brut</b> ${P.brut}</td></tr><tr><td colspan="2"><b>Machine</b> Tour conventionnel, mandrin 3 mors doux</td></tr></tbody></table>
+  <div class="paper" style="margin:8px 0">${jSch(P)}</div>
+  <div style="overflow-x:auto"><table class="utab"><thead><tr><th>Opération</th><th>Outil</th><th>ap</th><th>Vc (m/min)</th><th>f (mm/tr)</th><th>N (tr/min)</th><th>Vf</th></tr></thead><tbody>${P.ops.map((o,i)=>{const k=js.ph+'-'+i,v=js.in[k]||{},vf=num(v.f)*num(v.N),er=js.cvr[k];return`<tr><td>${o.t}${er&&er.length?`<br><span style="color:var(--bad);font-size:12.5px">${er.join(' ')}</span>`:er?'<br><span style="color:var(--ok);font-size:12.5px">OK</span>':''}</td><td>${o.T}</td><td class="num">${o.ap}</td>${['Vc','f','N'].map(q=>`<td><input class="in num" style="width:5.2em" data-jc="${k}|${q}" inputmode="decimal" value="${esc(v[q]??'')}"></td>`).join('')}<td class="num">${Number.isFinite(vf)?fr(vf,0)+' mm/min':''}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="lead" style="font-size:13.5px;margin:6px 0">${[...new Set(P.ops.map(o=>o.T))].map(t=>`<b>${t}</b> : ${JT[t].nm}`).join('<br>')}<br>Vc en m/min ; f en mm/tr ; ap en mm (au rayon pour un chariotage, en largeur pour un dressage).</p>
+  <button class="go" data-jcv>Valider mes conditions de coupe</button>
+  <p class="lead" style="margin-top:10px"><b>Observations.</b></p><ul style="margin:0;padding-left:18px">${P.obs.map(x=>`<li style="margin:3px 0;font-size:14px">${x}</li>`).join('')}</ul></div>`;
+ h+=`<div class="mst" id="mst">${m.state()}</div><p class="msg" id="mlast">${MC.last&&Date.now()-MC.lastT<9000?MC.last:''}</p>`;
+ h+=`<div class="msel">${MC.sel?mcCard(MC.sel):'<p class="lead" style="margin:0">Clique sur un organe de la machine pour le manœuvrer : manivelles, leviers, tourelle, mandrin.</p>'}</div>`;
+ h+=`<h3>Commandes</h3><div class="mchips">${['interG','protec','mandrin','levBroche','gamA','gamB','avSel','levAuto','manL','manT','manC','plateau','levTur','tourelle'].map(id=>`<button class="mchip" data-mc="${id}" aria-pressed="${MC.sel===m.byId[id]}">${m.byId[id].name}</button>`).join('')}</div>`;
+ h+=`<div class="row" style="margin-top:12px"><button class="ghost" data-jmes>Mesurer la pièce</button><button class="go" data-jctl>Contrôler et terminer la phase</button><button class="ghost" data-jrst>Recommencer la phase</button></div>`;
+ if(js.mes)h+=`<h3>Mesures</h3><div class="mst">${js.mes.map(([a,b])=>mcRow(a,b)).join('')}</div>`;
+ if(js.ctl)h+=`<h3>Contrôle de la phase ${P.ph}</h3><table class="utab"><thead><tr><th>Cote</th><th>Mesurée</th><th>Tolérance</th><th></th></tr></thead><tbody>${js.ctl.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td><td class="${x[3]?'':'bad'}">${x[3]?'bon':'hors tolérance'}</td></tr>`).join('')}</tbody></table>${js.ok[js.ph]?(js.ph===0?'<p class="fb y"><b>Contrat 20.1 réussi.</b> Passe au contrat 20.2 : la pièce sera retournée.</p><button class="go" data-jph="1">Contrat 20.2</button>':'<p class="fb y"><b>Contrats de tournage réussis.</b> Les contrats 30 et 40 (fraiseuse) arrivent dans une prochaine version.</p>'):'<p class="fb n"><b>Pièce non conforme.</b> Recommence la phase.</p>'}`;
+ const E=js.err.filter(x=>x.ph===P.ph);h+=`<h3>Journal des erreurs (${E.length})</h3>${E.length?`<ul style="padding-left:18px;margin:0">${E.map(x=>`<li style="margin:4px 0;font-size:14px">${x.e}</li>`).join('')}</ul>`:'<p class="lead" style="margin:0">Aucune erreur pour l\'instant.</p>'}`;
+ if(js.err.length)h+=`<div class="row" style="margin-top:10px"><button class="ghost" data-jcopy>Copier pour le carnet</button><span class="lead" id="jcpm"></span></div>`;
+ const sy=window.scrollY;side.innerHTML=h;window.scrollTo(0,sy);mcLive()}
+function jOpen(id){if(!js)jFresh();const key='job_col';if(!MC.cache[key])MC.cache[key]=jBuild();const m=MC.cache[key];if(MC.m!==m){MC.m=m;MC.hov=null;MC.sel=null;MC.tw=[];mcView('job')}jSetup();
+ const box=$('#m3');box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop()}
+$('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled||!js||!MC.m||!MC.m.job)return;const d=b.dataset;
+ if(d.mact){const c=MC.m.byId[d.mact];if(c&&c.act)c.act();return}
+ if(d.jph!==undefined){const i=+d.jph;if(i!==js.ph){js.ph=i;jSetup()}return jUi()}
+ if(d.jcv!==undefined)return jCVal();if(d.jmes!==undefined)return jMes();if(d.jctl!==undefined)return jCtl();if(d.jrst!==undefined)return jRestart();
+ if(d.jcopy!==undefined){const txt=`Colonne SAE 1.3 (${new Date().toLocaleDateString('fr-FR')})\n`+js.err.map(x=>`Contrat ${x.ph} : ${x.e}`).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('#jcpm').textContent='Copié.'},()=>{$('#jcpm').textContent='Copie impossible ici.'})}});
+$('#mside').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.jc&&js){const[k,q]=t.dataset.jc.split('|');(js.in[k]=js.in[k]||{})[q]=t.value}});
+
 
 window.addEventListener('hashchange',route);
 $('#steps').addEventListener('input',ev=>{const t=ev.target,m=st.m;
