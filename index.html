@@ -90,7 +90,7 @@ main .wrap.mwrap{gap:18px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px}
 .mchip{min-height:36px;padding:6px 10px;border:1.5px solid var(--ln);border-radius:999px;background:transparent;font-size:13.5px;color:inherit}
 .mchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mcam{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:3}.mcam button{font:600 12.5px/1 var(--sans,inherit);padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.88);color:#151515;cursor:pointer}.mcam button:hover{background:#fff}#psteps .paper{margin:12px 0}#psteps .paper svg{max-height:340px}
+.mcam{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:3}.mcam button{font:600 12.5px/1 var(--sans,inherit);padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.88);color:#151515;cursor:pointer}.mcam button:hover{background:#fff}.mcam button[aria-pressed=true]{background:#e8590c;color:#fff;border-color:#e8590c}.mcam{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}.mhud{max-width:calc(100% - 470px)}@media(max-width:1100px){.mhud{top:auto;bottom:10px;max-width:calc(100% - 20px)}}.gcard{border:2px solid var(--acc,#e8590c);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--pan,#fff)}.gtop{display:flex;align-items:center;gap:10px}.gnum{font-weight:700;font-size:13px;color:var(--org,#c2410c);white-space:nowrap}.gbar{flex:1;height:6px;border-radius:3px;background:var(--ln,#ddd);overflow:hidden}.gbar i{display:block;height:100%;background:var(--acc,#e8590c)}.gcard>h3{margin:8px 0 4px;font-size:19px}.gcard .gd{margin:0 0 8px;font-size:14.5px;line-height:1.45}.gctl{border-top:1px solid var(--ln,#ddd);padding-top:8px;margin-top:8px}.gctl h3{font-size:15px;margin:0 0 4px!important}.gctl .mread{margin:4px 0}.gtip{font-size:12.5px;margin:4px 0 0}.ghelp{margin:6px 0}.ghelp .mchip{border-color:var(--acc,#e8590c)}.gnav{margin-top:12px;gap:8px;flex-wrap:wrap}.gnav [aria-disabled=true]{opacity:.5}.gwhy{font-size:13px;color:var(--mute);margin:6px 0 0}.gok{font-size:13.5px;color:var(--ok);font-weight:600;margin:6px 0 0}.glist{margin-top:10px;font-size:13px}.glist summary{cursor:pointer;color:var(--mute)}.glist ol{margin:6px 0 0;padding-left:20px}.glist li{margin:2px 0}.glist li.done{color:var(--mute);text-decoration:line-through}.glist li.cur{font-weight:700}.gplate{margin:6px 0}.gplate table{border-collapse:collapse;margin:4px 0;font-size:14px}.gplate th,.gplate td{border:1px solid var(--ln,#ccc);padding:4px 10px;text-align:center}.gplate td.cur{background:var(--acc,#e8590c);color:#fff;font-weight:700}.gnote{font-size:13px;margin:2px 0 6px}.gmore{margin-top:8px}.gmore summary{cursor:pointer;font-weight:600;font-size:13.5px}.gviews{margin-top:8px}.cdpw>summary{cursor:pointer;font-weight:600;margin:8px 0}.mflash{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:5;background:#c2410c;color:#fff;padding:10px 16px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:center;max-width:86%;pointer-events:none}.mflash b{display:block;font-size:18px}.mflash span{display:block;font-size:13.5px;margin-top:2px}.mflash.go{animation:mfl .35s ease-out}@keyframes mfl{0%{transform:translateX(-50%) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}.mgo{align-items:center}#psteps .paper{margin:12px 0}#psteps .paper svg{max-height:340px}
 .chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--pan);font-size:15px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
@@ -171,7 +171,7 @@ input.in{width:8.5em;min-height:44px;padding:8px 12px;border:1.5px solid var(--l
 </main>
 <main class="band" id="mxv" hidden>
 <div class="wrap mwrap">
-<section class="mview" aria-label="Machine en 3D"><div id="m3"></div><div class="mtip" id="mtip" hidden></div><div class="mhud" id="mhud"></div><div class="mtoast" id="mtoast" hidden></div><div class="mcam"><button data-mside="-1" aria-label="Se mettre à gauche">◀ Gauche</button><button data-mside="0">Face</button><button data-mside="1" aria-label="Se mettre à droite">Droite ▶</button><button data-mzoom="1" aria-label="Zoomer">+</button><button data-mzoom="-1" aria-label="Dézoomer">−</button></div></section>
+<section class="mview" aria-label="Machine en 3D"><div id="m3"></div><div class="mtip" id="mtip" hidden></div><div class="mhud" id="mhud"></div><div class="mtoast" id="mtoast" hidden></div><div class="mflash" id="mflash" hidden></div><div class="mcam"><button data-mside="-1" aria-label="Se mettre à gauche">◀ Gauche</button><button data-mside="0">Face</button><button data-mside="1" aria-label="Se mettre à droite">Droite ▶</button><button data-mzoom="1" aria-label="Zoomer">+</button><button data-mzoom="-1" aria-label="Dézoomer">−</button><button data-mfree aria-pressed="false">Vue libre</button></div></section>
 <aside class="mside" id="mside" aria-live="polite"></aside>
 </div>
 </main>
@@ -1645,7 +1645,7 @@ function mcReq(){if(MC.pend||!MC.ok||!MC.m||MC.raf)return;MC.pend=1;requestAnima
 function mcLoop(){if(MC.raf||!MC.ok||!MC.m)return;let last=performance.now(),acc=0;
  const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;let act=false;
   for(const w of MC.tw){const cur=w.o.rotation[w.ax],d=w.to-cur,s=w.sp*dt;if(Math.abs(d)<=s){w.o.rotation[w.ax]=w.to;w.done=1}else{w.o.rotation[w.ax]=cur+Math.sign(d)*s;act=true}}
-  MC.tw=MC.tw.filter(w=>!w.done);if(MC.m.tick&&MC.m.tick(dt))act=true;mcDraw();acc+=dt;if(acc>.15){acc=0;mcLive()}
+  MC.tw=MC.tw.filter(w=>!w.done);if(MC.m.tick&&MC.m.tick(dt))act=true;if(mcChipsTick(dt))act=true;mcDraw();acc+=dt;if(acc>.15){acc=0;mcLive()}
   if(act&&MC.el.isConnected)MC.raf=requestAnimationFrame(f);else{MC.raf=0;mcLive()}};MC.raf=requestAnimationFrame(f)}
 function mcStop(){if(MC.raf)cancelAnimationFrame(MC.raf);MC.raf=0}
 function mcTw(o,ax,to,sp=4){MC.tw=MC.tw.filter(w=>!(w.o===o&&w.ax===ax));MC.tw.push({o,ax,to,sp});mcLoop()}
@@ -1664,7 +1664,20 @@ function mcDragStart(c,e){const T=THREE,o=c.rot,ctr=new T.Vector3(),ax=new T.Vec
  const sg=ax.dot(MC.cam.position.clone().sub(ctr))>0?1:-1,p=ctr.clone().project(MC.cam),b=MC.el.getBoundingClientRect(),cx=b.left+(p.x+1)/2*b.width,cy=b.top+(1-p.y)/2*b.height;
  MC.el.style.cursor='grabbing';return{c,cx,cy,sg,a:Math.atan2(-(e.clientY-cy),e.clientX-cx)}}
 function mcDragMove(d,e){const dx=e.clientX-d.cx,dy=e.clientY-d.cy;if(Math.hypot(dx,dy)<10)return;const a=Math.atan2(-dy,dx);let da=a-d.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;d.a=a;mcTurn(d.c,da*d.sg)}
-function mcTurn(c,da){const m=c.turn(da);if(m)mcMsg(m);mcReq();mcLive();if(MC.m.busy&&MC.m.busy())mcLoop()}
+function mcTurn(c,da){const disp=Math.abs(da)*(c.pitch||5)/(2*Math.PI);if(disp<=.6){const m=c.turn(da);if(m)mcMsg(m);mcReq();mcLive();if(MC.m.busy&&MC.m.busy())mcLoop();return}
+ const lk=c.lock&&c.lock();if(lk){mcMsg(lk);return}const n=Math.ceil(disp/.4),dur=Math.min(1600,250+disp*22),t0=performance.now(),id=MC.turnA=(MC.turnA||0)+1;let k=0;
+ const f=t=>{if(id!==MC.turnA||!MC.m)return;const want=Math.min(n,Math.ceil((t-t0)/dur*n));let msg=null;while(k<want){const r=c.turn(da/n);k++;if(r){msg=r;if(c.lock&&c.lock()){k=n;break}}}if(msg)mcMsg(msg);mcDraw();mcLive();if(k<n)requestAnimationFrame(f);else{if(MC.m.busy&&MC.m.busy())mcLoop();mcUi()}};requestAnimationFrame(f)}
+/* copeaux, étincelles et bandeau de contact */
+function mcChips(p,n,hot){if(!MC.ok||!MC.m||!p)return;const T=THREE,S=MC.m.scene;MC.chp=MC.chp||[];
+ if(!MC.chG){MC.chG=new T.BoxGeometry(1,1,1);MC.chM=[0xd9b45c,0x9a7442,0x5f73b8].map(c=>{const m=new T.MeshStandardMaterial({color:c,metalness:.75,roughness:.32});m.color.convertSRGBToLinear();return m});MC.spM=new T.MeshBasicMaterial({color:0xffb347})}
+ for(let k=0;k<n;k++){if(MC.chp.length>180){const o=MC.chp.shift();o.m.parent&&o.m.parent.remove(o.m)}
+  const ms=new T.Mesh(MC.chG,hot?MC.spM:MC.chM[(Math.random()*3)|0]),sz=hot?1+Math.random()*1:1.3+Math.random()*1.8;ms.scale.set(sz,sz*.35,sz*(hot?3:2.2));ms.position.copy(p);ms.rotation.set(Math.random()*6,Math.random()*6,0);S.add(ms);
+  const a=Math.random()*Math.PI*2,v=hot?110+Math.random()*170:50+Math.random()*110;MC.chp.push({m:ms,v:new T.Vector3(Math.cos(a)*v,(hot?70:80)+Math.random()*130,Math.sin(a)*v),w:[(Math.random()-.5)*24,(Math.random()-.5)*24],t:hot?.5+Math.random()*.35:.9+Math.random()*.6})}
+ if(hot){const fm=new T.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.95,depthWrite:false}),fl=new T.Mesh(new T.SphereGeometry(2.2,14,10),fm);fl.position.copy(p);S.add(fl);MC.chp.push({m:fl,fl:1,t:.55,t0:.55})}
+ mcLoop()}
+function mcChipsTick(dt){if(!MC.chp||!MC.chp.length)return false;for(const c of MC.chp){c.t-=dt;if(c.fl){const u=Math.max(0,c.t/c.t0);c.m.scale.setScalar(1+5*(1-u));c.m.material.opacity=.95*u}else{c.v.y-=1100*dt;c.m.position.addScaledVector(c.v,dt);c.m.rotation.x+=c.w[0]*dt;c.m.rotation.y+=c.w[1]*dt}
+  if(c.t<=0&&c.m.parent){c.m.parent.remove(c.m);if(c.fl){c.m.geometry.dispose();c.m.material.dispose()}}}MC.chp=MC.chp.filter(c=>c.t>0);return MC.chp.length>0}
+function mcFlash(h,ms=2600){const el=$('#mflash');if(!el)return;el.innerHTML=h;el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(MC.flT);MC.flT=setTimeout(()=>{el.hidden=true},ms)}
 /* messages */
 function mcMsg(t){MC.last=t;MC.lastT=Date.now();const el=$('#mtoast');if(el){el.textContent=t;el.hidden=false;clearTimeout(MC.msgT);MC.msgT=setTimeout(()=>{el.hidden=true},4200)}const s=$('#mlast');if(s)s.textContent=t}
 /* panneau */
@@ -1678,18 +1691,18 @@ function mcUi(){const m=MC.m,side=$('#mside');if(!m||!side)return;if(m.job)retur
 const MCK={wheel:'Manivelle',lever:'Commande',button:'Commande',part:'Organe',slide:'Réglage'};
 function mcCard(c){const cl=MC.m&&MC.m.job&&MC.clean&&!MC.m.tips;let h=`<p class="mk">${MCK[c.kind]||''}</p><h3 style="margin-top:2px">${c.name}</h3>${cl?'':`<p>${c.role}</p>${c.tip?`<p class="mtipx"><b>À retenir.</b> ${c.tip}</p>`:''}`}`;
  if(c.acts)h+=`<div class="mchips">${c.acts().map((a,k)=>`<button class="mchip" data-macts="${c.id}|${k}"${MC.busyA?' disabled':''}>${a.l}</button>`).join('')}</div>`;
- if(c.kind==='wheel'){const g=1/(c.div||100);h+=`<div class="mread" id="mread">${c.read()}</div><div class="mchips">${[[-10,'−10 tr'],[-1,'−1 tr'],[-g,'−1 grad.'],[-g/4,'−¼ grad.'],[g/4,'+¼ grad.'],[g,'+1 grad.'],[1,'+1 tr'],[10,'+10 tr']].map(([t,l])=>`<button class="mchip" data-mturn="${c.id}|${t}">${l}</button>`).join('')}<button class="mchip" data-mzero="${c.id}">Bague du tambour à zéro</button></div>${cl?'':`<p class="lead">« + » : sens trigonométrique vu de la poignée, « − » : sens horaire. Le ¼ de graduation se fait au jugé, comme à l'atelier.</p>`}`}
+ if(c.kind==='wheel'){const g=1/(c.div||100);h+=`<div class="mread" data-mrd="${c.id}">${c.read()}</div><div class="mchips">${[[-1,'↻ 1 tr'],[-10*g,'↻ 10 grad.'],[-g,'↻ 1 grad.'],[-g/4,'↻ ¼ grad.'],[g/4,'↺ ¼ grad.'],[g,'↺ 1 grad.'],[10*g,'↺ 10 grad.'],[1,'↺ 1 tr']].map(([t,l])=>`<button class="mchip" data-mturn="${c.id}|${t}">${l}</button>`).join('')}</div><div class="mchips mgo"><label class="lead" style="margin:0;font-size:13px">Tourner de <input class="in num" data-mgv="${c.id}" inputmode="decimal" style="width:70px" placeholder="0"> graduations</label><button class="mchip" data-mgo="${c.id}|-1">↻ horaire</button><button class="mchip" data-mgo="${c.id}|1">↺ anti-horaire</button><button class="mchip" data-mzero="${c.id}">Bague du tambour à zéro</button></div>${cl?'':`<p class="lead">↻ : sens horaire vu de la poignée, ↺ : sens anti-horaire. Le ¼ de graduation se fait au jugé, comme à l'atelier.</p>`}`}
  if(c.kind==='lever')h+=`<div class="mchips">${c.pos.map((p,i)=>`<button class="mchip" data-mpos="${c.id}|${i}" aria-pressed="${c.i===i}">${p}</button>`).join('')}</div>`;
  if(c.kind==='button'&&c.act)h+=`<div class="mchips"><button class="mchip" data-mact="${c.id}">${c.actL()}</button></div>`;
- if(c.kind==='slide')h+=`<div class="mread" id="mread">${c.read()}</div><div class="mchips">${c.steps.map(s=>`<button class="mchip" data-mstep="${c.id}|${s}">${s>0?'+':'−'}${fr(Math.abs(s),1)} ${c.unit}</button>`).join('')}</div>`;
+ if(c.kind==='slide')h+=`<div class="mread" data-mrd="${c.id}">${c.read()}</div><div class="mchips">${c.steps.map(s=>`<button class="mchip" data-mstep="${c.id}|${s}">${s>0?'+':'−'}${fr(Math.abs(s),1)} ${c.unit}</button>`).join('')}</div>`;
  return h}
-function mcLive(){const m=MC.m;if(!m)return;const s=$('#mst');if(s)s.innerHTML=m.state();const r=$('#mread');if(r&&MC.sel&&MC.sel.read)r.innerHTML=MC.sel.read();const hud=$('#mhud');if(hud)hud.innerHTML=m.hud();const jc=$('#jchk');if(jc&&m.job)jc.innerHTML=jChk()}
+function mcLive(){const m=MC.m;if(!m)return;const s=$('#mst');if(s)s.innerHTML=m.state();document.querySelectorAll('#mside [data-mrd]').forEach(e=>{const c=m.byId[e.dataset.mrd];if(c&&c.read)e.innerHTML=c.read()});const hud=$('#mhud');if(hud)hud.innerHTML=m.hud();const jc=$('#jchk');if(jc&&m.job)jc.innerHTML=jChk()}
 function mcView(k,inst,base=true){const v=MC.m.views[k];if(!v)return;if(base)MC.vb=k;mcCamTo(v,inst)}
 function mcCamTo(g,inst){const T=THREE,tt=new T.Vector3(...g.t);MC.v.up=g.up||null;if(inst||!MC.ok){MC.camId=(MC.camId||0)+1;Object.assign(MC.v,{az:g.az,el:g.el,d:g.d});MC.v.t.copy(tt);mcReq();return}const a={az:MC.v.az,el:MC.v.el,d:MC.v.d,t:MC.v.t.clone()},t0=performance.now(),id=MC.camId=(MC.camId||0)+1;
  const f=t=>{if(id!==MC.camId||!MC.el.isConnected)return;let u=Math.min(1,(t-t0)/600);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;MC.v.az=a.az+(g.az-a.az)*u;MC.v.el=a.el+(g.el-a.el)*u;MC.v.d=a.d+(g.d-a.d)*u;MC.v.t.lerpVectors(a.t,tt,u);mcDraw();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function mcSide(s){const v=MC.m.views[MC.vb]||MC.m.views.op;if(!s)return mcView(MC.vb||'op');mcCamTo({az:v.az+s*.62,el:v.el,d:MC.v.d,t:v.t,up:v.up})}
 function mcZoom(s){if(!MC.m)return;MC.camId=(MC.camId||0)+1;MC.v.d=Math.min(MC.m.dmax||9000,Math.max(MC.m.dmin||300,MC.v.d*(s>0?.82:1/.82)));mcReq()}
-document.addEventListener('click',e=>{const z=e.target.closest('[data-mzoom]');if(z&&MC.m)return mcZoom(+z.dataset.mzoom);const b=e.target.closest('[data-mside]');if(!b||!MC.m)return;mcSide(+b.dataset.mside)});
+document.addEventListener('click',e=>{const fr0=e.target.closest('[data-mfree]');if(fr0){MC.fixed=!MC.fixed;fr0.textContent=MC.fixed?'Vue libre':'Vue fixe';fr0.setAttribute('aria-pressed',String(!MC.fixed));mcMsg(MC.fixed?'Vue fixe : utilise Gauche, Face, Droite et le zoom.':'Vue libre : glisse dans le vide pour tourner, clic droit (ou Maj) pour déplacer, molette pour zoomer.');return}const z=e.target.closest('[data-mzoom]');if(z&&MC.m)return mcZoom(+z.dataset.mzoom);const b=e.target.closest('[data-mside]');if(!b||!MC.m)return;mcSide(+b.dataset.mside)});
 /* ouverture */
 function mcOpen(id){const e=MCX[MXI[id]];renderCrumbs();const box=$('#m3');
  if(!mcBoot()){box.innerHTML='<p class="v3off" style="padding:24px">Vue 3D indisponible sur cet appareil (WebGL désactivé).</p>';$('#mside').innerHTML=`<h2>${e.name}</h2><p class="lead">Le simulateur a besoin de WebGL. Essaie avec un autre navigateur ou active l'accélération graphique.</p>`;return}
@@ -1753,7 +1766,8 @@ $('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if
  if(d.mpos){const[id,i]=d.mpos.split('|');m.byId[id].set(+i);return}
  if(d.mstep){const[id,s]=d.mstep.split('|');m.byId[id].step(+s);mcLive();return}
  if(d.macts){const[id,k]=d.macts.split('|'),c=m.byId[id];if(c&&c.acts&&!MC.busyA){const a=c.acts()[+k];if(a)a.f()}return}
- if(d.mzero){const c=m.byId[d.mzero];c.z0=c.ang;mcLive();return}
+ if(d.mzero){const c=m.byId[d.mzero];c.z0=c.ang;c.zt=Date.now();mcMsg(`${c.name} : bague du tambour à zéro.`);if(m.job)mcUi();else mcLive();return}
+ if(d.mgo){const[id,sg]=d.mgo.split('|'),c=m.byId[id],inp=b.parentElement.querySelector('[data-mgv]'),v=num(inp&&inp.value);if(!c||!Number.isFinite(v)||v<=0){mcMsg('Indique un nombre de graduations.');return}mcTurn(c,+sg*v/(c.div||100)*2*Math.PI);return}
  if(d.mview){mcView(d.mview);return}
  if(d.mreset){m.reset();return}});
 const MCX=[{id:'sim_tour',name:'Tour conventionnel',b:()=>mcLathe()},{id:'sim_frai',name:'Fraiseuse conventionnelle',b:()=>mcMill()},{id:'job_col',name:'Colonne support comparateur (SAE 1.3)',job:1},{id:'job_cale',name:'Cale à épaulement (fraiseuse)',job:1},{id:'og_tour',name:'Outil à charioter-dresser',job:1},{id:'og_frai',name:'Fraise à surfacer',job:1},{id:'og_ex',name:'Exercices en 3D',job:1}];
@@ -1777,7 +1791,7 @@ function mcKit(m){/* fabriques de commandes partagées par les machines */
  return m}
 function mcLathe(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Tour conventionnel',scene:S,dmin:500,dmax:7000});
  const st=m.st={pwr:false,au:false,guard:true,sa:1,sb:1,dir:0,need0:false,fsel:1,mode:0,auto:false,nut:false,Z:240,X:60,C:0,al:0,tur:0,turLock:true,T:620,tLock:true,Q:20,qLock:false,spin:0};
- const SPD=[[45,63,90,125],[180,250,355,500],[710,1000,1400,2000]],FEED=[.05,.1,.2,.3],SA=['A','B','C','D'],SB=['I','II','III'],Y0=1190;
+ const SPD=[[45,63,90,125],[180,250,355,500],[710,1000,1400,2000]],FEED=[.05,.1,.15,.2,.25,.3],SA=['A','B','C','D'],SB=['I','II','III'],Y0=1190;
  const N=()=>SPD[st.sb][st.sa],run=()=>st.pwr&&!st.au&&st.guard&&st.dir!==0&&!st.need0;
  mcEnv(S,M,{zone:[-900,980,-520,760],sc:1600,tx:0,ty:900});
  /* bâti */
@@ -1822,7 +1836,7 @@ function mcLathe(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Tour
  m.part('norton','Boîte des avances',nor,"Prend le mouvement de la broche et l'envoie à la barre de chariotage (avance f en mm/tr) ou à la vis-mère (pas de filetage), avec le rapport choisi.");
  const fpl=mcPlate('Avance f (mm/tr)',[FEED.map(f=>fr(f,2))],512,160,{pw:150});mcAt(fpl,-610,965,291);S.add(fpl);
  const ks=new T.Group();ks.position.set(-610,900,291);const kk=mcKnob(M,30);ks.add(kk);S.add(ks);
- m.lev('avSel',"Sélecteur d'avance",ks,{pos:FEED.map(f=>`f = ${fr(f,2)} mm/tr`),i0:st.fsel,piv:kk,ax:'z',ang:[.9,.3,-.3,-.9],role:"Choisit l'avance f de l'avance automatique, en millimètres par tour de broche.",tip:"Ébauche : grande avance. Finition : petite avance, meilleur état de surface.",on:i=>{st.fsel=i}});
+ m.lev('avSel',"Sélecteur d'avance",ks,{pos:FEED.map(f=>`f = ${fr(f,2)} mm/tr`),i0:st.fsel,piv:kk,ax:'z',ang:[1,.6,.2,-.2,-.6,-1],role:"Choisit l'avance f de l'avance automatique, en millimètres par tour de broche.",tip:"Ébauche : grande avance. Finition : petite avance, meilleur état de surface.",on:i=>{st.fsel=i}});
  const pm=new T.Group();pm.position.set(-450,915,291);pm.add(mcLever(M,80,15,6));S.add(pm);
  m.lev('avMode','Levier chariotage / filetage',pm,{pos:['Chariotage (barre)','Filetage (vis-mère)'],i0:0,ang:[.5,-.5],role:"Envoie le mouvement à la barre de chariotage (avances) ou à la vis-mère (filetage).",
   on:i=>{if(i===0&&st.nut)return"Débraye d'abord l'écrou de la vis-mère.";if(i===1&&st.auto)return"Débraye d'abord l'avance automatique.";st.mode=i}});
@@ -1967,7 +1981,7 @@ function mcMill(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Frais
  m.part('visZ','Vis de console',mcG(),"Vis verticale, entre le socle et la console : elle la monte ou la descend quand on tourne la manivelle.");m.comps[m.comps.length-1].grp=scr;
  const mZ=new T.Group();mZ.position.set(175,560,262);const crk=mcCrank(M,115);mZ.add(crk);knee.add(mZ);knee.add(mcCyl(20,20,24,M.steelD,'z',18,175,560,248));
  m.whl('manZ','Manivelle de console (axe Z)',crk,{pitch:2.5,div:100,sg:-1,get:()=>st.Zk,set:v=>{st.Zk=v},min:()=>-300,max:()=>68-st.Q,vn:'Console (Z)',lock:()=>st.lz?"La console est bloquée : desserre son levier de blocage.":null,limMsg:'Butée : la table arrive trop près du nez de broche, ou en bas de course.',
-  role:"Monte ou descend la console. Ici 1 tour = 2,5 mm, 100 graduations de 0,025 mm.",tip:"Sens horaire : la console monte. On approche la pièce de la fraise lentement, broche arrêtée pour le réglage du zéro."});
+  role:"Monte ou descend la console. Ici 1 tour = 2,5 mm, 100 graduations de 0,025 mm.",tip:"Sens horaire : la console monte (la pièce se rapproche de la fraise). Près de la pièce, on monte graduation par graduation."});
  const mY=new T.Group();mY.position.set(0,690,302);const wY=mcWheel(M,{r:80,sp:3,dial:{r:38,w:26,div:100,num:1},hl:30});mY.add(wY);knee.add(mY);knee.add(mcCyl(18,18,36,M.steelD,'z',18,0,690,256),mcBx(-4,4,730,738,262,280,M.red));
  m.whl('manY','Manivelle transversale (axe Y)',wY,{pitch:5,div:100,sg:1,get:()=>st.Y,set:v=>{st.Y=v},min:()=>-90,max:()=>120,vn:'Chariot transversal (Y)',lock:()=>st.ly?"Le chariot transversal est bloqué : desserre son blocage.":null,
   role:"Déplace la selle vers la colonne ou vers toi : axe Y. 1 tour = 5 mm, 100 graduations de 0,05 mm.",tip:"Sens horaire : la table s'éloigne de toi (vers la colonne)."});
@@ -2019,8 +2033,9 @@ function mcMill(){const T=THREE,M=mcMats(),S=new T.Scene(),m=mcKit({title:'Frais
 
 /* ===================== FAIRE UNE PIÈCE : colonne support comparateur (SAE 1.3) ===================== */
 const JNM=(spd,n)=>spd.filter(v=>v<=n+1e-9).sort((a,b)=>b-a)[0]||Math.min(...spd);
-const JT={T1:{n:'T1',nm:'Outil à charioter-dresser 95° PCLNR, plaquette CNMG 120408 carbure revêtu',vc:[80,250],f:[.1,.35],ap:2.5,L:6},
- T2:{n:'T2',nm:'Outil 93° SDJCR, plaquette DCMT 11T304 carbure revêtu',vc:[80,250],f:[.05,.15],ap:1,L:4}};
+/* valeurs du rose (conditions de coupe typiques) : carbure sur acier d'usage courant Vc = 80, f ébauche 0,25 / finition 0,1, ap ébauche 2 maxi / finition 0,1 à 1 */
+const JT={T1:{n:'T1',nm:'Outil à charioter-dresser 95° PCLNR, plaquette CNMG 120408 carbure revêtu',vc:80,f:{E:.25,F:.1},ap:2,L:6},
+ T2:{n:'T2',nm:'Outil 93° SDJCR, plaquette DCMT 11T304 carbure revêtu (finition)',vc:80,f:{E:.25,F:.1},ap:1,L:4}},JFEED=[.05,.1,.15,.2,.25,.3];
 const JG={x0:-108,dx:.02,n:4600},JBUT=-107,JPL=[45,63,90,125,180,250,355,500,710,1000,1400,2000];
 const jX=i=>JG.x0+(i+.5)*JG.dx,jI=x=>Math.round((x-JG.x0)/JG.dx-.5);
 function jBrut(L){const g=new Float32Array(JG.n);for(let i=0;i<JG.n;i++){const x=jX(i);g[i]=x>=JBUT&&x<JBUT+L?8:0}return g}
@@ -2028,17 +2043,17 @@ function jEnd(g){for(let i=JG.n-1;i>=0;i--)if(g[i]>.5)return jX(i)+JG.dx/2;retur
 function jFlip(g){const L=jEnd(g)-JBUT,o=new Float32Array(JG.n);for(let i=0;i<JG.n;i++){const x=jX(i);if(x<JBUT||x>=JBUT+L)continue;o[i]=g[jI(JBUT+L-(x-JBUT))]||g[jI(JBUT+L-(x-JBUT))-1]||0}return o}
 const JCP=[
  {ph:'20.1',desig:'Tournage - dressage face supérieure',brut:'Rond étiré Ø16 - L 78 (Ph10)',
-  ops:[{t:'a/ Dressage face supérieure (Cf1 = 77)',T:'T1',ap:'1',D:[0,16]},{t:'b/ Chanfrein 0,5 × 45°',T:'T1',ap:'0,5',D:[15,16]}],
+  ops:[{t:'a/ Dressage face supérieure (Cf1 = 77)',T:'T1',ap:'1',D:[0,16],ty:'EF'},{t:'b/ Chanfrein 0,5 × 45°',T:'T1',ap:'0,5',D:[15,16],ty:'EF'}],
   obs:["MIP : centrage long dans les mors doux (4DL) + butée axiale (1DL). La pièce dépasse peu des mors : pas besoin de pointe. MAP : serrage radial des 3 mors.",
-   "Contrat adapté au tour conventionnel du simulateur (le contrat d'origine prévoit un tour CN) : Vc, f et N sont à déterminer par l'opérateur.","Cf1 part de la face en appui contre la butée. Contrôle : pied à coulisse."],
+   "Contrat adapté au tour conventionnel du simulateur (le contrat d'origine prévoit un tour CN) : Vc, f et N sont à déterminer par l'opérateur, avec le rose.","Cf1 part de la face en appui contre la butée. Contrôle : pied à coulisse."],
   init:()=>jBrut(78),
   tmin:(x,nr)=>{const e=JBUT+77,d=e-x;if(d<.1)return null;if(nr<6.5)return{r:8,m:'Dressage trop profond : la face passe sous Cf1 = 76,9, la pièce est trop courte.'};if(d<.7)return{r:8-(.7-d),m:'Chanfrein trop gros : 0,5 × 45° demandé.'};return{r:7.995,m:'Le Ø16 ne doit pas être usiné dans cette phase.'}},
   ctrl:g=>{const e=jEnd(g),L=e-JBUT,re=g[jI(e-.01)],cr=8-re;let cx=0;for(let x=e-.01;x>e-3;x-=JG.dx){if(g[jI(x)]>=7.985)break;cx=e-x}
    return[['Cf1 (longueur depuis la face d\'appui)',fr(L,2),'77 ± 0,1',Math.abs(L-77)<=.1+1e-9],['Chanfrein (radial)',fr(cr,2),'0,5 ± 0,2',cr>=.3&&cr<=.7],['Chanfrein (axial)',fr(cx,2),'0,5 ± 0,2',cx>=.3&&cx<=.7]]}},
  {ph:'20.2',sh:JBUT+61,desig:'Tournage - centrage Ø12 g6 (après retournement)',brut:'Colonne Ph20.1, L 77',
-  ops:[{t:"a/ Dressage face d'extrémité (Cf2 = 76)",T:'T1',ap:'1',D:[0,16]},{t:'b/ Chariotage ébauche Ø12,6 + épaulement (laisser 0,2)',T:'T1',ap:'1,7',D:[12.6,16]},{t:'c/ Finition Ø12 g6 (viser Ø11,989) + épaulement (Cf3 = 61)',T:'T2',ap:'0,3',D:[12,12.6]},{t:'d/ Chanfrein 0,5 × 45° en bout',T:'T2',ap:'0,5',D:[11,12]}],
+  ops:[{t:"a/ Dressage face d'extrémité (Cf2 = 76)",T:'T1',ap:'1',D:[0,16],ty:'EF'},{t:'b/ Chariotage ébauche Ø12,6 + épaulement (laisser 0,2)',T:'T1',ap:'1,7',D:[12.6,16],ty:'E'},{t:'c/ Finition Ø12 g6 (viser Ø11,989) + épaulement (Cf3 = 61)',T:'T2',ap:'0,3',D:[12,12.6],ty:'F'},{t:'d/ Chanfrein 0,5 × 45° en bout',T:'T2',ap:'0,5',D:[11,12],ty:'F'}],
   obs:["MIP : centrage long dans les mors doux (4DL) + butée sur la face dressée en 20.1 (1DL). MAP : serrage radial des 3 mors.","Ø12 g6 = 11,983 à 11,994 : vise le milieu, 11,989. Au tour conventionnel, mesure au micromètre avant la passe de finition et ajuste au jugé (¼ de graduation).",
-   "Cf2 et Cf3 partent de la butée. La longueur 15 du Ø12 = Cf2 − Cf3.","Contrat adapté au tour conventionnel du simulateur : Vc, f et N sont à déterminer par l'opérateur. Contrôle : micromètre 0-25 (Ø12 g6), pied à coulisse."],
+   "Cf2 et Cf3 partent de la butée. La longueur 15 du Ø12 = Cf2 − Cf3.","Contrat adapté au tour conventionnel du simulateur : Vc, f et N sont à déterminer par l'opérateur, avec le rose. Contrôle : micromètre 0-25 (Ø12 g6), pied à coulisse."],
   init:()=>jFlip(js.g1||jBrut(77)),
   tmin:(x,nr)=>{const e=JBUT+76,s=JBUT+61,d=e-x;if(d<.1)return null;if(nr<4.5&&d<1.5)return{r:6,m:'Dressage trop profond : la face passe sous Cf2 = 75,9, la pièce est trop courte.'};if(x<s-.1)return{r:7.995,m:"Épaulement dépassé : Cf3 = 61 ratée, l'outil est allé trop loin vers le mandrin."};if(d<.7)return{r:5.9915-(.7-d),m:'Chanfrein trop gros : 0,5 × 45° demandé.'};return{r:5.9915,m:'Ø12 g6 ratée : tu es passé sous 11,983. La pièce est rebutée, la matière ne se remet pas.'}},
   ctrl:g=>{const e=jEnd(g);let s=null;for(let x=-100;x<e;x+=JG.dx)if(g[jI(x)]<7.9&&g[jI(x)]>.5){s=x-JG.dx/2;break}if(s==null)s=e;let mn=1e9,mx=0;for(let x=s+.5;x<e-.8;x+=JG.dx){const r=g[jI(x)];mn=Math.min(mn,r);mx=Math.max(mx,r)}if(mn>1e8)mn=mx=0;
@@ -2050,24 +2065,26 @@ function jFresh(){js={ph:0,ok:{},att:{},err:[],e:{},cv:{},in:{},cvr:{},mes:null,
 function jErr(k,m){if(js.e[js.ph+'|'+k])return;js.e[js.ph+'|'+k]=1;js.err.push({ph:JCP[js.ph].ph,e:m});mcMsg('Erreur : '+m);clearTimeout(js.uiT);js.uiT=setTimeout(()=>jUi(),120)}
 /* --- outil en position et enlèvement de matière --- */
 function jTip(){const m=MC.m,o=m.o,ry=o.tur.rotation.y,k=Math.round(ry/(Math.PI/2));if(Math.abs(ry-k*Math.PI/2)>.01)return null;const T=['T1','T2',null,null][((k%4)+4)%4];if(!T)return null;
- o.car.updateMatrixWorld(true);const v=new THREE.Vector3();m.mk[T].getWorldPosition(v);return{T,x:v.x,r:v.z}}
+ o.car.updateMatrixWorld(true);const v=new THREE.Vector3();m.mk[T].getWorldPosition(v);return{T,x:v.x,r:v.z,v}}
 function jPhys(){if(!js||!js.g||!MC.m||!MC.m.job)return;const m=MC.m,s=m.st,tp=jTip();if(!tp)return;const T=JT[tp.T],g=js.g,P=JCP[js.ph];
  if(tp.x<-77.3&&Math.abs(tp.r)<100)jErr('mors',"Collision : l'outil touche les mors du mandrin. Surveille la position du traînard près du mandrin.");
- const pv=js.pv;js.pv=tp;const i0=Math.max(0,Math.ceil((tp.x-JG.x0)/JG.dx-.5)),i1=Math.min(JG.n-1,Math.floor((tp.x+T.L-JG.x0)/JG.dx-.5));let dep=0,rr=0,wa=0;for(let i=i0;i<=i1;i++){const d=g[i]-tp.r;if(d>1e-5)wa+=JG.dx;if(d>dep){dep=d;rr=g[i]}}
+ const pv=js.pv;js.pv=tp;const i0=Math.max(0,Math.ceil((tp.x-JG.x0)/JG.dx-.5)),i1=Math.min(JG.n-1,Math.floor((tp.x+T.L-JG.x0)/JG.dx-.5));let dep=0,rr=0,wa=0;for(let i=i0;i<=i1;i++){if(g[i]<=1e-6)continue;const d=g[i]-tp.r;if(d>1e-5)wa+=JG.dx;if(d>dep){dep=d;rr=g[i]}}
  if(dep<=1e-5){js.touch=0;js.eng=0;return}
  const first=!js.eng;js.eng=1;
  const rad=pv&&pv.T===tp.T&&Math.abs(tp.r-pv.r)>Math.abs(tp.x-pv.x),ap=rad?wa:dep;
  if(!js.clamp)jErr('clamp',"Tu usines une pièce qui n'est pas serrée : elle est arrachée du mandrin. On serre toujours à la clé avant d'usiner.");
  if(!m.run())jErr('arret',"Collision : l'outil est entré dans la pièce broche arrêtée. En vrai, la plaquette casse. On approche broche en rotation et on s'arrête juste au contact.");
  else{if(s.dir!==1)jErr('sens',"La broche tourne en marche arrière : la pièce frotte sur le dos de la plaquette, qui casse.");
-  const D=2*rr,vc=Math.PI*D*m.N()/1000;if(first&&D>4&&(vc<T.vc[0]*.7||vc>T.vc[1]*1.2))jErr('vc'+tp.T,`Vc réelle = π × ${fr(D,1)} × ${m.N()} / 1000 = ${fr(vc,0)} m/min : hors de la plage de ${T.n} (${T.vc[0]} à ${T.vc[1]} m/min).`);
+  const D=2*rr,vc=Math.PI*D*m.N()/1000;if(first&&D>4&&(vc<T.vc*.7||vc>T.vc*1.25))jErr('vc'+tp.T,`Vc réelle = π × ${fr(D,1)} × ${m.N()} / 1000 = ${fr(vc,0)} m/min : trop loin du rose (carbure sur acier d'usage courant : Vc = ${T.vc} m/min).`);
   if(!js.cv[js.ph])jErr('cv',"Tu usines sans avoir validé tes conditions de coupe dans le contrat : on prépare toujours Vc, f et N avant de lancer.");
   else{const ops=P.ops.map((o,i)=>[o,js.in[js.ph+'-'+i]]).filter(([o])=>o.T===tp.T),Ns=ops.map(([,v])=>num(v.N)),okN=Ns.some(n=>m.N()===n||m.N()===JNM(JPL,n));if(!okN)jErr('nc'+tp.T,`La broche tourne à ${m.N()} tr/min, ton contrat prévoit ${[...new Set(Ns)].join(' ou ')} tr/min pour ${T.n}.`);
    if(s.auto){const fs=ops.map(([,v])=>num(v.f));if(!fs.some(f=>Math.abs(f-m.F())<1e-9))jErr('fc'+tp.T,`Avance automatique à f = ${fr(m.F(),2)} mm/tr, ton contrat prévoit ${[...new Set(fs)].map(f=>fr(f,2)).join(' ou ')} mm/tr pour ${T.n}.`)}}}
  if(!s.turLock)jErr('tur',"La tourelle n'est pas bloquée pendant la coupe : l'outil peut pivoter sous l'effort.");
- const sh=P.sh!=null&&!rad&&Math.abs(tp.x-P.sh)<.35;if(ap>T.ap+.05&&!sh)jErr('ap'+tp.T,`Passe trop forte : ${fr(ap,2)} mm ${rad?'en largeur (dressage)':'au rayon'} avec ${T.n}, qui accepte au plus ${fr(T.ap,1)} mm. On enlève la matière en plusieurs passes.`);
+ const sh=P.sh!=null&&!rad&&Math.abs(tp.x-P.sh)<.35;if(ap>T.ap+.05&&!sh)jErr('ap'+tp.T,`Passe trop forte : ${fr(ap,2)} mm ${rad?'en largeur (dressage)':'au rayon'} avec ${T.n}. Le rose donne ap = 2 mm maxi en ébauche, 0,1 à 1 mm en finition${tp.T==='T2'?' (T2 est un outil de finition)':''}. On enlève la matière en plusieurs passes.`);
  const nr=Math.max(0,tp.r);for(let i=i0;i<=i1;i++){if(g[i]>nr){g[i]=nr;const t=P.tmin(jX(i),nr);if(t&&nr<t.r-1e-4)jErr('over'+t.m.slice(0,8),t.m)}}
- if(dep<.03&&!js.touch){js.touch=1;mcMsg("Contact : la pointe de l'outil effleure la pièce. C'est le moment de mettre la bague du tambour à zéro.")}
+ const nw0=performance.now(),fresh=nw0-(js.engT||0)>400;js.engT=nw0;
+ if(m.run()){if(!js.touch&&fresh&&!MC.busyA&&(dep<.05||wa<.06)){js.touch=1;gdContact(rad?'dia':'face',tp.v,rad?"la pointe touche le diamètre. Arrête-toi et mets la bague du chariot transversal à zéro.":"la pointe touche la face. Arrête-toi et mets la bague du traînard (ou du petit chariot) à zéro.")}
+  if(!js.cht||nw0-js.cht>45){js.cht=nw0;mcChips(tp.v,Math.min(3,1+(dep/.6|0)))}}
  js.dirty=1;const t=performance.now();if(!js.lt||t-js.lt>70){js.lt=t;jGeo()}else{clearTimeout(js.gt);js.gt=setTimeout(jGeo,90)}}
 function jGeo(){const m=MC.m;if(!m||!m.part3||!js.g)return;const g=js.g,T=THREE;let a=-1;for(let i=0;i<JG.n;i++)if(g[i]>.001){a=i;break}if(a<0){m.part3.visible=false;return}m.part3.visible=true;
  const pts=[new T.Vector2(0,jX(a)-JG.dx/2)];let r=g[a],xs=jX(a)-JG.dx/2;pts.push(new T.Vector2(r,xs));
@@ -2080,14 +2097,15 @@ function jBuild(){const T=THREE,m=mcFinish(mcLathe());m.job=1;const M=mcMats(),o
  const pm=Object.assign(M.steel.clone(),{color:new T.Color(0xc9ced4).convertSRGBToLinear(),side:T.DoubleSide}),part=new T.Mesh(new T.BufferGeometry(),pm);part.castShadow=true;o.spin.add(part);m.part3=part;
  const kp=new T.Group();kp.position.set(95,0,0);kp.rotation.x=Math.PI/3;const kr=new T.Group();kp.add(kr);kr.add(mcCyl(7,7,70,M.steel,'y',12,0,147,0),mcCyl(8,8,150,M.knob,'z',12,0,185,0),mcCyl(11,11,18,M.steel,'y',12,0,186,0));o.mand.add(kp);kp.visible=false;m.key=kp;m.keyR=kr;
  m.post=jPhys;m.startCheck=()=>{if(!js)return null;if(!js.clamp){jErr('nclamp',"Tu as voulu démarrer sans serrer la pièce.");return"La pièce n'est pas serrée : serre-la à la clé (clique sur le mandrin)."}if(js.key){jErr('key',"Tu as voulu démarrer avec la clé sur le mandrin : elle serait projetée. On retire la clé dès que la pièce est serrée.");return"La clé est restée sur le mandrin !"}return null};
- const hud0=m.hud;m.hud=()=>{const tp=jTip();return hud0()+`<span>Outil en position : ${tp?tp.T:'aucun'}</span>`};
- m.views=Object.assign({job:{n:'Vue usinage',az:-.08,el:.42,d:640,t:[-60,1190,20]},mandrin:{n:'Mandrin',az:.3,el:.4,d:560,t:[-150,1275,40]}},m.views);
+ const hud0=m.hud;m.hud=()=>{const tp=jTip();return hud0()+`<span>Outil en position : ${tp?tp.T:'aucun'}</span><span>Réglé : N ${m.N()} tr/min · f ${fr(m.F(),2)} mm/tr</span>`};
+ m.views=Object.assign({job:{n:'Vue usinage',az:-.08,el:.42,d:640,t:[-60,1190,20]},mandrin:{n:'Mandrin',az:.3,el:.4,d:560,t:[-150,1275,40]},plaque:{n:'Plaque des vitesses',az:0,el:.05,d:820,t:[-480,1262,180]},avance:{n:'Avances',az:.1,el:.12,d:620,t:[-580,945,290]}},m.views);
+ m.gdv={cl:()=>{const t=jTip();if(!t)return m.views.job;return{az:.25,el:1.15,d:200,t:[t.x-3,t.v.y,t.r*.5]}}};
  mcFinish(m);const md=m.byId.mandrin;Object.assign(md,{kind:'button',role:"Serre la pièce. Ses 3 mors avancent ensemble (serrage concentrique), manœuvrés à la clé. Ici, des mors doux.",acts:()=>!js?[]:!js.key?[{l:'Mettre la clé dans le mandrin',f:jKeyIn}]:[{l:js.kc>=3?'Serrer encore':'Serrer (¼ de tour)',f:()=>jKeyTurn(1)},...(js.kc>0?[{l:'Desserrer (¼ de tour)',f:()=>jKeyTurn(-1)}]:[]),{l:'Retirer la clé',f:jKeyOut}]});return m}
 function jKeyIn(){const m=MC.m;if(m.run())return mcMsg("Arrête la broche avant de toucher au mandrin.");if(m.st.guard)return mcMsg("Ouvre le protecteur pour accéder au mandrin.");mcView('mandrin',false,false);const sp=m.o.spin,r0=sp.rotation.x,tg=-Math.PI/6+2*Math.PI*Math.round((r0+Math.PI/6)/(2*Math.PI));m.key.visible=true;m.keyR.position.y=80;js.key=1;
  jTw(700,u=>{sp.rotation.x=r0+(tg-r0)*u;m.keyR.position.y=80*(1-u)})}
 function jKeyTurn(s){const kr=MC.m.keyR,a=kr.rotation.y;if(s>0&&js.kc>=3){mcMsg('La pièce est déjà serrée : inutile de forcer sur la clé.');return}const k=js.kc+s;jTw(380,u=>{kr.rotation.y=a-s*u*Math.PI/2},()=>{js.kc=k;const c0=js.clamp;js.clamp=k>=3?1:0;if(js.clamp&&!c0)mcMsg('Pièce serrée. Retire la clé avant toute chose.');else if(!js.clamp&&c0)mcMsg('Pièce desserrée.')})}
 function jKeyOut(){const m=MC.m;jTw(450,u=>{m.keyR.position.y=80*u},()=>{m.key.visible=false;js.key=0;mcView(MC.vb||'job')})}
-function jSetup(){const P=JCP[js.ph],m=MC.m,s=m.st;if(js.setup[js.ph])return;js.setup[js.ph]=1;js.g=P.init();js.clamp=0;js.key=0;js.kc=0;m.key.visible=false;js.mes=null;js.ctl=null;
+function jSetup(){const P=JCP[js.ph],m=MC.m,s=m.st;if(js.setup[js.ph])return;js.setup[js.ph]=1;js.gd=js.gd||{};js.gd[js.ph]={i:js.cv[js.ph]?1:0,cts:{}};js.g=P.init();js.clamp=0;js.key=0;js.kc=0;m.key.visible=false;js.mes=null;js.ctl=null;
  if(s.dir)m.byId.levBroche.set(1,true);if(s.auto){s.auto=false;m.byId.levAuto.i=0}Object.assign(s,{T:670,tLock:true,C:0,al:0,X:22,Z:150,tur:0,turLock:true});m.o.tur.rotation.y=0;if(m.byId.tourelle)m.byId.tourelle.i=0;if(m.byId.levTur)m.byId.levTur.i=0;js.pv=null;m.upd0();jGeo()}
 /* --- contrat de phase --- */
 function jSch(P){const X=x=>40+(x-JBUT)*3.3,Y=y=>120-y*3.3,i=js.ph,L=i===0?78:77;let h='';
@@ -2104,55 +2122,98 @@ function jSch(P){const X=x=>40+(x-JBUT)*3.3,Y=y=>120-y*3.3,i=js.ph,L=i===0?78:77
  return usvg(h,`Schéma de la phase ${P.ph}`,205)}
 const P0=P;
 function jCVal(){const P=JCP[js.ph];let all=true;js.cvr={};P.ops.forEach((o,i)=>{const k=js.ph+'-'+i,v=js.in[k]||{},T=JT[o.T],Vc=num(v.Vc),f=num(v.f),N=num(v.N),m=[];
-  if(![Vc,f,N].every(Number.isFinite)){m.push('Remplis Vc, f et N.')}else{if(Vc<T.vc[0]||Vc>T.vc[1])m.push(`Vc = ${fr(Vc,0)} m/min est hors de la plage de la plaquette (${T.vc[0]} à ${T.vc[1]} m/min, plaquette carbure revêtu sur C35).`);
-   if(f<T.f[0]||f>T.f[1])m.push(`f = ${fr(f,2)} mm/tr ne convient pas à ${T.n} (${fr(T.f[0],2)} à ${fr(T.f[1],2)} mm/tr${o.T==='T2'?', finition':''}).`);
-   if(![.05,.1,.2,.3].some(x=>Math.abs(x-f)<1e-9))m.push(`f = ${fr(f,2)} mm/tr n'existe pas sur la boîte des avances (0,05 ; 0,1 ; 0,2 ; 0,3).`);
+  if(![Vc,f,N].every(Number.isFinite)){m.push('Remplis Vc, f et N.')}else{if(Math.abs(Vc-T.vc)>T.vc*.1+1e-9)m.push(`Vc = ${fr(Vc,0)} m/min : le rose donne Vc = ${T.vc} m/min pour un outil carbure sur acier d'usage courant (C35).`);
+   const fa=o.ty==='E'?[T.f.E]:o.ty==='F'?[T.f.F]:[T.f.E,T.f.F];if(!fa.some(a=>Math.abs(a-f)<1e-9))m.push(`f = ${fr(f,2)} mm/tr : le rose donne f = ${fr(T.f.E,2)} mm/tr en ébauche et ${fr(T.f.F,2)} mm/tr en finition.${o.ty==='E'?' Cette opération est une ébauche.':o.ty==='F'?' Cette opération est une finition.':''}`);
+   else if(!JFEED.some(x=>Math.abs(x-f)<1e-9))m.push(`f = ${fr(f,2)} mm/tr n'existe pas sur la boîte des avances (${JFEED.map(x=>fr(x,2)).join(' ; ')}).`);
    const Dmx=o.D[1],Dmn=Math.max(o.D[0],1),Nlo=1000*Vc/(Math.PI*Dmx),Nhi=1000*Vc/(Math.PI*Dmn),pb=JNM(JPL,Nlo);
    if(!JPL.includes(N)&&!(N>=Nlo*.97&&N<=Nhi*1.03))m.push(`N = ${fr(N,0)} tr/min : ce n'est ni le calcul 1000 × Vc / (π × D) = ${fr(Nlo,0)} tr/min (D = Ø${fr(Dmx,1)}), ni une vitesse de la plaque.`);
    else if(JPL.includes(N)&&!(N>=pb*.99&&N<=Nhi*1.03))m.push(`N = ${N} tr/min ne correspond pas à ta Vc : 1000 × ${fr(Vc,0)} / (π × ${fr(Dmx,1)}) = ${fr(Nlo,0)} tr/min, donc ${pb} tr/min sur la plaque (vitesse juste en dessous).`)}
-  js.cvr[k]=m;if(m.length){all=false;jErr('cv'+i+'|'+m[0].slice(0,14),`Contrat ${P.ph}, ${o.t.slice(0,2)} ${m[0]}`)}});js.cv[js.ph]=all;if(all)mcMsg('Conditions de coupe validées : règle maintenant la machine.');jUi()}
+  js.cvr[k]=m;if(m.length){all=false;jErr('cv'+i+'|'+m[0].slice(0,14),`Contrat ${P.ph}, ${o.t.slice(0,2)} ${m[0]}`)}});js.cv[js.ph]=all;if(all){mcMsg('Conditions de coupe validées : règle maintenant la machine.');if(GD.on){const S=gdS();if(S.i===0){S.i=1;return gdEnter()}}}jUi()}
 function jMes(){const m=MC.m;if(m.run()){jErr('mes',"Tu as voulu mesurer la pièce en rotation : on mesure toujours broche arrêtée.");return}const g=js.g,e=jEnd(g),out=[['Longueur depuis la face d\'appui',fr(e-JBUT,2)+' mm']];
  if(js.ph===1){let s=null;for(let x=-100;x<e;x+=JG.dx)if(g[jI(x)]<7.9&&g[jI(x)]>.5){s=x-JG.dx/2;break}if(s!=null){out.push(['Épaulement depuis la butée',fr(s-JBUT,2)+' mm']);out.push(['Ø au micromètre (milieu du Ø réduit)',fr(2*g[jI((s+e)/2)],3)+' mm'])}}
  out.push(['Ø au pied à coulisse (Ø16)',fr(2*g[jI(-70)],2)+' mm']);js.mes=out;jUi()}
 function jCtl(){const m=MC.m;if(m.run())return mcMsg("Arrête la broche avant de contrôler la pièce.");const r=JCP[js.ph].ctrl(js.g);js.ctl=r;js.att[js.ph]=(js.att[js.ph]||0)+1;
  if(r.every(x=>x[3])){js.ok[js.ph]=1;if(js.ph===0)js.g1=js.g.slice();mcMsg(`Contrat ${JCP[js.ph].ph} réussi : toutes les cotes sont bonnes.`);if(js.ph===1){const pv=scores.job_col;scores.job_col={b:Math.max(pv?pv.b:0,js.err.length?Math.max(0,1-js.err.length/10):1)};save()}}
  else for(const x of r)if(!x[3])jErr('ctl'+x[0],`Contrôle ${JCP[js.ph].ph} : ${x[0]} = ${x[1]}, tolérance ${x[2]}.`);jUi()}
-function jRestart(){js.setup[js.ph]=0;Object.keys(js.e).filter(k=>k.startsWith(js.ph+'|')).forEach(k=>delete js.e[k]);js.err=js.err.filter(x=>x.ph!==JCP[js.ph].ph);jSetup();jUi()}
+function jRestart(){js.setup[js.ph]=0;Object.keys(js.e).filter(k=>k.startsWith(js.ph+'|')).forEach(k=>delete js.e[k]);js.err=js.err.filter(x=>x.ph!==JCP[js.ph].ph);jSetup();if(GD.on)return gdEnter();jUi()}
+/* --- mode guidé : aides de déplacement et étapes --- */
+function jLin(key){const m=MC.m,s=m.st,v0=s[key],t0=jTip();s[key]=v0+1;m.upd0();const t1=jTip();s[key]=v0;m.upd0();return t0&&t1?{x:t0.x,r:t0.r,dx:t1.x-t0.x,dr:t1.r-t0.r}:null}
+function jGoR(r,cb){const s=MC.m.st,L=jLin('X');if(!L||Math.abs(L.dr)<1e-6)return;gdMove('manT',s.X+(r-L.r)/L.dr,cb)}
+function jGoX(x,cb){const s=MC.m.st,L=jLin('Z');if(!L||Math.abs(L.dx)<1e-6)return;gdMove('manL',s.Z+(x-L.x)/L.dx,cb)}
+function jRmax(x0,x1){let r=0;for(let x=x0;x<=x1;x+=JG.dx)r=Math.max(r,js.g[jI(x)]);return r}
+function jFaceH(){const t=jTip();if(!t)return mcMsg("Mets d'abord un outil en position avec la tourelle.");const g=js.g,e=jEnd(g),Rm=Math.max(...g),Re=g[jI(e-.3)];
+ const fin=()=>jGoR(Re-.5,()=>{gdAim('cl');mcMsg("Pointe devant la face, à 3 mm, juste sous le diamètre. Avance maintenant doucement vers la face.")});
+ if(t.x<e+1&&t.r<Rm+1)jGoR(Rm+4,()=>jGoX(e+3,fin));else jGoX(e+3,fin)}
+function jDiaH(){const t=jTip();if(!t)return mcMsg("Mets d'abord un outil en position avec la tourelle.");const g=js.g,e=jEnd(g),Rm=Math.max(...g),x=e-4,Rx=g[jI(x)];
+ jGoR(Rm+3,()=>jGoX(x,()=>jGoR(Rx+3,()=>{gdAim('cl');mcMsg("Pointe au-dessus du diamètre, à 3 mm. Approche maintenant doucement en transversal.")})))}
+function jPlates(w){const m=MC.m,s=m.st,P=m.SPD;if(w===0)return gdPlate('Plaque des vitesses N (tr/min)',['A','B','C','D'],['I','II','III'].map((l,i)=>[l,...P.slice(i*4,i*4+4)]),[s.sb,s.sa])+`<p class="lead gnote">Réglé maintenant : N = ${m.N()} tr/min (leviers ${'ABCD'[s.sa]} et ${['I','II','III'][s.sb]}).</p>`;
+ return gdPlate('Avances f (mm/tr)',m.FEED.map((_,i)=>String(i+1)),[['f',...m.FEED.map(f=>fr(f,2))]],[0,s.fsel])+`<p class="lead gnote">Réglée maintenant : f = ${fr(m.F(),2)} mm/tr.</p>`}
+function jSteps(){const m=MC.m,s=m.st,ph=js.ph,P=JCP[ph],e=()=>jEnd(js.g),NsT=t=>[...new Set(P.ops.map((o,i)=>[o,js.in[ph+'-'+i]||{}]).filter(([o])=>o.T===t).map(([,v])=>num(v.N)))];
+ const face={l:'Placer la pointe devant la face (à 3 mm)',f:jFaceH},dia={l:'Placer la pointe au-dessus du Ø (à 3 mm)',f:jDiaH},vcl=[['cl','Contact (de dessus)'],['job','Usinage']];
+ const nRun=t=>[{k:'n'+t,t:`Régler la vitesse de broche pour ${t}`,d:"Broche à l'arrêt, lis la plaque et place les deux leviers sur la vitesse qui convient à ton calcul de N.",v:'plaque',ctl:['gamA','gamB'],x:()=>jPlates(0),
+   chk:()=>{const N=m.N(),c=NsT(t);return c.some(n=>N===n||N===JNM(JPL,n))?null:`N réglé = ${N} tr/min, mais ton contrat prévoit ${c.join(' ou ')} tr/min pour ${t}. Sur la plaque, on prend la vitesse disponible juste en dessous du calcul.`},vs:[['plaque','Plaque et leviers']]},
+  {k:'run'+t,t:'Mettre la broche en rotation',d:"Protecteur fermé, mets la machine sous tension, puis démarre la broche dans le bon sens.",v:'op',ctl:['interG','levBroche'],more:['protec'],ok:()=>m.run(),why:'la broche doit tourner.',
+   chk:()=>s.dir===1?null:"La broche tourne en marche arrière : la pièce frotte sur le dos de la plaquette. Repasse à l'arrêt et démarre en marche avant.",vs:[['op','Poste opérateur'],['job','Usinage']]}];
+ const zf=t=>({k:'zf'+t,t:'Prendre le zéro sur la face (tangentage)',d:"Place la pointe devant la face, juste sous le diamètre. Avance doucement vers la face jusqu'au premier copeau, arrête-toi et mets à zéro la bague du traînard (ou du petit chariot).",v:'cl',ctl:['manC','manL'],more:['manT'],h:[face],ok:()=>gdZeroed('manL','face')||gdZeroed('manC','face'),why:'un contact sur la face (premier copeau), puis la bague du traînard ou du petit chariot à zéro.',vs:vcl});
+ const zd=t=>({k:'zd'+t,t:'Prendre le zéro sur le diamètre (tangentage)',d:"Place la pointe au-dessus du diamètre, près de la face. Approche doucement en transversal jusqu'au premier copeau, arrête-toi et mets la bague du chariot transversal à zéro.",v:'cl',ctl:['manT'],more:['manL','manC'],h:[dia],ok:()=>gdZeroed('manT','dia'),why:'un contact sur le diamètre (premier copeau), puis la bague transversale à zéro.',vs:vcl});
+ const op=(i,d,ok,why,ctl,more)=>({k:'op'+i,t:P.ops[i].t,d,v:'job',ctl:ctl||['manT','manC','manL'],more:more||['avSel','levAuto'],x:()=>jPlates(1),ok,why,vs:[['job','Usinage'],['cl','Pointe de dessus'],['avance','Avances']]});
+ const L=[{k:'cv',t:'Préparer les conditions de coupe',d:"Avec le rose, détermine Vc, f et N de chaque opération dans le contrat ci-dessous, puis valide.",v:'job',ok:()=>!!js.cv[ph],why:'valide tes conditions de coupe (bouton sous le contrat).'},
+  {k:'mip',t:'Mettre la pièce en position dans le mandrin',d:ph===0?"Ouvre le protecteur, serre la pièce à la clé contre la butée, retire la clé, puis referme le protecteur.":"La pièce a été retournée : la face dressée en 20.1 est contre la butée. Serre-la à la clé, retire la clé et referme le protecteur.",v:'mandrin',ctl:['protec','mandrin'],ok:()=>js.clamp&&!js.key&&s.guard,why:'pièce serrée, clé retirée et protecteur fermé.',vs:[['mandrin','Mandrin']]},
+  {k:'tuT1',t:"Mettre l'outil T1 en position",d:"Si besoin, débloque la tourelle, tourne-la jusqu'à l'outil du contrat, puis rebloque-la.",v:'job',ctl:['levTur','tourelle'],ok:()=>{const p=jTip();return!!p&&p.T==='T1'&&s.turLock},why:"l'outil T1 en position, tourelle bloquée."},
+  ...nRun('T1'),zf('T1')];
+ const stop={k:'stop',t:'Arrêter la broche',d:'La phase est usinée : arrête la broche avant de mesurer.',v:'op',ctl:['levBroche'],ok:()=>!m.run(),why:'la broche tourne encore.'};
+ const ctl={k:'ctl',t:'Mesurer et contrôler la pièce',d:"Mesure la pièce broche arrêtée, puis contrôle les cotes du contrat.",v:'job',last:1,x:()=>`<div class="row" style="margin-top:6px"><button class="ghost" data-jmes>Mesurer la pièce</button><button class="go" data-jctl>Contrôler et terminer la phase</button></div>`};
+ if(ph===0)return[...L,
+  op(0,"Depuis ton zéro sur la face : recule l'outil, prends la profondeur de passe du contrat avec la bague, puis dresse en transversal jusqu'au centre.",()=>e()<=JBUT+77.05,"la face n'est pas encore à Cf1 = 77."),
+  op(1,"Casse l'arête de la face dressée : chanfrein 0,5 × 45°.",()=>js.g[jI(e()-.05)]<7.9,"le chanfrein n'est pas encore fait.",['manT','manC'],['manL','plateau']),stop,ctl];
+ return[...L,
+  op(0,"Depuis ton zéro sur la face : recule l'outil, prends la profondeur de passe du contrat avec la bague, puis dresse en transversal jusqu'au centre.",()=>e()<=JBUT+76.05,"la face n'est pas encore à Cf2 = 76."),
+  zd('T1'),
+  op(1,"Depuis ton zéro sur le Ø16 : prends la profondeur de passe au rayon avec la bague transversale, puis chariote jusqu'à l'épaulement en laissant 0,2 sur Cf3. En avance automatique, débraye avant l'épaulement.",()=>jRmax(JBUT+61.5,e()-.8)<=6.35,"le Ø12,6 n'est pas encore obtenu jusqu'à l'épaulement.",['manT','manL','avSel','levAuto'],['manC']),
+  {k:'chg',t:"Arrêter la broche et passer à l'outil T2",d:"Arrête la broche, dégage l'outil, puis mets T2 en position avec la tourelle.",v:'job',ctl:['levBroche','levTur','tourelle'],ok:()=>{const p=jTip();return!m.run()&&!!p&&p.T==='T2'&&s.turLock},why:"broche arrêtée, T2 en position et tourelle bloquée."},
+  ...nRun('T2'),
+  {k:'zT2',t:'Prendre les zéros de T2 : face et diamètre',d:"T2 n'a pas la même pointe que T1 : refais les deux tangentages. Sur la face (bague du traînard ou du petit chariot à zéro), puis sur le Ø12,6 (bague transversale à zéro).",v:'cl',ctl:['manT','manC','manL'],h:[face,dia],ok:()=>(gdZeroed('manL','face')||gdZeroed('manC','face'))&&gdZeroed('manT','dia'),why:(gdZeroed('manL','face')||gdZeroed('manC','face'))?'le contact sur le diamètre, puis la bague transversale à zéro.':'le contact sur la face, puis sa bague à zéro.',vs:vcl},
+  op(2,"Mesure le Ø au micromètre (broche arrêtée) si besoin, prends la passe de finition au rayon pour viser Ø11,989, puis chariote jusqu'à Cf3 = 61.",()=>jRmax(JBUT+61.1,e()-.8)<=5.9975,"le Ø12 g6 n'est pas encore fini jusqu'à Cf3 = 61.",['manT','manL','avSel','levAuto'],['manC']),
+  op(3,"Chanfrein 0,5 × 45° en bout du Ø12.",()=>js.g[jI(e()-.05)]<5.95,"le chanfrein n'est pas encore fait.",['manT','manC'],['manL','plateau']),stop,ctl]}
 /* --- panneau --- */
 function jUi(){if(MC.m&&MC.m.job==='cale')return kUi();if(MC.m&&MC.m.job==='outil')return gUi();const side=$('#mside');if(!side||!js)return;const P=JCP[js.ph],m=MC.m;
- const cl=MC.clean;let h=`<div class="row" style="justify-content:space-between;align-items:center"><p class="mk" style="margin:0">Faire une pièce</p><button class="mchip" data-jclean>${cl?'Afficher l\'aide':'Masquer l\'aide'}</button></div><h2>Colonne support comparateur</h2>${cl?'':'<p class="lead" style="margin:0">SAE 1.3, appareil de contrôle AC01. Tu reçois les contrats de phase : mise en position, outils et passes sont donnés. Tu choisis Vc, f et N, tu règles la machine et tu usines à la manivelle. Le simulateur ne propose rien : il surveille et signale chaque erreur.</p>'}`;
+ const cl=MC.clean,g=GD.on,S=gdS(),st=g?jSteps()[S.i]:null;let h=`<div class="row" style="justify-content:space-between;align-items:center"><p class="mk" style="margin:0">Faire une pièce</p><div class="row" style="gap:6px;margin:0">${gdModeBtn()}<button class="mchip" data-jclean>${cl?'Afficher l\'aide':'Masquer l\'aide'}</button></div></div><h2>Colonne support comparateur</h2>${cl?'':`<p class="lead" style="margin:0">SAE 1.3, appareil de contrôle AC01. Mise en position, outils et passes sont donnés par les contrats. ${g?"Le mode guidé t'indique l'étape suivante, sans te donner les valeurs : c'est toi qui choisis et règles.":'Le simulateur ne propose rien : il surveille et signale chaque erreur.'}</p>`}`;
  h+=`<table class="utab"><thead><tr><th>Phase</th><th>Désignation</th><th>Machine</th><th>État</th></tr></thead><tbody><tr><td>10</td><td>Débit, Cf1 = 78 ± 0,5</td><td>Scie à ruban</td><td>fait</td></tr>${JCP.map((c,i)=>`<tr${i===js.ph?' style="font-weight:700"':''}><td>${c.ph}</td><td>${c.desig}</td><td>Tour</td><td>${js.ok[i]?'réussi':i===js.ph?'en cours':'à faire'}</td></tr>`).join('')}<tr><td>30</td><td>Fraisage, alésage Ø8 H7 et découpes R10</td><td>Fraiseuse</td><td>à venir</td></tr><tr><td>40</td><td>Fraisage, vis de serrage et rainure</td><td>Fraiseuse</td><td>à venir</td></tr></tbody></table>`;
  h+=`<div class="mchips" style="margin:8px 0">${JCP.map((c,i)=>`<button class="mchip" data-jph="${i}" aria-pressed="${i===js.ph}" ${i>0&&!js.ok[i-1]?'disabled':''}>Contrat ${c.ph}</button>`).join('')}</div>`;
- h+=`<div class="cdp"><table class="utab"><tbody><tr><td><b>Ensemble</b> Appareil de contrôle AC01</td><td><b>Élément</b> Colonne support comparateur</td></tr><tr><td><b>Matière</b> Acier C35 (étiré)</td><td><b>Série</b> Unitaire (prototype)</td></tr><tr><td><b>Phase</b> ${P.ph} : ${P.desig}</td><td><b>Brut</b> ${P.brut}</td></tr><tr><td colspan="2"><b>Machine</b> Tour conventionnel, mandrin 3 mors doux</td></tr></tbody></table>
+ if(g)h+=gdCard();
+ const open=!g||!js.cv[js.ph]||S.i===0;
+ h+=`<details class="cdpw"${open?' open':''}><summary>Contrat de phase ${P.ph}${js.cv[js.ph]?' (conditions validées)':''}</summary><div class="cdp"><table class="utab"><tbody><tr><td><b>Ensemble</b> Appareil de contrôle AC01</td><td><b>Élément</b> Colonne support comparateur</td></tr><tr><td><b>Matière</b> Acier C35 (étiré)</td><td><b>Série</b> Unitaire (prototype)</td></tr><tr><td><b>Phase</b> ${P.ph} : ${P.desig}</td><td><b>Brut</b> ${P.brut}</td></tr><tr><td colspan="2"><b>Machine</b> Tour conventionnel, mandrin 3 mors doux</td></tr></tbody></table>
   <div class="paper" style="margin:8px 0">${jSch(P)}</div>
   <div>${P.ops.map((o,i)=>{const k=js.ph+'-'+i,v=js.in[k]||{},vf=num(v.f)*num(v.N),er=js.cvr[k];return`<div style="border-top:1px solid rgba(0,0,0,.1);padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:600;font-size:14px;min-width:0">${o.t}</b><span class="lead" style="white-space:nowrap;margin:0;flex-shrink:0;font-size:13px">${o.T} · ap ${o.ap}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px">${[['Vc','Vc (m/min)'],['f','f (mm/tr)'],['N','N (tr/min)']].map(([q,l])=>`<label style="font-size:12px;color:var(--mute,#666)">${l}<input class="in num" style="width:100%;box-sizing:border-box" data-jc="${k}|${q}" inputmode="decimal" value="${esc(v[q]??'')}"></label>`).join('')}<div style="font-size:12px;color:var(--mute,#666)">Vf (mm/min)<div class="num" style="padding:9px 2px;color:var(--ink,#151515)">${Number.isFinite(vf)?fr(vf,0):'-'}</div></div></div>${er&&er.length?`<p style="color:var(--bad);font-size:12.5px;margin:6px 0 0">${er.join(' ')}</p>`:er?'<p style="color:var(--ok);font-size:12.5px;margin:6px 0 0">OK</p>':''}</div>`}).join('')}</div>
   <p class="lead" style="font-size:13.5px;margin:6px 0">${[...new Set(P.ops.map(o=>o.T))].map(t=>`<b>${t}</b> : ${JT[t].nm}`).join('<br>')}<br>Vc en m/min ; f en mm/tr ; ap en mm (au rayon pour un chariotage, en largeur pour un dressage).</p>
   <button class="go" data-jcv>Valider mes conditions de coupe</button>
-  <p class="lead" style="margin-top:10px"><b>Observations.</b></p><ul style="margin:0;padding-left:18px">${P.obs.map(x=>`<li style="margin:3px 0;font-size:14px">${x}</li>`).join('')}</ul></div>`;
+  <p class="lead" style="margin-top:10px"><b>Observations.</b></p><ul style="margin:0;padding-left:18px">${P.obs.map(x=>`<li style="margin:3px 0;font-size:14px">${x}</li>`).join('')}</ul></div></details>`;
  h+=`${cl?'':`<div class="mst" id="mst">${m.state()}</div>`}<p class="msg" id="mlast">${MC.last&&Date.now()-MC.lastT<9000?MC.last:''}</p>`;
- h+=`<div class="msel">${MC.sel?mcCard(MC.sel):(cl?'<p class="lead" style="margin:0">Clique sur un organe de la machine.</p>':'<p class="lead" style="margin:0">Clique sur un organe de la machine pour le manœuvrer : manivelles, leviers, tourelle, mandrin.</p>')}</div>`;
- h+=`<details${cl?'':' open'} style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Organes de la machine</summary><div class="mchips" style="margin-top:8px">${['interG','protec','mandrin','levBroche','gamA','gamB','avSel','levAuto','manL','manT','manC','plateau','levTur','tourelle'].map(id=>`<button class="mchip" data-mc="${id}" aria-pressed="${MC.sel===m.byId[id]}">${m.byId[id].name}</button>`).join('')}</div></details>`;
- h+=`<div class="row" style="margin-top:12px"><button class="ghost" data-jmes>Mesurer la pièce</button><button class="go" data-jctl>Contrôler et terminer la phase</button><button class="ghost" data-jrst>Recommencer la phase</button></div>`;
+ const inStep=st&&[...(st.ctl||[]),...(st.more||[])].includes(MC.sel&&MC.sel.id);
+ if(!g||(MC.sel&&!inStep))h+=`<div class="msel">${MC.sel?mcCard(MC.sel):(cl?'<p class="lead" style="margin:0">Clique sur un organe de la machine.</p>':'<p class="lead" style="margin:0">Clique sur un organe de la machine pour le manœuvrer : manivelles, leviers, tourelle, mandrin.</p>')}</div>`;
+ h+=`<details${cl||g?'':' open'} style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Organes de la machine</summary><div class="mchips" style="margin-top:8px">${['interG','protec','mandrin','levBroche','gamA','gamB','avSel','levAuto','manL','manT','manC','plateau','levTur','tourelle'].map(id=>`<button class="mchip" data-mc="${id}" aria-pressed="${MC.sel===m.byId[id]}">${m.byId[id].name}</button>`).join('')}</div></details>`;
+ h+=`<div class="row" style="margin-top:12px">${g?'':'<button class="ghost" data-jmes>Mesurer la pièce</button><button class="go" data-jctl>Contrôler et terminer la phase</button>'}<button class="ghost" data-jrst>Recommencer la phase</button></div>`;
  if(js.mes)h+=`<h3>Mesures</h3><div class="mst">${js.mes.map(([a,b])=>mcRow(a,b)).join('')}</div>`;
- if(js.ctl)h+=`<h3>Contrôle de la phase ${P.ph}</h3><table class="utab"><thead><tr><th>Cote</th><th>Mesurée</th><th>Tolérance</th><th></th></tr></thead><tbody>${js.ctl.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td><td class="${x[3]?'':'bad'}">${x[3]?'bon':'hors tolérance'}</td></tr>`).join('')}</tbody></table>${js.ok[js.ph]?(js.ph===0?'<p class="fb y"><b>Contrat 20.1 réussi.</b> Passe au contrat 20.2 : la pièce sera retournée.</p><button class="go" data-jph="1">Contrat 20.2</button>':'<p class="fb y"><b>Contrats de tournage réussis.</b> Les contrats 30 et 40 (fraiseuse) arrivent dans une prochaine version.</p>'):'<p class="fb n"><b>Pièce non conforme.</b> Recommence la phase.</p>'}`;
+ if(js.ctl)h+=`<h3>Contrôle de la phase ${P.ph}</h3><table class="utab"><thead><tr><th>Cote</th><th>Mesurée</th><th>Tolérance</th><th></th></tr></thead><tbody>${js.ctl.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td><td class="${x[3]?'':'bad'}">${x[3]?'bon':'hors tolérance'}</td></tr>`).join('')}</tbody></table>${js.ok[js.ph]?(js.ph===0?'<p class="fb y"><b>Contrat 20.1 réussi.</b> Passe au contrat 20.2 : la pièce sera retournée.</p><button class="go" data-jph="1">Contrat 20.2</button>':'<p class="fb y"><b>Contrats de tournage réussis.</b> Les contrats 30 et 40 (fraiseuse) arrivent dans une prochaine version.</p>'):'<p class="fb n"><b>Pièce non conforme.</b> Regarde le journal des erreurs, puis recommence la phase.</p>'}`;
  const E=js.err.filter(x=>x.ph===P.ph);h+=`<h3>Journal des erreurs (${E.length})</h3>${E.length?`<ul style="padding-left:18px;margin:0">${E.map(x=>`<li style="margin:4px 0;font-size:14px">${x.e}</li>`).join('')}</ul>`:'<p class="lead" style="margin:0">Aucune erreur pour l\'instant.</p>'}`;
  if(js.err.length)h+=`<div class="row" style="margin-top:10px"><button class="ghost" data-jcopy>Copier pour le carnet</button><span class="lead" id="jcpm"></span></div>`;
  const sy=window.scrollY;side.innerHTML=h;window.scrollTo(0,sy);mcLive()}
 function jOpen(id){if(id==='job_cale')return kOpen();if(id.startsWith('og_'))return gOpen(id);if(!js)jFresh();const key='job_col';if(!MC.cache[key])MC.cache[key]=jBuild();const m=MC.cache[key];if(MC.m!==m){MC.m=m;MC.hov=null;MC.sel=null;MC.tw=[];mcView('job',true)}jSetup();
- const box=$('#m3');box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop()}
+ const box=$('#m3');box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop();if(GD.on)gdEnter(true)}
 $('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled||!js||!MC.m||MC.m.job!==1)return;const d=b.dataset;
  if(d.jclean!==undefined){MC.clean=!MC.clean;if(MC.clean)mcHide();return jUi()}
  if(d.mact){const c=MC.m.byId[d.mact];if(c&&c.act)c.act();return}
- if(d.jph!==undefined){const i=+d.jph;if(i!==js.ph){js.ph=i;jSetup()}return jUi()}
+ if(d.jph!==undefined){const i=+d.jph;if(i!==js.ph){js.ph=i;jSetup()}if(GD.on)return gdEnter(true);return jUi()}
  if(d.jcv!==undefined)return jCVal();if(d.jmes!==undefined)return jMes();if(d.jctl!==undefined)return jCtl();if(d.jrst!==undefined)return jRestart();
  if(d.jcopy!==undefined){const txt=`Colonne SAE 1.3 (${new Date().toLocaleDateString('fr-FR')})\n`+js.err.map(x=>`Contrat ${x.ph} : ${x.e}`).join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('#jcpm').textContent='Copié.'},()=>{$('#jcpm').textContent='Copie impossible ici.'})}});
 $('#mside').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.jc&&js){const[k,q]=t.dataset.jc.split('|');(js.in[k]=js.in[k]||{})[q]=t.value}});
 
 /* ===================== FAIRE UNE PIÈCE : cale à épaulement (fraiseuse) ===================== */
-const KT={T1:{n:'T1',nm:'Fraise à surfacer Ø50 Z5, plaquettes carbure revêtu',D:50,Z:5,vc:[80,200],fz:[.08,.2],ap:2.5},
- T2:{n:'T2',nm:'Fraise 2 tailles Ø16 Z4 ARS (HSS-Co), à coupe au centre',D:16,Z:4,vc:[18,35],fz:[.02,.08],ap:4.5}};
+/* valeurs du rose (conditions de coupe typiques, usinage unitaire) : acier d'usage courant, profondeurs de passe - 50 % */
+const KT={T1:{n:'T1',nm:'Fraise à surfacer Ø50 Z5, plaquettes carbure revêtu',mat:'carbure',D:50,Z:5,vc:80,fz:{E:.2,F:.1},ap:2},
+ T2:{n:'T2',nm:'Fraise 2 tailles Ø16 Z4 ARS (HSS-Co), à coupe au centre',mat:'ARS',D:16,Z:4,vc:20,fz:{E:.15,F:.1},ap:2,aaR:12,arR:1}};
 const KNP=[63,90,125,180,250,355,500,710,1000],KVF=[16,25,40,63,100,160,250,400];
-const KOPS=[{t:'a/ Surfaçage ébauche face supérieure (laisser 0,5)',T:'T1',ap:'2'},{t:'b/ Surfaçage finition (Cf1 = 20)',T:'T1',ap:'0,5'},{t:'c/ Épaulement 12 × 8 en 2 passes (Cf2 = 12, Cf3 = 28)',T:'T2',ap:'4'}];
+const KOPS=[{t:'a/ Surfaçage ébauche face supérieure (laisser 0,5)',T:'T1',ap:'2',ty:'E'},{t:'b/ Surfaçage finition (Cf1 = 20)',T:'T1',ap:'0,5',ty:'F'},{t:'c/ Épaulement 12 × 8 en 4 passes de 2 (Cf2 = 12, Cf3 = 28)',T:'T2',ap:'2',ty:'EF'}];
 const KG={nu:121,nw:81,du:.5};const kU=i=>-30+i*KG.du,kW=i=>i*KG.du;
 let ks=null;
 function kFresh(){ks={err:[],e:{},in:{},cvr:{},cv:0,ok:0}}
@@ -2175,9 +2236,10 @@ function kBuild(){const T=THREE,m=mcFinish(mcMill());m.job='cale';const M=mcMats
  m.part('tirant','Tirant de la broche',tn,"Tige filetée qui traverse la broche et tire le cône de l'outil dans le nez de broche. On le serre et on le desserre par le haut de la tête.");
  const kw=new T.Group();kw.position.set(0,1684,0);const kwr=new T.Group();kw.add(kwr);kwr.add(mcCyl(9,9,70,M.steel,'y',12,0,35,0),mcCyl(6,6,170,M.knob,'x',12,0,72,0));kw.visible=false;S.add(kw);m.kw=kw;m.kwr=kwr;
  const ml=new T.Group(),mlr=new T.Group();ml.add(mlr);mlr.add(mcCyl(7,7,260,M.cream,'y',12,0,160,0),mcCyl(32,32,95,M.dark,'x',20,0,0,0));ml.visible=false;S.add(ml);m.ml=ml;m.mlr=mlr;
- m.views=Object.assign({job:{n:'Vue usinage',az:0,el:.16,d:720,t:[20,945,30]},broche:{n:'Broche',az:-.25,el:.18,d:520,t:[0,955,0]},tirant:{n:'Haut de la tête',az:-.35,el:.5,d:700,t:[0,1690,0]},etau:{n:'Étau',az:.25,el:.45,d:560,t:[150,870,40]}},m.views);
+ m.views=Object.assign({job:{n:'Vue usinage',az:0,el:.16,d:720,t:[20,945,30]},broche:{n:'Broche',az:-.25,el:.18,d:520,t:[0,955,0]},tirant:{n:'Haut de la tête',az:-.35,el:.5,d:700,t:[0,1690,0]},etau:{n:'Étau',az:.25,el:.45,d:560,t:[150,870,40]},plaque:{n:'Plaque des vitesses',az:-1.45,el:.1,d:820,t:[-270,1280,-505]},run:{n:'Commandes',az:-.95,el:.12,d:2100,t:[-280,1060,-380]}},m.views);
+ const bw=()=>{const b=new T.Vector3();m.base.getWorldPosition(b);return b};m.gdv={cz:()=>{const b=bw();return{az:-.35,el:.1,d:330,t:[b.x,b.y+21,b.z]}},cy:()=>{const b=bw();return{az:1.5,el:.4,d:300,t:[b.x,b.y+18,b.z+22]}},avance:()=>({az:.15,el:.1,d:700,t:[-175,700+m.st.Zk,242]})};
  m.post=kPhys;m.startCheck=()=>{if(!ks)return null;if(ks.key){kErr('keyst',"Tu as voulu démarrer avec la clé sur le tirant : elle serait projetée.");return"La clé est restée sur le tirant !"}if(ks.pres&&ks.tir<3){kErr('tirst',"Tu as voulu démarrer avec un outil mal serré dans le cône.");return"L'outil n'est pas serré : serre le tirant."}return null};
- const hud0=m.hud;m.hud=()=>hud0()+`<span>Outil : ${ks&&ks.pres?ks.tool:'aucun'}</span>`;
+ const hud0=m.hud;m.hud=()=>hud0()+`<span>Outil : ${ks&&ks.pres?ks.tool:'aucun'}</span><span>Réglé : N ${m.N()} tr/min · Vf ${m.Vf()} mm/min</span>`;
  mcFinish(m);
  Object.assign(m.byId.etau,{kind:'button',acts:kEtauActs});Object.assign(m.byId.tirant,{kind:'button',acts:kTirActs});return m}
 /* --- géométrie de la pièce (carte des hauteurs) --- */
@@ -2195,27 +2257,29 @@ function kPhys(){if(!ks||!ks.top||!MC.m||MC.m.job!=='cale')return;const m=MC.m,s
  const K=KT[ks.tool],R=K.D/2,ut=tp.x-b.x,wt=tp.z-b.z+20,yb=tp.y-b.y,pv=ks.pv;ks.pv={ut,wt,yb,X:s.X,Y:s.Y};
  if(yb<8&&ut+R>-80&&ut-R<80&&((wt-R<-1&&wt+R>-42)||(wt+R>41&&wt-R<82))){kErr('mors',"Collision : la fraise touche les mors de l'étau. Les cales servent justement à faire dépasser la pièce : on reste au-dessus des mors.");if(s.fdir){s.fdir=0;m.byId.levAv&&(m.byId.levAv.i=1)}}
  const{nu,nw,du}=KG,t=ks.top,i0=Math.max(0,Math.ceil((ut-R+30)/du)),i1=Math.min(nu-1,Math.floor((ut+R+30)/du)),j0=Math.max(0,Math.ceil((wt-R)/du)),j1=Math.min(nw-1,Math.floor((wt+R)/du));
- let dep=0,nc=0,cx=0,cz=0,ov=null,qn=1e9,qx=-1e9;const mvx=pv?ut-pv.ut:0,mvz=pv?wt-pv.wt:0,mn=Math.hypot(mvx,mvz),px=mn>1e-6?-mvz/mn:0,pz=mn>1e-6?mvx/mn:0;
- for(let j=j0;j<=j1;j++){const dw=kW(j)-wt;for(let i=i0;i<=i1;i++){const dx=kU(i)-ut;if(dx*dx+dw*dw>R*R)continue;const k=j*nu+i,d=t[k]-yb;if(d>1e-4){if(d>dep)dep=d;nc++;cx+=dx;cz+=dw;const q=dx*px+dw*pz;if(q<qn)qn=q;if(q>qx)qx=q;t[k]=yb;const H=yb-kB(kU(i)),w=kW(j);if(w<27.9&&H<19.9-1e-6)ov=ov||['cf1',"Surfaçage trop profond : Cf1 passe sous 19,9 mm. La matière enlevée ne se remet pas."];if(w>=28.1&&H<11.9-1e-6)ov=['cf2',"Épaulement trop profond : Cf2 passe sous 11,9 mm."]}}}
+ let dep=0,nc=0,cx=0,cz=0,ov=null,qn=1e9,qx=-1e9,rin=0;const mvx=pv?ut-pv.ut:0,mvz=pv?wt-pv.wt:0,mn=Math.hypot(mvx,mvz),px=mn>1e-6?-mvz/mn:0,pz=mn>1e-6?mvx/mn:0;
+ for(let j=j0;j<=j1;j++){const dw=kW(j)-wt;for(let i=i0;i<=i1;i++){const dx=kU(i)-ut;if(dx*dx+dw*dw>R*R)continue;const k=j*nu+i,d=t[k]-yb;if(d>1e-4){if(d>dep)dep=d;nc++;cx+=dx;cz+=dw;const rr=R-Math.sqrt(dx*dx+dw*dw);if(rr>rin)rin=rr;const q=dx*px+dw*pz;if(q<qn)qn=q;if(q>qx)qx=q;t[k]=yb;const H=yb-kB(kU(i)),w=kW(j);if(w<27.9&&H<19.9-1e-6)ov=ov||['cf1',"Surfaçage trop profond : Cf1 passe sous 19,9 mm. La matière enlevée ne se remet pas."];if(w>=28.1&&H<11.9-1e-6)ov=['cf2',"Épaulement trop profond : Cf2 passe sous 11,9 mm."]}}}
  if(yb<16)for(let i=i0;i<=i1;i++){const dx=kU(i)-ut;if(Math.abs(dx)>=R)continue;const wc=wt-Math.sqrt(R*R-dx*dx);if(wc<ks.wall[i]&&wc<40){ks.wall[i]=wc;if(wc<27.9-1e-6)ov=['cf3',"Épaulement trop large : Cf3 passe sous 27,9 mm, la fraise est allée trop loin vers le mors fixe."]}}
  if(!nc){ks.eng=0;return}
- const first=!ks.eng;ks.eng=1;cx/=nc;cz/=nc;
+ const first=!ks.eng;ks.eng=1;cx/=nc;cz/=nc;const cpt=new T.Vector3(tp.x+cx,tp.y,tp.z+cz);
+ const nw0=performance.now(),fresh=nw0-(ks.engT||0)>400;ks.engT=nw0;
+ if(m.run()){if(first&&fresh&&!MC.busyA&&(dep<.06||rin<.12)){const vert=!pv||Math.abs(yb-pv.yb)>=Math.hypot(ut-pv.ut,wt-pv.wt);gdContact(vert?'z':'side',cpt,vert?"la fraise touche le dessus. Arrête-toi et mets la bague de la console à zéro.":"le flanc de la fraise touche la face. Arrête-toi et mets la bague de cette manivelle à zéro.")}
+  if(!ks.cht||nw0-ks.cht>45){ks.cht=nw0;mcChips(cpt,Math.min(4,1+(nc/500|0)))}}
  if(!ks.clamp)kErr('clamp',"Tu usines une pièce qui n'est pas serrée fermement dans l'étau : elle est arrachée. On serre modérément, on tape au maillet, puis on serre fermement.");
  if(!m.run())kErr('arret',"Collision : la fraise est entrée dans la pièce broche arrêtée. On approche broche en rotation et on s'arrête au contact.");
  else{if(s.dir!==1)kErr('sens',"La broche tourne à gauche : une fraise à coupe à droite doit tourner en sens horaire vu de dessus. Elle frotte et casse.");
   if(ks.tir<3)kErr('tir',"Tu usines avec un outil mal serré : le tirant n'est pas serré, le cône peut se décrocher.");
-  const D=K.D,vc=Math.PI*D*m.N()/1000;if(first&&(vc<K.vc[0]*.7||vc>K.vc[1]*1.25))kErr('vc'+ks.tool,`Vc réelle = π × ${D} × ${m.N()} / 1000 = ${fr(vc,0)} m/min : hors de la plage de ${K.n} (${K.vc[0]} à ${K.vc[1]} m/min).`);
+  const D=K.D,vc=Math.PI*D*m.N()/1000;if(first&&(vc<K.vc*.7||vc>K.vc*1.25))kErr('vc'+ks.tool,`Vc réelle = π × ${D} × ${m.N()} / 1000 = ${fr(vc,0)} m/min : trop loin du rose pour ${K.n} (outil ${K.mat} sur acier d'usage courant : Vc = ${K.vc} m/min).`);
   if(!ks.cv)kErr('cv',"Tu usines sans avoir validé tes conditions de coupe dans le contrat : on prépare toujours Vc, fz, N et Vf avant de lancer.");
   else{const ops=KOPS.map((o,i)=>[o,ks.in[i]||{}]).filter(([o])=>o.T===ks.tool),Ns=ops.map(([,v])=>num(v.N));if(!Ns.some(n=>m.N()===n||m.N()===JNM(KNP,n)))kErr('nc'+ks.tool,`La broche tourne à ${m.N()} tr/min, ton contrat prévoit ${[...new Set(Ns)].join(' ou ')} tr/min pour ${K.n}.`);
    if(s.fdir){const vs=ops.map(([,v])=>num(v.Vf));if(!vs.some(v=>m.Vf()===v||m.Vf()===JNM(KVF,v)))kErr('vf'+ks.tool,`Avance automatique à Vf = ${m.Vf()} mm/min, ton contrat prévoit ${[...new Set(vs)].join(' ou ')} mm/min pour ${K.n}.`)}}}
  const mv=pv?Math.hypot(ut-pv.ut,wt-pv.wt):0,dy=pv?Math.abs(yb-pv.yb):0,pl=pv&&dy>mv&&dep>.05;
  if(pl)kErr('pl'+ks.tool,`Plongée verticale dans la matière avec ${K.n} : on règle la profondeur hors de la pièce, puis on attaque par le côté.`);
- const ae=mn>1e-6?qx-qn+KG.du:K.D,apM=ae<=.25*K.D?1.25*K.D:K.ap;
- if(pl);else if(dep>apM+.05)kErr('ap'+ks.tool,`Passe trop forte : ${fr(dep,2)} mm de profondeur avec ${K.n}, qui accepte au plus ${fr(apM,1)} mm${apM>K.ap?' en finition de flanc':` quand elle engage ${fr(ae,1)} mm en largeur`}. On fait plusieurs passes.`);
- if(pv&&!pl&&mv>.01){const dX=s.X-pv.X,dY=s.Y-pv.Y;if(Math.abs(dX)>Math.abs(dY)&&!s.lz)kErr('lz',"Passe en X avec la console non bloquée : elle peut descendre sous l'effort et vibrer. On bloque la console et le chariot qui ne bougent pas.");
-  if(ks.tool==='T2'&&dep>.3&&(-cz*dX+cx*dY)>.02)kErr('aval',"Fraisage en avalant (en concordance) : sur une fraiseuse conventionnelle, le jeu de la vis laisse la fraise tirer la table. Usine en opposition : la table avance contre le sens de coupe des dents.")}
+ const ae=mn>1e-6?qx-qn+KG.du:K.D,apM=K.aaR&&ae<=K.arR+.05?K.aaR:K.ap;
+ if(pl);else if(dep>apM+.05)kErr('ap'+ks.tool,`Passe trop forte : ${fr(dep,2)} mm de profondeur avec ${K.n}. Le rose (aciers : valeurs - 50 %) donne au plus aa = ${fr(apM,1)} mm ${apM>K.ap?`en roulant, si ar ≤ ${fr(K.arR,1)} mm`:`en bout pour une fraise Ø${K.D}${K.D>=20?' (20 et plus)':''}`}. On fait plusieurs passes.`);
+ if(pv&&!pl&&mv>.01){const dX=s.X-pv.X,dY=s.Y-pv.Y;if(Math.abs(dX)>Math.abs(dY)&&!s.lz&&dep>.1)kErr('lz',"Passe en X avec la console non bloquée : elle peut descendre sous l'effort et vibrer. On bloque la console et le chariot qui ne bougent pas.");
+  const fl=Math.hypot(dX,dY);if(ks.tool==='T2'&&dep>.3&&fl>1e-6&&(-cz*dX+cx*dY)/fl>.2*R)kErr('aval',"Fraisage en avalant (en concordance) : sur une fraiseuse conventionnelle, le jeu de la vis laisse la fraise tirer la table. Usine en opposition : la table avance contre le sens de coupe des dents.")}
  if(ov)kErr(ov[0],ov[1]);
- if(dep<.05&&first)mcMsg("Contact : la fraise effleure la pièce. C'est le moment de mettre la bague du tambour à zéro.");
  const tt=performance.now();if(!ks.lt||tt-ks.lt>90){ks.lt=tt;kGeoUpd()}else{clearTimeout(ks.gt);ks.gt=setTimeout(kGeoUpd,110)}}
 /* --- préparation : étau --- */
 function kEtauActs(){if(!ks)return[];const A=[];if(!ks.cal)A.push({l:'Poser les cales parallèles',f:kCal});if(!ks.placed)A.push({l:'Poser la pièce',f:kPose});
@@ -2261,11 +2325,11 @@ function kSch(){const W=w=>110+w*3.2,V=y=>170-y*3.2;let h='';const bl='style="fi
  return usvg(h,'Schéma de la phase 10, cale à épaulement',220)}
 function kCVal(){let all=true;ks.cvr={};KOPS.forEach((o,i)=>{const v=ks.in[i]||{},T=KT[o.T],Vc=num(v.Vc),fz=num(v.fz),N=num(v.N),Vf=num(v.Vf),r=[];
  if(![Vc,fz,N,Vf].every(Number.isFinite))r.push('Remplis Vc, fz, N et Vf.');else{
-  if(Vc<T.vc[0]||Vc>T.vc[1])r.push(`Vc = ${fr(Vc,0)} m/min est hors de la plage de ${T.n} (${T.vc[0]} à ${T.vc[1]} m/min sur C35).`);
-  if(fz<T.fz[0]||fz>T.fz[1])r.push(`fz = ${fr(fz,3)} mm/dent ne convient pas à ${T.n} (${fr(T.fz[0],2)} à ${fr(T.fz[1],2)} mm/dent).`);
+  if(Math.abs(Vc-T.vc)>T.vc*.1+1e-9)r.push(`Vc = ${fr(Vc,0)} m/min : le rose donne Vc = ${T.vc} m/min pour un outil ${T.mat} sur acier d'usage courant (C35).`);
+  const fa=o.ty==='E'?[T.fz.E]:o.ty==='F'?[T.fz.F]:[T.fz.E,T.fz.F];if(!fa.some(a=>Math.abs(a-fz)<1e-9))r.push(`fz = ${fr(fz,3)} mm/dent : le rose donne, pour une fraise Ø${T.D}${T.D>=20?' (20 et plus)':''}, fz = ${fr(T.fz.E,2)} en ébauche et ${fr(T.fz.F,2)} en finition.${o.ty==='E'?' Cette opération est une ébauche.':o.ty==='F'?' Cette opération est une finition.':''}`);
   const Nc=1000*Vc/(Math.PI*T.D),pb=JNM(KNP,Nc);if(!(Math.abs(N-Nc)<=Nc*.03||N===pb))r.push(`N = ${fr(N,0)} tr/min ne correspond pas à ta Vc : 1000 × ${fr(Vc,0)} / (π × ${T.D}) = ${fr(Nc,0)} tr/min, donc ${pb} tr/min sur la plaque (vitesse juste en dessous).`);
   else{const Nm=KNP.includes(N)?N:pb,Vc2=fz*T.Z*Nm,vb=JNM(KVF,Vc2);if(!(Math.abs(Vf-Vc2)<=Vc2*.03||Vf===vb))r.push(`Vf = ${fr(Vf,0)} mm/min ne correspond pas : fz × Z × N = ${fr(fz,3)} × ${T.Z} × ${Nm} = ${fr(Vc2,0)} mm/min, donc ${vb} mm/min sur la plaque des avances.`)}}
- ks.cvr[i]=r;if(r.length){all=false;kErr('cv'+i+r[0].slice(0,14),`Contrat 10, ${o.t.slice(0,2)} ${r[0]}`)}});ks.cv=all;if(all)mcMsg('Conditions de coupe validées : prépare la machine.');kUi()}
+ ks.cvr[i]=r;if(r.length){all=false;kErr('cv'+i+r[0].slice(0,14),`Contrat 10, ${o.t.slice(0,2)} ${r[0]}`)}});ks.cv=all;if(all){mcMsg('Conditions de coupe validées : prépare la machine.');if(GD.on){const S=gdS();if(S.i===0){S.i=1;return gdEnter()}}}kUi()}
 function kMeasure(){const{nu,nw}=KG,t=ks.top;let a=[1e9,-1e9],c=[1e9,-1e9],ws=0,nwl=0;for(let j=0;j<nw;j++)for(let i=0;i<nu;i++){const u=kU(i),w=kW(j);if(Math.abs(u)>28)continue;const H=t[j*nu+i]-kB(u);if(w>=2&&w<=26){a[0]=Math.min(a[0],H);a[1]=Math.max(a[1],H)}if(w>=30&&w<=39){c[0]=Math.min(c[0],H);c[1]=Math.max(c[1],H)}}
  for(let i=0;i<nu;i++)if(Math.abs(kU(i))<=28){ws+=Math.min(40,ks.wall[i]);nwl++}const wl=[Math.min(...ks.wall.filter((_,i)=>Math.abs(kU(i))<=28)),Math.max(...ks.wall.filter((_,i)=>Math.abs(kU(i))<=28))];return{a,c,wl}}
 function kMes(){if(MC.m.run()){kErr('mes',"Tu as voulu mesurer la pièce en rotation de broche : on mesure broche arrêtée.");return}if(!ks.placed)return mcMsg("Il n'y a pas de pièce dans l'étau.");const r=kMeasure();
@@ -2275,34 +2339,117 @@ function kCtl(){if(MC.m.run())return mcMsg("Arrête la broche avant de contrôle
  if(ks.ctl.every(x=>x[3])){ks.ok=1;mcMsg('Pièce conforme : toutes les cotes sont bonnes.');const pv=scores.job_cale;scores.job_cale={b:Math.max(pv?pv.b:0,ks.err.length?Math.max(0,1-ks.err.length/10):1)};save()}
  else{for(const x of ks.ctl)if(!x[3])kErr('ctl'+x[0],`Contrôle : ${x[0]} = ${x[1]}, tolérance ${x[2]}.`);if(!ks.seat&&!ks.ctl[1][3])kErr('seat',"Pièce mal assise sur les cales : tu ne l'as pas tapée au maillet entre le serrage modéré et le serrage ferme, la face usinée n'est pas parallèle à la face d'appui.")}kUi()}
 function kSetup(){const m=MC.m,s=m.st,keep={in:ks.in,cv:ks.cv,cvr:ks.cvr};kFresh();Object.assign(ks,keep);
- Object.assign(ks,{cal:0,placed:0,vs:0,clamp:0,seat:0,pres:0,tool:null,tir:0,stuck:0,free:0,key:0,mes:null,ctl:null,pv:null,eng:0,top:new Float32Array(KG.nu*KG.nw),wall:new Float32Array(KG.nu).fill(40)});
+ ks.gd={i:ks.cv?1:0,cts:{}};Object.assign(ks,{cal:0,placed:0,vs:0,clamp:0,seat:0,pres:0,tool:null,tir:0,stuck:0,free:0,key:0,mes:null,ctl:null,pv:null,eng:0,top:new Float32Array(KG.nu*KG.nw),wall:new Float32Array(KG.nu).fill(40)});
  for(let j=0;j<KG.nw;j++)for(let i=0;i<KG.nu;i++)ks.top[j*KG.nu+i]=22.5+kB(kU(i));
  if(s.dir)m.byId.inv.set(0,true);if(s.fdir){s.fdir=0;if(m.byId.levAv)m.byId.levAv.i=1}Object.assign(s,{X:150,Y:0,Zk:-120,Q:0});
  m.cal.visible=false;m.part3.visible=false;m.pg.position.y=990;m.mj.position.z=26;for(const g of Object.values(m.tools))g.visible=false;m.kw.visible=false;m.ml.visible=false;m.upd0();kGeoUpd()}
-function kUi(){const side=$('#mside');if(!side||!ks)return;const m=MC.m,cl=MC.clean;
- let h=`<div class="row" style="justify-content:space-between;align-items:center"><p class="mk" style="margin:0">Faire une pièce</p><button class="mchip" data-kclean>${cl?'Afficher l\'aide':'Masquer l\'aide'}</button></div><h2>Cale à épaulement</h2>${cl?'':'<p class="lead" style="margin:0">Pièce inventée, une seule phase à la fraiseuse. Tu prépares la machine (étau, cales, outil), tu choisis Vc, fz, N et Vf, puis tu usines à la manivelle. Le simulateur ne propose rien : il surveille et signale chaque erreur.</p>'}`;
- h+=`<div class="cdp"><table class="utab"><tbody><tr><td><b>Élément</b> Cale à épaulement</td><td><b>Matière</b> Acier C35</td></tr><tr><td><b>Phase</b> 10 : Fraisage</td><td><b>Brut</b> Plat 60 × 40 × 22,5, chants dressés</td></tr><tr><td colspan="2"><b>Machine</b> Fraiseuse conventionnelle verticale, étau + cales parallèles</td></tr></tbody></table>
+/* --- mode guidé : aides de déplacement et étapes --- */
+function kTq(){const m=MC.m,T=THREE;if(!ks.pres||!ks.tool)return null;const K=KT[ks.tool],R=K.D/2,tp=new T.Vector3(),b=new T.Vector3();m.mk[ks.tool].getWorldPosition(tp);m.base.getWorldPosition(b);
+ const ut=tp.x-b.x,wt=tp.z-b.z+20,yb=tp.y-b.y;let top=-1e9,all=-1e9;const{nu,nw}=KG;for(let j=0;j<nw;j++){const dw=kW(j)-wt;for(let i=0;i<nu;i++){const h=ks.top[j*nu+i];if(h>all)all=h;const dx=kU(i)-ut;if(dx*dx+dw*dw<=R*R&&h>top)top=h}}return{ut,wt,yb,top,all,R}}
+function kTopMax(){const{nu,nw}=KG;let mx=-1e9;for(let j=0;j<nw;j++){const w=kW(j);if(w<1||w>39)continue;for(let i=0;i<nu;i++){const u=kU(i);if(Math.abs(u)>28)continue;mx=Math.max(mx,ks.top[j*nu+i]-kB(u))}}return mx}
+function kNeedT(){if(!ks.pres){mcMsg("Monte d'abord la fraise.");return null}if(!ks.placed){mcMsg("Il n'y a pas de pièce dans l'étau.");return null}return kTq()}
+function kOver(){const q=kNeedT();if(!q)return;if(q.yb<q.all+1)return mcMsg("La fraise est trop bas pour passer au-dessus de la pièce : descends d'abord la console.");const s=MC.m.st,wt=ks.tool==='T1'?20:14;
+ gdMove('manY',s.Y+(q.wt-wt),()=>gdMove('manXd',s.X+q.ut,()=>gdAim('cz')))}
+function kApprZ(){const q=kNeedT();if(!q)return;if(q.top<-1e8)return mcMsg("La fraise n'est pas au-dessus de la pièce : place-la d'abord.");if(q.yb<=q.top+3.05)return mcMsg("La fraise est déjà à moins de 3 mm : termine graduation par graduation.");
+ gdMove('manZ',MC.m.st.Zk+(q.yb-(q.top+3)),()=>{gdAim('cz');mcMsg("Fraise à 3 mm environ du dessus : monte maintenant la console graduation par graduation.")})}
+function kClear(sd){const q=kNeedT();if(!q)return;const s=MC.m.st,goX=()=>{const r=kTq();gdMove('manXd',s.X+(r.ut-sd*(30+r.R+6)),()=>gdAim('job'))};
+ if(q.yb<q.all-.06&&q.wt-q.R>=38.9&&q.wt-q.R<=41)return gdMove('manY',s.Y-1,()=>{mcMsg("Fraise écartée de 1 mm de la face avant (ta bague Y le montre), puis dégagée.");goX()});
+ if(q.top>-1e8&&q.top-q.yb>.06)return mcMsg("La fraise est dans la matière : finis la passe ou dégage-la à la manivelle.");goX()}
+function kFront(){const q=kNeedT();if(!q)return;if(q.top>-1e8&&q.yb<q.top-.06)return mcMsg("La fraise est dans la matière : dégage-la d'abord.");const s=MC.m.st;
+ gdMove('manY',s.Y+(q.wt-(40+q.R+3)),()=>gdMove('manXd',s.X+q.ut,()=>{gdAim('cy');mcMsg("Fraise devant la face avant, à 3 mm. Monte la console pour la placer 1 à 2 mm sous le dessus, puis approche en Y.")}))}
+function kPlates(w){const m=MC.m,s=m.st,P=m.SPD;if(w===0)return gdPlate('Plaque des vitesses N (tr/min)',['1','2','3'],['I','II','III'].map((l,i)=>[l,...P.slice(i*3,i*3+3)]),[s.sb,s.sa])+`<p class="lead gnote">Réglé maintenant : N = ${m.N()} tr/min (leviers ${['1','2','3'][s.sa]} et ${['I','II','III'][s.sb]}).</p>`;
+ return gdPlate('Avances Vf (mm/min)',m.FEED.map((_,i)=>String(i+1)),[['Vf',...m.FEED]],[0,s.fsel])+`<p class="lead gnote">Réglée maintenant : Vf = ${m.Vf()} mm/min.</p>`}
+function kSteps(){const m=MC.m,s=m.st,NsT=t=>[...new Set(KOPS.map((o,i)=>[o,ks.in[i]||{}]).filter(([o])=>o.T===t).map(([,v])=>num(v.N)))];
+ const over={l:'Placer la fraise au-dessus de la pièce',f:kOver},appr={l:"Approche rapide (s'arrêter à 3 mm)",f:kApprZ},clr=[{l:'Dégager la fraise à gauche',f:()=>kClear(-1)},{l:'Dégager la fraise à droite',f:()=>kClear(1)}];
+ const tool=t=>[{k:'out'+t,t:`Monter la fraise ${t}`,d:`Présente ${t} dans le cône de la broche et serre-la avec le tirant. Retire la clé avant de démarrer.`,v:'tirant',ctl:['tirant'],ok:()=>ks.pres&&ks.tool===t&&ks.tir>=3&&!ks.key,
+   why:ks.pres&&ks.tool!==t?`ce n'est pas le bon outil : le contrat demande ${t}.`:`${t} serrée par le tirant, clé retirée.`,vs:[['tirant','Haut de la tête'],['broche','Broche']]},
+  {k:'n'+t,t:`Régler la vitesse de broche pour ${t}`,d:"Broche à l'arrêt, lis la plaque et place les deux leviers sur la vitesse qui convient à ton calcul de N.",v:'plaque',ctl:['gamA','gamB'],x:()=>kPlates(0),
+   chk:()=>{const N=m.N(),c=NsT(t);return c.some(n=>N===n||N===JNM(KNP,n))?null:`N réglé = ${N} tr/min, mais ton contrat prévoit ${c.join(' ou ')} tr/min pour ${t}. Sur la plaque, on prend la vitesse disponible juste en dessous du calcul.`},vs:[['plaque','Plaque et leviers']]},
+  {k:'run'+t,t:'Mettre la broche en rotation',d:"Mets la machine sous tension, puis démarre la broche dans le bon sens pour la fraise.",v:'run',ctl:['interG','inv'],ok:()=>m.run(),why:'la broche doit tourner.',
+   chk:()=>s.dir===1?null:"La broche tourne à gauche : une fraise à coupe à droite tourne en sens horaire vu de dessus. Repasse à l'arrêt et redémarre à droite.",vs:[['run','Commandes'],['job','Usinage']]}];
+ const surf=(k,i,d,lim)=>({k,t:KOPS[i].t,d,v:'job',ctl:['manZ','blocZ','manXd','selAv','levAv'],more:['manY','blocY','blocX'],h:clr,x:()=>kPlates(1),ok:()=>kTopMax()<=lim+.05,why:`il reste de la matière au-dessus de ${fr(lim,1)} mm.`,vs:[['job','Usinage'],['cz','Pièce de face'],['avance','Avances']]});
+ return[{k:'cv',t:'Préparer les conditions de coupe',d:"Avec le rose, détermine Vc, fz, N et Vf de chaque opération dans le contrat ci-dessous, puis valide.",v:'job',ok:()=>!!ks.cv,why:'valide tes conditions de coupe (bouton sous le contrat).'},
+  {k:'mip',t:"Mettre la pièce en position dans l'étau",d:"Respecte la mise en position du contrat, puis serre la pièce fermement.",v:'etau',ctl:['etau'],ok:()=>!!ks.clamp,why:"la pièce doit être serrée fermement dans l'étau.",vs:[['etau','Étau']]},
+  ...tool('T1'),
+  {k:'zT1',t:'Prendre le zéro en Z sur le dessus (tangentage)',d:"Place la fraise au-dessus de la pièce et approche-la. Monte ensuite la console graduation par graduation jusqu'au premier copeau : arrête-toi et mets la bague de la console à zéro.",v:'cz',ctl:['manZ'],more:['manXd','manY','blocZ'],h:[over,appr],ok:()=>gdZeroed('manZ','z'),why:'un contact sur le dessus (premier copeau), puis la bague de la console à zéro.',vs:[['cz','Contact (de face)'],['job','Usinage']]},
+  surf('opa',0,"Dégage la fraise d'un côté de la pièce. En lisant la bague, monte la console de la profondeur de passe du contrat et bloque-la. Règle l'avance, puis fais la passe en X (manivelle ou avance automatique).",20.5),
+  surf('opb',1,"Dégage la fraise, débloque la console, monte-la de la passe de finition et rebloque-la. Règle l'avance de finition, puis fais la passe en X.",20),
+  {k:'chg',t:'Arrêter la broche et démonter T1',d:"Arrête la broche, puis démonte T1 avec la clé et le maillet.",v:'tirant',ctl:['inv','tirant'],ok:()=>!m.run()&&!ks.pres,why:'broche arrêtée et T1 démontée.',vs:[['tirant','Haut de la tête'],['broche','Broche']]},
+  ...tool('T2'),
+  {k:'zT2',t:'Prendre les zéros de T2 : Z sur le dessus, puis Y sur la face avant',d:"1. Comme avec T1 : tangente le dessus, bague de la console à zéro. 2. Dégage la fraise devant la pièce, monte la console pour la placer 1 à 2 mm sous le dessus, puis approche la face avant à la manivelle transversale jusqu'au premier copeau : bague transversale à zéro.",v:'cz',ctl:['manZ','manY'],more:['manXd','blocZ','blocY'],h:[over,appr,{l:'Dégager la fraise devant la pièce (à 3 mm)',f:kFront}],ok:()=>gdZeroed('manZ','z')&&gdZeroed('manY','side'),
+   why:gdZeroed('manZ','z')?'un contact du flanc sur la face avant, puis la bague transversale (Y) à zéro.':'un contact sur le dessus, puis la bague de la console à zéro.',vs:[['cz','Contact (de face)'],['cy','Contact (de côté)']]},
+  {k:'opc',t:KOPS[2].t,d:"Depuis tes zéros : place la fraise en Y pour obtenir Cf3 = 28 (la face avant est ta référence) et bloque la selle. Règle l'avance, puis enlève les 8 mm en 4 passes de 2 mm en X, en opposition, console bloquée pendant chaque passe.",v:'job',ctl:['manZ','blocZ','manY','blocY','manXd','selAv','levAv'],more:['blocX'],h:clr,x:()=>kPlates(1),
+   ok:()=>{const r=kMeasure();return r.c[1]<=12.05&&r.wl[1]<=28.05},why:"l'épaulement n'est pas fini : Cf2 = 12 ou Cf3 = 28 pas encore atteinte.",vs:[['job','Usinage'],['cy','Pièce de côté'],['avance','Avances']]},
+  {k:'stop',t:'Arrêter la broche',d:'La pièce est usinée : arrête la broche avant de mesurer.',v:'run',ctl:['inv'],ok:()=>!m.run(),why:'la broche tourne encore.'},
+  {k:'ctl',t:'Mesurer et contrôler la pièce',d:"Mesure la pièce broche arrêtée, puis contrôle les cotes du contrat.",v:'job',last:1,x:()=>`<div class="row" style="margin-top:6px"><button class="ghost" data-kmes>Mesurer la pièce</button><button class="go" data-kctl>Contrôler la pièce</button></div>`}]}
+function kUi(){const side=$('#mside');if(!side||!ks)return;const m=MC.m,cl=MC.clean,g=GD.on,S=gdS(),st=g?kSteps()[S.i]:null;
+ let h=`<div class="row" style="justify-content:space-between;align-items:center"><p class="mk" style="margin:0">Faire une pièce</p><div class="row" style="gap:6px;margin:0">${gdModeBtn()}<button class="mchip" data-kclean>${cl?'Afficher l\'aide':'Masquer l\'aide'}</button></div></div><h2>Cale à épaulement</h2>${cl?'':`<p class="lead" style="margin:0">Pièce inventée, une seule phase à la fraiseuse. ${g?"Le mode guidé t'indique l'étape suivante, sans te donner les valeurs : c'est toi qui choisis et règles.":'Le simulateur ne propose rien : il surveille et signale chaque erreur.'}</p>`}`;
+ if(g)h+=gdCard();
+ const open=!g||!ks.cv||S.i===0;
+ h+=`<details class="cdpw"${open?' open':''}><summary>Contrat de phase 10${ks.cv?' (conditions validées)':''}</summary><div class="cdp"><table class="utab"><tbody><tr><td><b>Élément</b> Cale à épaulement</td><td><b>Matière</b> Acier C35</td></tr><tr><td><b>Phase</b> 10 : Fraisage</td><td><b>Brut</b> Plat 60 × 40 × 22,5, chants dressés</td></tr><tr><td colspan="2"><b>Machine</b> Fraiseuse conventionnelle verticale, étau + cales parallèles</td></tr></tbody></table>
   <div class="paper" style="margin:8px 0">${kSch()}</div>
   <div>${KOPS.map((o,i)=>{const v=ks.in[i]||{},er=ks.cvr[i];return`<div style="border-top:1px solid rgba(0,0,0,.1);padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:600;font-size:14px;min-width:0">${o.t}</b><span class="lead" style="white-space:nowrap;margin:0;flex-shrink:0;font-size:13px">${o.T} · ap ${o.ap}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px">${[['Vc','Vc (m/min)'],['fz','fz (mm/dent)'],['N','N (tr/min)'],['Vf','Vf (mm/min)']].map(([q,l])=>`<label style="font-size:12px;color:var(--mute,#666)">${l}<input class="in num" style="width:100%;box-sizing:border-box" data-kc="${i}|${q}" inputmode="decimal" value="${esc(v[q]??'')}"></label>`).join('')}</div>${er&&er.length?`<p style="color:var(--bad);font-size:12.5px;margin:6px 0 0">${er.join(' ')}</p>`:er?'<p style="color:var(--ok);font-size:12.5px;margin:6px 0 0">OK</p>':''}</div>`}).join('')}</div>
   <p class="lead" style="font-size:13.5px;margin:6px 0">${['T1','T2'].map(t=>`<b>${t}</b> : ${KT[t].nm}`).join('<br>')}</p>
   <button class="go" data-kcv>Valider mes conditions de coupe</button>
-  <p class="lead" style="margin-top:10px"><b>Observations.</b></p><ul style="margin:0;padding-left:18px">${["MIP : appui plan sur les cales parallèles (1, 2, 3), linéaire sur le mors fixe (4, 5), butée latérale (6). MAP : mors mobile.","Cf1 et Cf2 partent de la face d'appui sur les cales, Cf3 part de la face arrière (contre le mors fixe).","Fraiser en opposition. Bloquer la console et le chariot qui ne bougent pas pendant une passe.","Contrôle : pied à coulisse, comparateur pour le parallélisme."].map(x=>`<li style="margin:3px 0;font-size:14px">${x}</li>`).join('')}</ul></div>`;
+  <p class="lead" style="margin-top:10px"><b>Observations.</b></p><ul style="margin:0;padding-left:18px">${["MIP : appui plan sur les cales parallèles (1, 2, 3), linéaire sur le mors fixe (4, 5), butée latérale (6). MAP : mors mobile.","Cf1 et Cf2 partent de la face d'appui sur les cales, Cf3 part de la face arrière (contre le mors fixe).","Conditions de coupe : le rose (conditions de coupe typiques). Sur acier, les profondeurs de passe du rose sont divisées par 2.","Fraiser en opposition. Bloquer la console et le chariot qui ne bougent pas pendant une passe.","Contrôle : pied à coulisse, comparateur pour le parallélisme."].map(x=>`<li style="margin:3px 0;font-size:14px">${x}</li>`).join('')}</ul></div></details>`;
  h+=`${cl?'':`<div class="mst" id="mst">${m.state()}</div>`}<p class="msg" id="mlast">${MC.last&&Date.now()-MC.lastT<9000?MC.last:''}</p>`;
- h+=`<div class="msel">${MC.sel?mcCard(MC.sel):'<p class="lead" style="margin:0">Clique sur un organe de la machine.</p>'}</div>`;
+ const inStep=st&&[...(st.ctl||[]),...(st.more||[])].includes(MC.sel&&MC.sel.id);
+ if(!g||(MC.sel&&!inStep))h+=`<div class="msel">${MC.sel?mcCard(MC.sel):'<p class="lead" style="margin:0">Clique sur un organe de la machine.</p>'}</div>`;
  const ids=['etau','tirant',...m.comps.filter(c=>c.kind!=='part'&&c.kind!=='button').map(c=>c.id)];
- h+=`<details${cl?'':' open'} style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Organes de la machine</summary><div class="mchips" style="margin-top:8px">${ids.map(id=>`<button class="mchip" data-mc="${id}" aria-pressed="${MC.sel===m.byId[id]}">${m.byId[id].name}</button>`).join('')}</div></details>`;
- h+=`<div class="row" style="margin-top:12px"><button class="ghost" data-kmes>Mesurer la pièce</button><button class="go" data-kctl>Contrôler la pièce</button><button class="ghost" data-krst>Recommencer</button></div>`;
+ h+=`<details${cl||g?'':' open'} style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Organes de la machine</summary><div class="mchips" style="margin-top:8px">${ids.map(id=>`<button class="mchip" data-mc="${id}" aria-pressed="${MC.sel===m.byId[id]}">${m.byId[id].name}</button>`).join('')}</div></details>`;
+ h+=`<div class="row" style="margin-top:12px">${g?'':'<button class="ghost" data-kmes>Mesurer la pièce</button><button class="go" data-kctl>Contrôler la pièce</button>'}<button class="ghost" data-krst>Recommencer la pièce</button></div>`;
  if(ks.mes)h+=`<h3>Mesures</h3><div class="mst">${ks.mes.map(([a,b])=>mcRow(a,b)).join('')}</div>`;
- if(ks.ctl)h+=`<h3>Contrôle</h3><table class="utab"><thead><tr><th>Cote</th><th>Mesurée</th><th>Tolérance</th><th></th></tr></thead><tbody>${ks.ctl.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td><td class="${x[3]?'':'bad'}">${x[3]?'bon':'hors tolérance'}</td></tr>`).join('')}</tbody></table>${ks.ok?'<p class="fb y"><b>Pièce conforme.</b></p>':'<p class="fb n"><b>Pièce non conforme.</b> Recommence.</p>'}`;
+ if(ks.ctl)h+=`<h3>Contrôle</h3><table class="utab"><thead><tr><th>Cote</th><th>Mesurée</th><th>Tolérance</th><th></th></tr></thead><tbody>${ks.ctl.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td>${x[2]}</td><td class="${x[3]?'':'bad'}">${x[3]?'bon':'hors tolérance'}</td></tr>`).join('')}</tbody></table>${ks.ok?'<p class="fb y"><b>Pièce conforme.</b></p>':'<p class="fb n"><b>Pièce non conforme.</b> Regarde le journal des erreurs, puis recommence.</p>'}`;
  h+=`<h3>Journal des erreurs (${ks.err.length})</h3>${ks.err.length?`<ul style="padding-left:18px;margin:0">${ks.err.map(e=>`<li style="margin:4px 0;font-size:14px">${e}</li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="ghost" data-kcopy>Copier pour le carnet</button><span class="lead" id="kcpm"></span></div>`:'<p class="lead" style="margin:0">Aucune erreur pour l\'instant.</p>'}`;
  const sy=window.scrollY;side.innerHTML=h;window.scrollTo(0,sy);mcLive()}
 function kOpen(){if(!ks)kFresh();const key='job_cale';let first=false;if(!MC.cache[key]){MC.cache[key]=kBuild();first=true}const m=MC.cache[key];if(MC.m!==m){MC.m=m;MC.hov=null;MC.sel=null;MC.tw=[];mcView('job',true)}if(first||!ks.top)kSetup();
- const box=$('#m3');box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop()}
+ const box=$('#m3');box.appendChild(MC.el);MC.ro.disconnect();MC.ro.observe(box);mcSize();mcUi();mcDraw();if(m.busy&&m.busy())mcLoop();if(GD.on)gdEnter(true)}
 $('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled||!ks||!MC.m||MC.m.job!=='cale')return;const d=b.dataset;
  if(d.kclean!==undefined){MC.clean=!MC.clean;if(MC.clean)mcHide();return kUi()}
- if(d.kcv!==undefined)return kCVal();if(d.kmes!==undefined)return kMes();if(d.kctl!==undefined)return kCtl();if(d.krst!==undefined){kSetup();ks.err=[];ks.e={};ks.ok=0;return kUi()}
+ if(d.kcv!==undefined)return kCVal();if(d.kmes!==undefined)return kMes();if(d.kctl!==undefined)return kCtl();if(d.krst!==undefined){kSetup();ks.err=[];ks.e={};ks.ok=0;if(GD.on)return gdEnter();return kUi()}
  if(d.kcopy!==undefined){const txt=`Cale à épaulement (${new Date().toLocaleDateString('fr-FR')})\n`+ks.err.join('\n');navigator.clipboard?.writeText(txt).then(()=>{$('#kcpm').textContent='Copié.'},()=>{$('#kcpm').textContent='Copie impossible ici.'})}});
 $('#mside').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.kc&&ks){const[i,q]=t.dataset.kc.split('|');(ks.in[i]=ks.in[i]||{})[q]=t.value}});
+
+/* ===================== MODE GUIDÉ : étapes de « Faire une pièce » ===================== */
+const GD={on:true};
+function gdS(){const m=MC.m;if(!m||!m.job)return null;if(m.job==='cale'){if(!ks)return null;return ks.gd=ks.gd||{i:0,cts:{}}}
+ if(m.job===1){if(!js)return null;js.gd=js.gd||{};return js.gd[js.ph]=js.gd[js.ph]||{i:0,cts:{}}}return null}
+function gdSteps(){const m=MC.m;return!m?[]:m.job==='cale'?kSteps():m.job===1?jSteps():[]}
+function gdOn(){return GD.on&&MC.m&&(MC.m.job==='cale'||MC.m.job===1)}
+/* contact outil / pièce : étincelles, bandeau, mémorisation pour l'étape de prise de zéro */
+function gdContact(kind,p,txt){const S=gdS();if(S)S.cts[kind]=Date.now();mcChips(p,16,true);mcFlash(`<b>Contact : premier copeau</b><span>${txt}</span>`);mcMsg('Contact : '+txt);clearTimeout(MC.gdT);MC.gdT=setTimeout(()=>mcUi(),60)}
+function gdZeroed(id,...kinds){const S=gdS(),c=MC.m&&MC.m.byId[id];if(!S||!c||!c.zt)return false;return kinds.some(k=>S.cts[k]&&c.zt>=S.cts[k])}
+/* caméra de l'étape */
+function gdAim(k){const m=MC.m;if(!m)return;const f=m.gdv&&m.gdv[k],v=f?f():m.views[k];if(!v)return;m.views.gd=Object.assign({n:'Étape'},v);mcView('gd')}
+function gdEnter(keep){const S=gdS(),st=gdSteps()[S?S.i:-1];if(!st)return;if(!keep)S.cts={};if(st.v)gdAim(st.v);mcUi()}
+function gdNext(){const S=gdS(),L=gdSteps(),st=L[S.i];if(!st)return;if(st.ok&&!st.ok()){mcMsg(st.why||"Termine d'abord cette étape.");mcUi();return}
+ if(st.chk){const e=st.chk();if(e){if(MC.m.job==='cale')kErr('g'+st.k+e.slice(0,16),e);else jErr('g'+st.k+e.slice(0,16),e);mcMsg('Erreur : '+e);mcUi();return}}
+ if(S.i<L.length-1){S.i++;gdEnter()}}
+function gdPrev(){const S=gdS();if(S&&S.i>0){S.i--;gdEnter()}}
+/* déplacement assisté d'une manivelle jusqu'à une valeur (approches rapides) */
+function gdMove(id,target,cb){const c=MC.m.byId[id];if(!c)return;const lk=c.lock&&c.lock();if(lk){mcMsg(lk);return}const v0=c.get(),k=c.sg*c.pitch/(2*Math.PI),dv=target-v0;
+ if(Math.abs(dv)<1e-6){cb&&cb();return}const da=dv/k,n=Math.max(4,Math.ceil(Math.abs(dv)/.4));let i=0;
+ jTw(Math.min(1400,300+Math.abs(dv)*7),u=>{const w=Math.round(u*n);while(i<w){c.turn(da/n);i++}},()=>{while(i<n){c.turn(da/n);i++}if(cb)setTimeout(cb,30)})}
+/* fiche compacte d'une commande dans l'étape */
+function gdCtl(c){const cl=MC.clean,tp=MC.m.tips;MC.clean=true;MC.m.tips=false;let h=mcCard(c);MC.clean=cl;MC.m.tips=tp;h=h.replace(/<p class="mk">[^<]*<\/p>/,'');
+ if(c.kind==='wheel'&&c.tip)h+=`<p class="lead gtip">${c.tip}</p>`;return h}
+function gdPlate(title,cols,rows,cur){return`<div class="gplate"><b>${title}</b><table><thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${r[0]}</th>${r.slice(1).map((v,j)=>`<td class="${cur&&cur[0]===i&&cur[1]===j?'cur':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function gdCard(){const S=gdS(),L=gdSteps(),n=L.length;if(!S||!n)return'';S.i=Math.max(0,Math.min(S.i,n-1));const st=L[S.i],m=MC.m,ok=!st.ok||st.ok();
+ let h=`<div class="gcard"><div class="gtop"><span class="gnum">Étape ${S.i+1} / ${n}</span><div class="gbar"><i style="width:${Math.round(S.i/(n-1)*100)}%"></i></div></div><h3>${st.t}</h3>${st.d?`<p class="gd">${st.d}</p>`:''}`;
+ if(st.x)h+=st.x();
+ if(st.h&&st.h.length)h+=`<div class="mchips ghelp">${st.h.map((a,k)=>`<button class="mchip" data-gh="${k}"${MC.busyA?' disabled':''}>${a.l}</button>`).join('')}</div>`;
+ for(const id of st.ctl||[]){const c=m.byId[id];if(c)h+=`<div class="gctl">${gdCtl(c)}</div>`}
+ if(st.more&&st.more.length)h+=`<details class="gmore"><summary>Autres commandes</summary>${st.more.map(id=>m.byId[id]?`<div class="gctl">${gdCtl(m.byId[id])}</div>`:'').join('')}</details>`;
+ if(st.vs)h+=`<div class="mchips gviews"><span class="lead" style="margin:0;font-size:13px;align-self:center">Voir :</span>${st.vs.map(([k,l])=>`<button class="mchip" data-gv="${k}">${l}</button>`).join('')}</div>`;
+ h+=`<div class="row gnav">${S.i>0?'<button class="ghost" data-gprev>← Étape précédente</button>':''}${st.last?'':`<button class="go" data-gnext${ok?'':' aria-disabled="true"'}>${st.chk?'Vérifier et passer à la suite':'Étape suivante'}</button>`}</div>${st.last?'':ok?(st.ok?'<p class="gok">✓ Étape réussie : passe à la suite.</p>':''):st.why?`<p class="gwhy">À faire : ${st.why}</p>`:''}`;
+ h+=`<details class="glist"><summary>Toutes les étapes</summary><ol>${L.map((x,k)=>`<li class="${k<S.i?'done':k===S.i?'cur':''}">${x.t}</li>`).join('')}</ol></details></div>`;return h}
+function gdModeBtn(){return`<button class="mchip" data-gmode aria-pressed="${GD.on}">${GD.on?'Mode guidé':'Mode libre'}</button>`}
+$('#mside').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled||!MC.m||!MC.m.job)return;const d=b.dataset;
+ if(d.gmode!==undefined){GD.on=!GD.on;if(GD.on)gdEnter(true);else mcUi();return}
+ if(!gdOn())return;
+ if(d.gnext!==undefined)return gdNext();if(d.gprev!==undefined)return gdPrev();
+ if(d.gv)return gdAim(d.gv);
+ if(d.gh!==undefined){if(MC.busyA)return;const st=gdSteps()[gdS().i],a=st&&st.h&&st.h[+d.gh];if(a)a.f();return}});
 
 /* ===================== GÉOMÉTRIE DE L'OUTIL : outils en 3D, plans et angles ===================== */
 const GT={tour:{name:'Outil à charioter-dresser',sub:'Porte-outil PCLNR, plaquette carbure losange 80°',P:[0,0,0],f:[-1,0,0],u:[0,0,1],r:[0,1,0],kr:95,er:80,a:7,g:10,a2:6,L:12.9,h:4.8,
